@@ -7,6 +7,6 @@
 | [part1a-stereo](part1a-stereo/README.md) | 全15场景完成 | summary、CSV、环境、场景配置/指标、总览 |
 | [part1b-framewise](part1b-framewise/README.md) | 单帧用户日志 | smoke证据，非100帧 |
 | [part2a-nyu](part2a-nyu/README.md) | dev795/test654完成且独立重算 | summary、逐图CSV、审计、冻结、各3张预览 |
-| [part2b-video](part2b-video/README.md) | 未开始 | 仅占位说明，没有结果 |
+| [part2b-video](part2b-video/README.md) | CPU小尺寸1/23帧smoke；GPU/正式100帧待完成 | 固定资产、summary/输入hash/窗口、独立I/O审计、3张预览；不代表质量或性能验收 |
 
 完整视差、深度、RGB帧、视频、数据和模型均在本地/服务器忽略目录。获取方式见 [数据](../docs/data/README.md) 和本机LOCAL_CONTEXT。只运行仓库轻量核验不会重新计算GPU结果；完整NYU数值审计需要原始浮点预测及数据。

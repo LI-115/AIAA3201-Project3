@@ -22,7 +22,7 @@ GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**
 | Part 1-A · StereoSGBM / Middlebury | **15 场景已完成并核验** | [README](docs/parts/part1a-stereo/README.md) |
 | Part 1-B · Depth Anything V2-Small | 单帧 GPU 通过；正式 100 帧待完成 | [README](docs/parts/part1b-framewise/README.md) |
 | Part 2-A · UniDepthV2 / NYU | **795 开发图 + 654 测试图全部核验** | [README](docs/parts/part2a-nyu/README.md) |
-| Part 2-B · Video Depth Anything-Small | 环境和正式实验待实现 | [README](docs/parts/part2b-video/README.md) |
+| Part 2-B · Video Depth Anything-Small | 固定资产、独立环境及 CPU 小尺寸 1/23 帧验证通过；GPU/正式实验待完成 | [README](docs/parts/part2b-video/README.md) |
 | Part 3 · 一个改进与消融 | 开发集诊断和方案尚待开展 | [README](docs/parts/part3-improvement/README.md) |
 | 深度应用 | 暂定背景虚化，尚未实现 | [README](docs/parts/application/README.md) |
 | 报告、演示与提交 | 尚未完成 | [README](docs/parts/report-submission/README.md) |
@@ -43,7 +43,7 @@ NYU 原始浮点预测在本地逐张重算，与服务器表格、汇总完全�
 
 ## 当前优先级
 
-1. **准备 Video Depth Anything 环境和最小验证**，固定源码、权重和输出格式；该工作可先于正式视频范围确认。
+1. **继续 T02 的服务器验证**：VDA 固定源码/权重、独立安装入口与 CPU 小尺寸 1/23 帧 smoke 已通过；实际登录、协调 GPU 后验证 CUDA FP16 / 默认 518 输入。参见 [本轮证据](results/part2b-video/README.md)。
 2. **解决 100 帧素材问题**：指定过山车视频只有 70 帧；其他已检查片段也不足 100 帧。获取课程明确说明或允许的长片段后，两模型复用同一批 100 个源帧。参见 [核查证据](reports/VIDEO_100_FRAME_CHECK.md)。
 3. 完成逐帧模型与视频模型的同片段对照，再开展 Part 3。开发集误差诊断可先准备，参数只用开发集选择。
 4. 实现一个应用，整理 CVPR 模板报告、视频、公开仓库和提交材料。
@@ -58,6 +58,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/check_stereo_protocol.py
 .venv/bin/python scripts/check_nyu_protocol.py
 .venv/bin/python scripts/check_framewise_io.py
+.venv/bin/python scripts/check_video_contract.py
 .venv/bin/python scripts/verify_repository.py
 ```
 

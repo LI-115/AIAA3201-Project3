@@ -24,6 +24,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/check_stereo_protocol.py
 .venv/bin/python scripts/check_nyu_protocol.py
 .venv/bin/python scripts/check_framewise_io.py
+.venv/bin/python scripts/check_video_contract.py
 .venv/bin/python scripts/verify_repository.py
 ```
 
@@ -62,7 +63,9 @@ bash scripts/setup_unidepth_server.sh
 
 最后一个脚本需要已上传正确 NYU 文件。`prepare_unidepth_assets.py` 将被忽略的固定源码、权重、兼容原安装器的 bundle 清单准备好，无需旧离线压缩包；使用 curl 下载、逐文件校验哈希，遇到已有但不一致的文件会停止，不覆盖。若服务器无法访问 Hugging Face，可在可联网机器准备后传输这两个资产目录及隐藏清单，或从已有原项目按 `--local-project` 导入。不是更换模型或信任损坏文件的理由。
 
-Git 中的固定元数据及导入流程已可 CPU 检查；全新 Linux 安装未在此次仓库整理中重新执行。实际已完成的 GPU 实验来自原服务器，见 [证据](../../results/README.md)。VDA 环境尚未实现，不存在已验证的安装脚本。
+Git 中的固定元数据及导入流程已可 CPU 检查；全新 Linux 安装未在此次仓库整理中重新执行。实际已完成的 GPU 实验来自原服务器，见 [证据](../../results/README.md)。
+
+VDA现有独立入口 `VIDEO_PYTHON=python3.12 bash scripts/setup_video_env.sh`，使用 [requirements-video.txt](../../requirements-video.txt)，不继承framewise/UniDepth环境；不匹配资产停止，不覆盖。本地macOS/CPU安装及小尺寸1/23帧smoke已通过，Linux/CUDA FP16 / 518输入仍待实际验证，详见 [Part 2-B](../parts/part2b-video/README.md)。服务器已有Python3.10不能直接视作满足此新profile的Python3.12前提，需另备解释器，保持旧环境原位。
 
 ## 共享 GPU 与输出
 

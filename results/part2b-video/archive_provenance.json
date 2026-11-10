@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-10",
+  "transformations": "none; copied byte-for-byte; full predictions/videos remain ignored outputs",
+  "files": {
+    "results/part2b-video/cpu1/summary.json": {
+      "source": "outputs/vda_smoke_cpu1_20261110_final/summary.json",
+      "sha256": "d069d7452af9e78e1fbf84c89f3ed93bacaf92c4666e8b9e5eaa265b69e2d71f"
+    },
+    "results/part2b-video/cpu1/status.json": {
+      "source": "outputs/vda_smoke_cpu1_20261110_final/status.json",
+      "sha256": "04741c51b37b6f6a5974ddf8e29c8432fb75c31abf8731b6f77e8579b402741a"
+    },
+    "results/part2b-video/cpu1/frame_manifest.json": {
+      "source": "outputs/vda_smoke_cpu1_20261110_final/frame_manifest.json",
+      "sha256": "de6ef7ab87070a89f82a9c5f82af6ac069e28157424719677009f7976202a7bc"
+    },
+    "results/part2b-video/cpu1/window_plan.json": {
+      "source": "outputs/vda_smoke_cpu1_20261110_final/window_plan.json",
+      "sha256": "c8eee91362513dd260e87fa7e8629311522283e161646faeb8d9db307d28b066"
+    },
+    "results/part2b-video/cpu1/normalization.json": {
+      "source": "outputs/vda_smoke_cpu1_20261110_final/normalization.json",
+      "sha256": "83bb389b96897198d8a51fe23fb8dc2d6f830d9b0415dd702b370ca5fbea7df9"
+    },
+    "results/part2b-video/cpu1/pip_freeze.txt": {
+      "source": "outputs/vda_smoke_cpu1_20261110_final/pip_freeze.txt",
+      "sha256": "75d933272faf506cbfa35207214d089c047c03c1798c7c0e0ea94939989bd52f"
+    },
+    "results/part2b-video/cpu23/summary.json": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/summary.json",
+      "sha256": "dfae6209fd8428a6630dfe1ca2f6a7ca627219e69191b55bb47c3a35b3a79df5"
+    },
+    "results/part2b-video/cpu23/status.json": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/status.json",
+      "sha256": "7b82473e428d6786c99ec338f7af9097d1249bbc794568fc2eef09549ce8ae3d"
+    },
+    "results/part2b-video/cpu23/frame_manifest.json": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/frame_manifest.json",
+      "sha256": "d781f7fa503331aa30af7659de86424522fc05c19a0531bc84054dbf456a19b5"
+    },
+    "results/part2b-video/cpu23/window_plan.json": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/window_plan.json",
+      "sha256": "f67591cd8bb08eebe89e781dd7f250bd2119ef7d0ded8f3fefb1eb6247e76081"
+    },
+    "results/part2b-video/cpu23/normalization.json": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/normalization.json",
+      "sha256": "0ca0a16771c9ba0814cf825c3708623159fc749a5189c8979c484f3510f47d27"
+    },
+    "results/part2b-video/cpu23/pip_freeze.txt": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/pip_freeze.txt",
+      "sha256": "75d933272faf506cbfa35207214d089c047c03c1798c7c0e0ea94939989bd52f"
+    },
+    "results/part2b-video/cpu23/preview_000.png": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/preview_000.png",
+      "sha256": "e944c1960a91171d7e6b0a1a453929acb8d2a0bfdeb22a349237b93c9f64d06e"
+    },
+    "results/part2b-video/cpu23/preview_011.png": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/preview_011.png",
+      "sha256": "194123ee9e2cc844a40f4eaeafdf0f5c2ead8eb09c6e160a9a7e9e68bb7860cd"
+    },
+    "results/part2b-video/cpu23/preview_022.png": {
+      "source": "outputs/vda_smoke_cpu23_20261110_final/preview_022.png",
+      "sha256": "cc3731cf7bbc82fb5d9a9187a5798f0e82b3abf850a3c46ae10cfd2ba560afce"
+    }
+  }
+}

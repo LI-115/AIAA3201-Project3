@@ -2,7 +2,7 @@
 
 你负责本项目视频方向。先读AGENTS.md、AI_HANDOFF.md、STATUS.md、docs/parts/part1b-framewise/README.md、docs/parts/part2b-video/README.md、reports/VIDEO_100_FRAME_CHECK.md及最新日志。你不是唯一贡献者；保留对方修改，避免改动NYU冻结脚本和结果。
 
-优先完成Video Depth Anything-Small官方离线推理的版本/依赖/窗口分析，固定源码commit与官方权重hash，新增独立环境准备与runner。只能在实际可访问的GPU上执行验证；不能因看到服务器名称就假定已登录。保持已验证framewise和unidepth环境，不升级共享全局依赖。
+VDA官方离线Small版本/依赖/窗口分析、固定资产、独立环境入口与smoke runner已经实现；CPU小尺寸1/23帧已通过并归档。先复核最新证据，再实际登录、协调GPU并按Part2-B完成CUDA FP16 / 默认518的单/双窗口验收。本轮之前的BatchMode登录失败；不能因看到服务器名称就假定已登录。保持已验证framewise和unidepth环境，不升级共享全局依赖。新profile要求独立Python3.12解释器，不把服务器旧Python3.10视为已满足。
 
 先完成官方允许的最小真实输入验证，保存原始浮点深度、状态、环境、实际网络tensor、窗口/重叠/padding、精度和预览。这不等于正式100帧。不要将视频模型改为逐帧独立推理。
 

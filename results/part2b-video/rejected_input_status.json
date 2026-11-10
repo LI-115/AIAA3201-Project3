@@ -1,0 +1,7 @@
+{
+  "complete": false,
+  "run_kind": "smoke",
+  "course_clip": false,
+  "error_type": "ValueError",
+  "error": "Source video SHA256 mismatch; no frames accepted"
+}

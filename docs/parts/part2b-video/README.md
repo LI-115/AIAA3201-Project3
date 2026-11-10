@@ -1,42 +1,92 @@
 # Part 2-B：Video Depth Anything 视频一致性
 
-状态：**未实现**。GPU 可用不等于 VDA 已安装；当前仓库没有 VDA 推理 runner、完整预测或正式对照结果。
+状态：**固定资产、独立环境及 CPU 小尺寸 smoke 已验收；服务器与正式 100 帧未完成**。本轮只推进 T02 的本地阶段，未同时开展 NYU 改进。可复核结果见 [证据索引](../../../results/part2b-video/README.md)。
 
-## 目标与输入
+## 固定版本与环境
 
-使用官方 Video Depth Anything-Small 的离线视频推理，与 DAV2 逐帧方法在同一段连续 100 帧比较时间稳定性。两者输出主要用于相对深度及定性对照，不能无说明当成米制深度。
+使用官方 **relative / Small / offline** 模型，未改为单帧独立视频推理。源码与权重均已实际下载并核验，详见 [47 文件及权重清单](../../../assets/vda/manifest.json)。
 
-上游：[Video-Depth-Anything](https://github.com/DepthAnything/Video-Depth-Anything)；[Small 权重](https://huggingface.co/depth-anything/Video-Depth-Anything-Small)。现有 `4f5ae...` 仅用于视频素材来源追踪，**不是已经验证的 VDA 推理版本**。
+| 项目 | 固定值 |
+|---|---|
+| 官方源码 | [Video-Depth-Anything](https://github.com/DepthAnything/Video-Depth-Anything/tree/4f5ae23172ba60fd7bc11ef671cca678842c7072) |
+| commit | `4f5ae23172ba60fd7bc11ef671cca678842c7072`（此次核查后用于推理固定，不再只是素材追踪） |
+| 源归档 SHA-256 | `c6b168840ef9c3bea586eb60cda474d01b840843cc68dee58eee36e11ab6c087` |
+| 官方权重 | [Video-Depth-Anything-Small](https://huggingface.co/depth-anything/Video-Depth-Anything-Small/tree/256875362cff76724b920335dfb4b29dd611f66e)；relative，非 metric |
+| HF revision | `256875362cff76724b920335dfb4b29dd611f66e` |
+| 文件 / 字节数 | `video_depth_anything_vits.pth` / 116,440,756 |
+| 权重 SHA-256 | `13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609` |
+| 源码 / Small 权重许可证 | Apache-2.0；捆绑组件保留各文件通知 |
+| 项目兼容环境 | Python 3.12、Torch 2.5.1、torchvision 0.20.1、NumPy 2.2.6；[requirements](../../../requirements-video.txt) |
 
-素材问题见 [核查报告](../../../reports/VIDEO_100_FRAME_CHECK.md)。100 帧正式任务等待课程素材/范围确认；源码分析、环境安装和最小验证可先做。不得把历史 70 帧试跑当作正式完成。
+独立 `envs/video` 不继承或移动 framewise/UniDepth 环境。本轮验证平台为 macOS arm64 / CPU；Linux、CUDA FP16、默认 input_size518 未验证。上游 requirements 的旧 Torch/NumPy 版本未原样采用；使用明确的项目兼容配置。未安装 xFormers、decord、OpenEXR：采用官方 attention fallback、自有 OpenCV 解码，只保存 NPZ/MP4/PNG。GPU fallback 的显存开销需实测；本轮不声称复现上游速度或显存。
 
-## 要做的步骤与每步产物
+```bash
+# 新建独立环境并准备固定资产；已存在但不匹配的资产会被拒绝，不覆盖
+VIDEO_PYTHON=python3.12 bash scripts/setup_video_env.sh
+# 仅准备/核验资产也可使用 stdlib Python + curl
+python3 scripts/vda_assets.py
+python3 scripts/vda_assets.py --verify-only
+```
 
-| 阶段 | 要做什么 | 实现/产物 |
-|---|---|---|
-| 版本固定 | 阅读官方离线 Small 入口、窗口与重叠机制、依赖；选定 commit 和官方权重 | 源/权重清单、哈希、许可证、环境方案 |
-| 环境 | 建立独立 `envs/video` 或兼容的独立方案；避开已冻结环境 | setup 入口、pip freeze、CUDA/设备记录 |
-| 最小输入 | 用官方允许的最短真实输入验证，记录窗口长度、padding 行为与精度 | smoke 状态、原始预测及预览；不标正式完成 |
-| 统一视频输入 | 与 DAV2 共用源哈希、100 帧编号、RGB 哈希、尺寸、FPS | 可复查 frame manifest、显式输入入口 |
-| 正式运行 | 保留官方时序窗口/重叠机制，warmup 与同步计时 | 原始浮点输出、summary、日志、完整视频 |
-| 对照与复核 | 同片段、同帧对照，稳定色标及方向，观察运动/遮挡/边缘 | 并排视频、选定帧图、时间行为说明和失败例 |
+本机初次 pip 因证书链失败，实际以 `PIP_CERT=/etc/ssl/cert.pem` 指向系统 CA 后成功；这是本机设置，不要照搬到其他系统，不关闭 TLS 验证。源码、权重、环境和完整输出均忽略，不进 Git。
 
-禁止为了调用单图入口而让视频模型每帧独立运行，否则失去本部分研究目的。窗口边缘、重叠拼接、填充、输入实际 tensor、处理帧数须记录。
+## 官方时间机制与真实源帧
 
-## 公平比较与输出契约
+固定 [video_depth.py](https://github.com/DepthAnything/Video-Depth-Anything/blob/4f5ae23172ba60fd7bc11ef671cca678842c7072/video_depth_anything/video_depth.py)：`INFER_LEN=32`，`OVERLAP=10`，步长22，`KEYFRAMES=[0,12,24,25,26,27,28,29,30,31]`，`INTERP_LEN=8`。下一个窗口前10位置复用上一个窗口的 keyframes；相对深度用2个锚帧拟合窗口间 scale/shift，再在8个重叠预测上混合。这是预测之间的官方拼接，不使用 GT。
 
-后续 runner 应保存：配置/上游 commit/权重 hash、`frame_manifest.json`、原始浮点预测、`summary.json`、状态、环境、速度/显存、固定色标视频。命名方案可在实现时确定，当前不编造可运行命令。
+尾部追加末源帧副本，数量为 `(22 - N % 22) % 22 + 10`；返回结果截回 N。N=1 时补31帧、执行1窗口；N=23 时补31帧、执行2窗口。内部填充和重叠不是额外真实源帧，输出始终只有1/23帧，不能用于满足课程100帧。每次保存 `window_plan.json` 和实际 forward 的 BTCHW / autocast 记录。
 
-不同方法的相对尺度允许各自使用预先明确的整段固定映射，但禁止每帧 min/max 归一化，禁止为了看起来稳定而逐帧用 GT 对齐。显示映射和极性必须记录。对照应关注同一结构在相邻帧的跳动，区分真实相机/物体运动与模型闪烁。无视频 GT 时不编造 RMSE；若增加光流指标，定义、mask 和局限需另写且只作为辅助。
+## 已执行的 CPU 最小验证
 
-性能报告区分模型推理和端到端处理；DAV2 现为 FP32，VDA 暂拟官方 FP16，精度差异必须披露。可以补充同精度对照，但不能改写冻结基线或把不同精度速度说成纯架构差异。
+以下命令已实际执行（Python 3.12，FP32，4 CPU线程）；故意使用小尺寸验证入口与时间路径，不能用于正式质量或性能结论：
 
-## 完成标准
+```bash
+envs/video/bin/python scripts/vda_smoke.py \
+  --input-video third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
+  --expected-input-sha256 7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8 \
+  --frames 23 --device cpu --fp32 --input-size 98 --max-res 224 \
+  --output outputs/vda_smoke_cpu23_20261110_final
+# 同样命令改 --frames 1，输出为 outputs/vda_smoke_cpu1_20261110_final
 
-- [ ] 源码、权重、环境、最小输入验证有证据。
-- [ ] 正式素材批准/说明与 100 个真实源帧可核验。
-- [ ] DAV2/VDA 同源、顺序一致，结果完整、无 NaN/Inf、预览可播放。
-- [ ] 参数、时序窗口、显示映射、计时范围和精度完整。
-- [ ] 正常例和失败例均展示，结论有具体帧支撑。
+envs/video/bin/python scripts/audit_vda_smoke.py \
+  --output outputs/vda_smoke_cpu23_20261110_final \
+  --input-video third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4
+envs/video/bin/python scripts/check_video_contract.py
+```
 
-建议负责人 A，B 复核；当前只是建议。可复制 [视频任务提示词](../../ai/prompts/01-video.md) 交给另一 AI。
+实际张量 `[1,32,3,98,168]`，输出分别 `[1,126,224]` / `[23,126,224]`，float32 且全部有限。独立重开 NPZ、从源视频重新解码并逐帧复核 RGB hash、顺序、维度和 MP4 帧数/FPS（24）。已查看中间帧预览；未做质量验收或稳定性结论。CPU一帧与23帧最终 smoke 同时运行，冷启动时间仅存档，不做性能比较。
+
+runner 显式接收输入及预期 SHA，推理前严格校验源码和权重，输出目录必须不存在，失败留 `status.json`。只接受1/23/32帧，始终标 `smoke / course_clip=false`。目前的 `video_inputs.py` 提供真实源RGB及缩放后RGB字节hash，尚不是两模型已消费的共享持久帧清单。
+
+## 下一步：实际可用的服务器 GPU
+
+本轮 BatchMode SSH 被拒绝，未取得 GPU 会话或核查占用；不记录凭据。先实际登录、确认 Python3.12 可用并协调 GPU，再在独立协作 checkout 安装，不覆盖原实验目录。以下是**尚未执行**的验收命令：
+
+```bash
+VIDEO_PYTHON=python3.12 bash scripts/setup_video_env.sh
+nvidia-smi
+# 协调GPU后；新输出目录，默认 CUDA FP16 / input_size518 / max_res640
+envs/video/bin/python scripts/vda_smoke.py \
+  --input-video third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
+  --expected-input-sha256 7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8 \
+  --frames 1 --output outputs/vda_cuda_fp16_smoke1
+# 再用 --frames 23 和新的输出目录验证第二窗口；对两个输出各跑 audit_vda_smoke.py
+```
+
+记录实际 CUDA环境、tensor、精度、峰值 allocated/reserved 和 GPU 占用快照。smoke 无 warmup，时间包含官方整次 infer_video_depth 的预处理、窗口、拷贝和拼接，排除解码、模型加载及输出，不作为正式 benchmark。显存不足应记录失败和配置，不改冻结基线。
+
+## 正式 100 帧及公平比较
+
+[素材核查](../../../reports/VIDEO_100_FRAME_CHECK.md) 仍成立：指定过山车只有70帧。正式任务等待新指定素材或明确替代许可及来源记录，不重复、插值、跨场景拼接或静默换片。`vda_smoke.py` 不能跑100帧；素材锁定后另建正式入口，并给 DAV2 新入口增加显式输入与强制权重/源hash，保留冻结脚本。
+
+两模型须消费同一批100个真实RGB帧和顺序/FPS，保存持久frame manifest、原始浮点输出、status、配置、环境、同步计时/暖机和并发记录。当前仅有VDA smoke，其manifest不等于完成双模型对照。后续预先固定整段色标映射及极性，不逐帧归一化，不用GT对齐；无视频GT不编造RMSE。DAV2为FP32，VDA拟用FP16，精度差异和不同计时范围必须披露。
+
+## 验收
+
+- [x] 固定官方版本、47文件哈希、权重revision/字节数/hash并实际下载校验。
+- [x] 独立本地环境、CPU小尺寸1/23真实帧、官方单/双窗口、浮点及视频审计。
+- [ ] Linux环境、实际CUDA FP16 / 518输入的单/双窗口验收。
+- [ ] 素材说明/批准与100个真实源帧可核验。
+- [ ] DAV2/VDA共享持久输入、正式预测/视频/性能与正常及失败案例。
+
+建议负责人 A，B 复核；仍只是建议，不绑定到成员。本轮文件责任与验证记录见 [session log](../../../worklogs/2026-11-10-vda-preparation.md)。

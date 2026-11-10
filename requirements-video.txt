@@ -1,0 +1,12 @@
+# Project compatibility profile, Python 3.12; not upstream's old full requirements.
+# No xformers/decord/OpenEXR: use official attention fallback, our OpenCV decoder.
+torch==2.5.1
+torchvision==0.20.1
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+Pillow==11.3.0
+einops==0.4.1
+easydict==1.13
+tqdm==4.67.1
+imageio==2.37.0
+imageio-ffmpeg==0.6.0

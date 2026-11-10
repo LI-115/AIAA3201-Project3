@@ -8,7 +8,7 @@
 | NYU Depth V2 | https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html | filled labeled depths、官方划分；按原站使用条件获取 |
 | Depth Anything V2 | https://github.com/DepthAnything/Depth-Anything-V2 | 固定 commit；Small 权重来源见资产记录；遵循该版本 LICENSE 和模型卡 |
 | UniDepth / UniDepthV2 | https://github.com/lpiccinelli-eth/UniDepth | 固定 commit 与 HF revision；上游源码注明 CC BY-NC 4.0，核对所用权重模型卡 |
-| Video Depth Anything | https://github.com/DepthAnything/Video-Depth-Anything | 尚未实现；后续固定版本并核对源码/Small 权重使用条件 |
+| Video Depth Anything | https://github.com/DepthAnything/Video-Depth-Anything | 已固定官方离线relative Small，源码与Small权重Apache-2.0；捆绑组件保留各文件通知；版本见assets/vda/manifest.json；CPU小尺寸smoke，非正式100帧 |
 | DAVIS 示例视频 | 上述视频仓库和 https://davischallenge.org/ | 源片段核验为 70 帧；不得把附带二值掩码当米制深度真值 |
 | CVPR author kit | https://github.com/cvpr-org/author-kit | 最终报告模板，按课程指定年份与版本核对 |
 

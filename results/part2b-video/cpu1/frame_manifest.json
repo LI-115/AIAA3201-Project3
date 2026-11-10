@@ -1,0 +1,28 @@
+{
+  "source_video": "davis_rollercoaster.mp4",
+  "source_video_sha256": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8",
+  "frame_count": 1,
+  "original_hw": [
+    540,
+    960
+  ],
+  "decoded_hw": [
+    126,
+    224
+  ],
+  "fps": 24.0,
+  "decoder": "OpenCV",
+  "opencv_version": "4.12.0",
+  "color_order": "RGB uint8, C-contiguous byte hashes",
+  "max_res": 224,
+  "resize": "INTER_LINEAR; round dimensions and ensure even, matching DAV2 wrapper",
+  "sampling": "first N consecutive real frames, no resampling",
+  "frames": [
+    {
+      "source_index_zero_based": 0,
+      "nominal_timestamp_seconds": 0.0,
+      "source_rgb_sha256": "2ae49a244efa97e30cd6a5086d7b950dfef195f0aed890919e303366422189de",
+      "model_rgb_sha256": "408987c6798be6b3998a2a68c6019ab7866cd1c3288f5620320e22c00f3f72ca"
+    }
+  ]
+}

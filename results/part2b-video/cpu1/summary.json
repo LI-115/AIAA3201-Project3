@@ -1,0 +1,149 @@
+{
+  "complete": true,
+  "run_kind": "smoke",
+  "complete_course_clip": false,
+  "method": "official relative offline VDA-S infer_video_depth, unmodified source",
+  "assets": {
+    "source": {
+      "commit": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
+      "verified_files": 47
+    },
+    "checkpoint_sha256": "13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609",
+    "manifest_sha256": "e6d4bd149198c16f3b9b931a11adc401aa1a5e064e138d722fe8d3953ba8a5c6"
+  },
+  "frame_count": 1,
+  "depth_shape": [
+    1,
+    126,
+    224
+  ],
+  "all_finite": true,
+  "depth_min": 0.0,
+  "depth_max": 3.281529188156128,
+  "input_size_argument": 98,
+  "max_res": 224,
+  "observed_model_windows": [
+    {
+      "shape_btchw": [
+        1,
+        32,
+        3,
+        98,
+        168
+      ],
+      "input_dtype": "torch.float32",
+      "autocast_enabled": false,
+      "autocast_dtype": "torch.bfloat16"
+    }
+  ],
+  "temporal_plan": {
+    "infer_len": 32,
+    "overlap": 10,
+    "step": 22,
+    "keyframes": [
+      0,
+      12,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "interp_len": 8,
+    "real_source_frames": 1,
+    "tail_padding_frames": 31,
+    "window_count": 1,
+    "model_frame_evaluations": 32,
+    "output_frames": 1,
+    "windows": [
+      {
+        "start": 0,
+        "source_indices_after_keyframe_reuse": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "note": "Official tail padding/keyframe reuse; never additional real source frames"
+  },
+  "precision": "FP32",
+  "device": "cpu",
+  "platform": "macOS-15.7.2-arm64-arm-64bit",
+  "python": "3.12.6",
+  "torch": "2.5.1",
+  "torchvision": "0.20.1",
+  "numpy": "2.2.6",
+  "cuda_runtime": null,
+  "xformers_installed": false,
+  "cpu_threads": 4,
+  "warmup_calls": 0,
+  "elapsed_seconds": 1.2605675000231713,
+  "timing_scope": "cold official infer_video_depth incl preprocessing, copies, windows, alignment; excludes asset/model load, decode, output; smoke only, not benchmark",
+  "gpu": null,
+  "peak_allocated_bytes": null,
+  "peak_reserved_bytes": null,
+  "gpu_concurrency": "not applicable",
+  "output_video_checked": {
+    "frames": 1,
+    "fps": 24.0
+  },
+  "input_manifest_sha256": "de6ef7ab87070a89f82a9c5f82af6ac069e28157424719677009f7976202a7bc",
+  "predictions_sha256": "5cf7728e9fd97f651b0e5de12d05549bae89dde6dee1dea967095386abc8f8b1",
+  "script_sha256": "5e404ed215da7b3b9a30baf5e02b56acd3066f5916f60441e5e107a0ecc08cc7",
+  "video_inputs_sha256": "6539adbfb0aa6a33ee23cb2af1cc73f583d12c582153a6679633f9b179533c0a",
+  "vda_assets_script_sha256": "f43e8f1968cc09ba88193765e7ad723bb307bf844dc9da9a28dfd224f09fea0f",
+  "requirements_sha256": "006e5f19458f5936351e56f3b1f4c12bc1d7a7d0f706d5cbf3cf44430c440c16",
+  "command": [
+    "scripts/vda_smoke.py",
+    "--input-video",
+    "third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4",
+    "--expected-input-sha256",
+    "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8",
+    "--frames",
+    "1",
+    "--device",
+    "cpu",
+    "--fp32",
+    "--input-size",
+    "98",
+    "--max-res",
+    "224",
+    "--output",
+    "outputs/vda_smoke_cpu1_20261110_final"
+  ],
+  "started_utc": "2026-11-10T09:19:42.761988+00:00",
+  "finished_utc": "2026-11-10T09:19:46.654142+00:00"
+}

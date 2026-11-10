@@ -1,0 +1,17 @@
+{
+  "run": "vda_smoke_cpu1_20261110_final",
+  "audit": "PASS",
+  "real_frames": 1,
+  "depth_shape": [
+    1,
+    126,
+    224
+  ],
+  "finite_float32": true,
+  "source_frames_redecoded_and_rgb_hashes_matched": 1,
+  "encoded_video_frames": 1,
+  "encoded_video_fps": 24.0,
+  "predictions_sha256": "5cf7728e9fd97f651b0e5de12d05549bae89dde6dee1dea967095386abc8f8b1",
+  "summary_sha256": "d069d7452af9e78e1fbf84c89f3ed93bacaf92c4666e8b9e5eaa265b69e2d71f",
+  "scope": "array/hash/input frame order/shape/color/clip-wide range and video I/O audit; no independent model inference or quality metric"
+}
