@@ -75,7 +75,7 @@ envs/video/bin/python scripts/audit_vda_smoke.py \
 - GPU runner、video_inputs、vda_assets和requirements的SHA与本地当前文件一致。14冻结脚本及46历史证据未改。旧CPU 1/23帧使用更新后审计器复核，结果与原归档逐字段相等。
 - `check_video_contract.py`新增无损导出/篡改拒绝与GPU小型归档检查，PASS；Python编译、diff检查、仓库链接/hash/范围检查PASS。只读取小型历史表格，不重算NYU/Middlebury。
 
-## 实际文件责任与交接
+## 结论、限制与下一步
 
 本轮代码改动为 `scripts/audit_vda_smoke.py`（显式精确PNG模式及计数核验）、新增 `scripts/export_video_audit_frames.py`、`scripts/check_video_contract.py`（回归/归档检查）；未修改模型推理runner、输入协议、权重或冻结14脚本。新增Linux安装元数据、CUDA小型证据及解码差异；更新相关README、STATUS、AI_HANDOFF、提示词、WORKLOG和日志索引。任务结束后不保留独占文件认领。
 
@@ -88,3 +88,9 @@ envs/video/bin/python scripts/audit_vda_smoke.py \
 - 本地 `scripts/check_video_contract.py`、Python编译与diff检查PASS；无损PNG单像素篡改被拒绝。更新后默认视频审计对早先CPU 1/23帧结果与原归档逐字段相等；新增PNG模式只在显式指定时启用。
 - `python3 scripts/verify_repository.py`：175候选文件、223本地链接、14冻结脚本与46历史证据hash一致；精简Stereo/NYU表格一致，未读完整NYU数据/预测。GPU实际runner/输入/资产工具/requirements hash与当前代码相同。
 - 草稿PR #1沿用本分支更新，远端CI结果在完成后补记；不合并、不改仓库可见性。
+
+## 发布与远端验收
+
+- 实现与证据commit `970d52d712360c69a195702ec2d62a3ee2acac1b` 已推送至feat/vda-preparation；[草稿PR #1](https://github.com/LI-115/AIAA3201-Project3/pull/1)标题/说明已按最终Linux/CUDA与精确输入审计范围更新，未合并。
+- 该实现的 [push CI](https://github.com/LI-115/AIAA3201-Project3/actions/runs/42847179619) 与 [PR CI](https://github.com/LI-115/AIAA3201-Project3/actions/runs/42847194445)均SUCCESS。Ubuntu/Python3.12重新安装CPU检查依赖后，stereo/NYU/framewise/video契约和仓库核验逐项通过；远端CI没有运行GPU模型。GPU证据来自本轮直接SSH执行和检查的产物，不是用户返回日志。
+- 发布后工作区干净、分支与远端同步，PR草稿可合并状态CLEAN；本次CI证据补记作为后续真实文档提交。记录补写时2026-11-10 23:44（Asia/Shanghai），精确最终提交时间以Git为准。
