@@ -17,7 +17,7 @@
 
 按用户要求创建独立协作目录，保留原始实验；导出14个未改动脚本和精简证据，增加分部分README、状态/协作/日志规范、AI迁移文档及5份提示词、CPU检查入口。用户指定私有仓库、队友账号 `zzeng748`。建议分工尚未确认。
 
-实际验证、提交、GitHub创建与访问配置结果见 [本次session log](worklogs/2026-11-10-repository-bootstrap.md)。大文件、环境、完整预测和私有连接信息不进入Git。
+已创建并推送 [私有GitHub仓库](https://github.com/LI-115/AIAA3201-Project3)，首次提交`d96015b`的GitHub Actions全部通过，本地干净clone的CPU检查也通过。已发送`zzeng748`的write协作者邀请，待接受。实际验证、提交和访问配置详见 [本次session log](worklogs/2026-11-10-repository-bootstrap.md)。大文件、环境、完整预测和私有连接信息不进入Git。
 
 ## 下一步
 

@@ -28,7 +28,14 @@
 
 轻量表格检查不等于再次读取完整预测；当前沿用此前已经通过的全量独立审计。准备器网络下载路径未在本轮实际执行，本地核验导入路径已执行。文档复核还明确了DAV2现有runner只记录源/权重hash、不强制固定值，未来正式入口应补齐严格校验；原冻结代码保持不变。
 
-GitHub创建、实际推送、远端CI和协作者邀请结果在完成后追加。
+发布核验已完成：
+
+- 首次提交 `d96015beafa62b4b9fb6af138854d10495a00968`，已推送至远端main，`git ls-remote`与本地HEAD一致。
+- GitHub仓库：[LI-115/AIAA3201-Project3](https://github.com/LI-115/AIAA3201-Project3)，API确认`PRIVATE`、默认分支`main`。
+- [首次GitHub Actions](https://github.com/LI-115/AIAA3201-Project3/actions/runs/42783448143)全部成功：Ubuntu/Python3.12安装requirements-checks并运行三项CPU协议检查及仓库核验。
+- 从首次提交建立不含LOCAL_CONTEXT、third_party或隐藏bundle清单的干净clone，四项CPU检查再次通过；使用已有解释器，此本地干净clone检查不代表重建了本地依赖，但GitHub CI确实重新安装了固定依赖。
+- 已向`zzeng748`发送协作者邀请，权限`write`，邀请ID`342619918`；随后查询仍是待接受。未把A/B分工绑定到具体成员，未配置强制分支保护。
+- 本次日志/状态补充将作为后续真实提交，不回填成历史commit。
 
 ## 限制和下一步
 

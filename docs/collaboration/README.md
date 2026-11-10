@@ -1,6 +1,6 @@
 # 两人协作约定
 
-GitHub：`LI-115/AIAA3201-Project3`，当前按用户要求私有。所有者 `LI-115`，队友账号由用户提供为 `zzeng748`。访问邀请及接受状态以 [工作日志](../../WORKLOG.md) 和 GitHub 实际显示为准，不能将账号已知等同于邀请已接受。
+GitHub：[LI-115/AIAA3201-Project3](https://github.com/LI-115/AIAA3201-Project3)，已创建并按用户要求设为私有。所有者 `LI-115`，队友账号由用户提供为 `zzeng748`。2026-11-10已发送`write`协作者邀请，最后查询仍待接受；队友登录自己的GitHub后接受通知中的邀请即可clone和推送分支。后续状态以GitHub为准，详见 [工作日志](../../WORKLOG.md)。
 
 ## 建议分工（尚待两人确认）
 
