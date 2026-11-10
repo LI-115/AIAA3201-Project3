@@ -13,6 +13,7 @@
 | [unidepth/source_manifest.json](unidepth/source_manifest.json) | 固定UniDepth commit、192个源码文件hash、8个省略演示媒体 |
 | [unidepth/checkpoint_manifest.json](unidepth/checkpoint_manifest.json) | HF固定revision、URL、字节数和hash |
 | [vda/manifest.json](vda/manifest.json) | 官方离线relative Small源码归档/47文件hash、权重固定revision/字节数/hash和时序常量 |
+| [vda/linux_cuda121_install.json](vda/linux_cuda121_install.json) | 实际Linux Python3.12/CUDA12.1 wheel版本、官方hash及缓存核验范围；实际完整版本另见GPU pip freeze |
 
 UniDepth准备入口：
 
@@ -26,4 +27,4 @@ python3 scripts/unidepth_assets.py --root . --skip-data
 
 准备器还创建被忽略的 `.unidepth_bundle_manifest.json` 供原安装/审计脚本使用；它不是Git中已发布的实验结果。已有不匹配文件停止，不自动覆盖；没有网络或本地正确资产时不会伪称准备成功。
 
-关键版本：UniDepth代码 `8d8cfe4c7ee15297099983607febf0d4f32eb3d6`，模型revision `038c238f06c87b6c2f5b3749fd51fbf442b1f218`；DAV2代码 `a561b849ebae10a6f5ef49e26c83cbbcd36c71bf`。VDA推理代码固定为 `4f5ae23172ba60fd7bc11ef671cca678842c7072`；`python3 scripts/vda_assets.py` 准备，`--verify-only` 复核。本地实际下载/核验与CPU小尺寸smoke见 [证据](../results/part2b-video/README.md)，GPU尚待验证。
+关键版本：UniDepth代码 `8d8cfe4c7ee15297099983607febf0d4f32eb3d6`，模型revision `038c238f06c87b6c2f5b3749fd51fbf442b1f218`；DAV2代码 `a561b849ebae10a6f5ef49e26c83cbbcd36c71bf`。VDA推理代码固定为 `4f5ae23172ba60fd7bc11ef671cca678842c7072`；`python3 scripts/vda_assets.py` 准备，`--verify-only` 复核。本地实际下载/核验与CPU小尺寸smoke见 [证据](../results/part2b-video/README.md)，CUDA FP16 / 518的1/23帧现已验证通过。

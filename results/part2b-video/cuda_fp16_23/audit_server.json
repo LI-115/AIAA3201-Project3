@@ -1,0 +1,17 @@
+{
+  "run": "vda_cuda_fp16_smoke23_20261110",
+  "audit": "PASS",
+  "real_frames": 23,
+  "depth_shape": [
+    23,
+    360,
+    640
+  ],
+  "finite_float32": true,
+  "source_frames_redecoded_and_rgb_hashes_matched": 23,
+  "encoded_video_frames": 23,
+  "encoded_video_fps": 24.0,
+  "predictions_sha256": "c4428b9c56414b93292caf8e370665bc996f0d47abe53cb5c4bdbcc6be7ca9d2",
+  "summary_sha256": "33f89043e8a0a08fd8b460eb9e9423dbc288e0fcf95ee577c9bab32215169c99",
+  "scope": "array/hash/input frame order/shape/color/clip-wide range and video I/O audit; no independent model inference or quality metric"
+}

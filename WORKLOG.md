@@ -23,10 +23,14 @@
 
 Codex在 `feat/vda-preparation` 固定官方离线Small源码/权重并实际下载校验，新增独立环境、严格输入hash的smoke入口及CPU契约/独立I/O审计。CPU FP32小尺寸1/23真实帧验证通过；未运行服务器GPU或正式100帧。冻结基线/原环境保留，NYU不重跑。[本次session log](worklogs/2026-11-10-vda-preparation.md)、[结果证据](results/part2b-video/README.md)。
 
+## 2026-11-10 · T02服务器CUDA验收
+
+用户完成SSH认证并明确确认GPU协调后，Codex在独立Linux环境完成默认518输入、FP16 autocast的1/23真实帧单/双窗口验证；服务器审计通过，完整预测与无损精确输入传回本地复核通过。发现并量化Mac/Linux视频解码RGB差异，保留失败记录，新增显式PNG审计模式；不放宽hash、不重跑模型。T02现已验收，正式100帧仍待素材与共享输入入口。[本轮session log](worklogs/2026-11-10-vda-cuda-validation.md)、[GPU证据](results/part2b-video/README.md)。
+
 ## 下一步
 
 1. 共同核对课程素材/100帧范围、最新Canvas说明和截止日期（T01）。
-2. A续做VDA服务器CUDA FP16 / 518的单/双窗口验证（T02本地阶段已通过），素材明确后实现共享严格输入并做同源100帧对照（T03）。
+2. T02已通过；A在素材明确后实现共享持久RGB严格输入及DAV2新适配，做同源100帧对照（T03），保留已验证环境。
 3. B先用已有dev795预测做诊断（T04），之后一个改进、消融、冻结与最终测试（T05），再做应用（T06）。
 4. 两人确认分工、访问权限，持续写session log；报告/文献可同步积累（T07/T08）。
 

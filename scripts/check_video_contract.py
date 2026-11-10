@@ -12,6 +12,8 @@ import numpy as np
 from vda_assets import ROOT, digest, pinned, verify_file
 from vda_smoke import parse_args
 from video_inputs import read_input, window_plan
+from audit_vda_smoke import read_rgb_png
+from export_video_audit_frames import export
 
 
 def rejects(callback):
@@ -62,6 +64,24 @@ def main():
         link = root / 'link.avi'
         link.symlink_to(source)
         rejects(lambda: verify_file(link, expected))
+        run = root / 'run'
+        run.mkdir()
+        (run / 'frame_manifest.json').write_text(json.dumps(manifest))
+        exact = root / 'exact_inputs'
+        exported = export(run, source, exact)
+        assert exported['complete'] and len(exported['files_sha256']) == 6
+        png = exact / 'model_rgb/000000.png'
+        rgb = read_rgb_png(png, manifest['decoded_hw'], manifest['frames'][0]['model_rgb_sha256'])
+        np.testing.assert_array_equal(rgb, frames[0])
+        changed = cv2.imread(str(png))
+        changed[0, 0, 0] ^= 1
+        assert cv2.imwrite(str(png), changed)
+        try:
+            read_rgb_png(png, manifest['decoded_hw'], manifest['frames'][0]['model_rgb_sha256'])
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError('Tampered lossless input accepted')
     common = ['--input-video', 'fixture.avi', '--expected-input-sha256', '0' * 64,
               '--output', 'unused']
     assert parse_args(common).frames == 1
@@ -71,11 +91,12 @@ def main():
     assert parse_args(common + ['--device', 'cpu', '--fp32']).fp32
     # Recheck the committed small evidence without downloading weights/raw arrays.
     archived = ROOT / 'results/part2b-video'
-    provenance = json.loads((archived / 'archive_provenance.json').read_text())
-    for name, record in provenance['files'].items():
-        path = (ROOT / name).resolve()
-        assert path.is_relative_to(archived.resolve())
-        verify_file(path, record['sha256'])
+    for filename in ['archive_provenance.json', 'gpu_archive_provenance.json']:
+        provenance = json.loads((archived / filename).read_text())
+        for name, record in provenance['files'].items():
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(archived.resolve())
+            verify_file(path, record.get('repository_sha256', record.get('sha256')))
     for count in [1, 23]:
         folder = archived / f'cpu{count}'
         summary = json.loads((folder / 'summary.json').read_text())
@@ -87,6 +108,24 @@ def main():
         assert summary['assets']['manifest_sha256'] == digest(ROOT / 'assets/vda/manifest.json')
         assert summary['assets']['checkpoint_sha256'] == pinned()['checkpoint']['sha256']
         assert summary['temporal_plan'] == window_plan(count)
+        gpu = archived / f'cuda_fp16_{count}'
+        summary = json.loads((gpu / 'summary.json').read_text())
+        server_audit = json.loads((gpu / 'audit_server.json').read_text())
+        local_audit = json.loads((gpu / 'audit_local_exact_png.json').read_text())
+        assert summary['frame_count'] == server_audit['real_frames'] == local_audit['real_frames'] == count
+        assert summary['device'] == 'cuda' and summary['input_size_argument'] == 518
+        assert summary['complete_course_clip'] is False and summary['all_finite']
+        assert summary['assets']['manifest_sha256'] == digest(ROOT / 'assets/vda/manifest.json')
+        assert summary['input_manifest_sha256'] == digest(gpu / 'frame_manifest.json')
+        assert summary['temporal_plan'] == window_plan(count)
+        for result in [server_audit, local_audit]:
+            assert result['audit'] == 'PASS' and result['summary_sha256'] == digest(gpu / 'summary.json')
+            assert result['predictions_sha256'] == summary['predictions_sha256']
+        assert server_audit['source_frames_redecoded_and_rgb_hashes_matched'] == count
+        assert local_audit['source_and_model_png_frames_hashes_matched'] == count
+        for observed in summary['observed_model_windows']:
+            assert observed['shape_btchw'] == [1, 32, 3, 518, 924]
+            assert observed['autocast_enabled'] and observed['autocast_dtype'] == 'torch.float16'
     print('VIDEO_CONTRACT_OK: strict video/asset hashes, short-input rejection, RGB/order/FPS, '
           'official padding/keyframe accounting, no course-complete smoke mode, archived smoke evidence')
 

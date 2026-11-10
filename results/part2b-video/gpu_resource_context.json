@@ -1,0 +1,30 @@
+{
+  "coordination": "User explicitly confirmed shared GPU coordination and allowed two short validations; executed serially; background service left untouched",
+  "exclusive_gpu_access": false,
+  "model_snapshot_commit": "cfcf8a13554aaa12ef154d9ce69c77fcffce58ca",
+  "model_runner_unchanged_from_snapshot": true,
+  "input_export": "new CPU-only audit helper overlaid after GPU runs; no model rerun",
+  "gpu_snapshots": {
+    "before": [
+      {
+        "index": "0",
+        "name": "NVIDIA RTX A6000",
+        "driver_version": "570.211.01",
+        "memory.total [MiB]": "49140 MiB",
+        "memory.used [MiB]": "478 MiB",
+        "utilization.gpu [%]": "0 %"
+      }
+    ],
+    "after": [
+      {
+        "index": "0",
+        "name": "NVIDIA RTX A6000",
+        "driver_version": "570.211.01",
+        "memory.total [MiB]": "49140 MiB",
+        "memory.used [MiB]": "478 MiB",
+        "utilization.gpu [%]": "0 %"
+      }
+    ]
+  },
+  "timing": "cold infer_video_depth, no warmup; smoke execution only, not steady-state speed comparison"
+}

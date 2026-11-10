@@ -1,0 +1,152 @@
+{
+  "source_video_sha256": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8",
+  "local_platform": "macOS-15.7.2-arm64-arm-64bit",
+  "local_opencv": "4.12.0",
+  "local_decoder_backend": "FFMPEG",
+  "server_opencv": "4.12.0",
+  "server_decoder_backend": "FFMPEG",
+  "frames_compared": 23,
+  "strict_local_video_redecode_hash_audit": "FAILED (frame RGB bytes differ); retained as a platform decode observation, not waived",
+  "lossless_server_inputs_all_file_hashes_verified": true,
+  "local_audit_mode": "source video file SHA + exact Linux source/model PNG byte hashes + raw predictions/video I/O; no re-inference",
+  "per_frame": [
+    {
+      "source_index_zero_based": 0,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6926793981481482,
+      "fraction_pixels_with_any_channel_difference": 0.9458314043209877
+    },
+    {
+      "source_index_zero_based": 1,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.7036664094650206,
+      "fraction_pixels_with_any_channel_difference": 0.945715663580247
+    },
+    {
+      "source_index_zero_based": 2,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.7086953446502058,
+      "fraction_pixels_with_any_channel_difference": 0.9464139660493828
+    },
+    {
+      "source_index_zero_based": 3,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.7070492541152263,
+      "fraction_pixels_with_any_channel_difference": 0.9458680555555555
+    },
+    {
+      "source_index_zero_based": 4,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6988258744855967,
+      "fraction_pixels_with_any_channel_difference": 0.9409452160493827
+    },
+    {
+      "source_index_zero_based": 5,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6954269547325103,
+      "fraction_pixels_with_any_channel_difference": 0.9395389660493827
+    },
+    {
+      "source_index_zero_based": 6,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6932021604938272,
+      "fraction_pixels_with_any_channel_difference": 0.9394039351851852
+    },
+    {
+      "source_index_zero_based": 7,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.689781378600823,
+      "fraction_pixels_with_any_channel_difference": 0.9408005401234568
+    },
+    {
+      "source_index_zero_based": 8,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6891409465020576,
+      "fraction_pixels_with_any_channel_difference": 0.9417708333333333
+    },
+    {
+      "source_index_zero_based": 9,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6865374228395061,
+      "fraction_pixels_with_any_channel_difference": 0.9416994598765432
+    },
+    {
+      "source_index_zero_based": 10,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6704983281893004,
+      "fraction_pixels_with_any_channel_difference": 0.9471373456790123
+    },
+    {
+      "source_index_zero_based": 11,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6664557613168725,
+      "fraction_pixels_with_any_channel_difference": 0.9472318672839506
+    },
+    {
+      "source_index_zero_based": 12,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6659728652263375,
+      "fraction_pixels_with_any_channel_difference": 0.9436689814814815
+    },
+    {
+      "source_index_zero_based": 13,
+      "max_abs_channel_difference_uint8": 5,
+      "mean_abs_channel_difference": 0.6660384516460905,
+      "fraction_pixels_with_any_channel_difference": 0.9449556327160494
+    },
+    {
+      "source_index_zero_based": 14,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6644277263374485,
+      "fraction_pixels_with_any_channel_difference": 0.9429128086419754
+    },
+    {
+      "source_index_zero_based": 15,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6632060185185186,
+      "fraction_pixels_with_any_channel_difference": 0.9429648919753086
+    },
+    {
+      "source_index_zero_based": 16,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.6633134002057613,
+      "fraction_pixels_with_any_channel_difference": 0.9451986882716049
+    },
+    {
+      "source_index_zero_based": 17,
+      "max_abs_channel_difference_uint8": 4,
+      "mean_abs_channel_difference": 0.660514403292181,
+      "fraction_pixels_with_any_channel_difference": 0.9454861111111111
+    },
+    {
+      "source_index_zero_based": 18,
+      "max_abs_channel_difference_uint8": 5,
+      "mean_abs_channel_difference": 0.6602179783950617,
+      "fraction_pixels_with_any_channel_difference": 0.9482716049382716
+    },
+    {
+      "source_index_zero_based": 19,
+      "max_abs_channel_difference_uint8": 5,
+      "mean_abs_channel_difference": 0.6580549125514403,
+      "fraction_pixels_with_any_channel_difference": 0.9491801697530864
+    },
+    {
+      "source_index_zero_based": 20,
+      "max_abs_channel_difference_uint8": 5,
+      "mean_abs_channel_difference": 0.6628613683127572,
+      "fraction_pixels_with_any_channel_difference": 0.9483314043209876
+    },
+    {
+      "source_index_zero_based": 21,
+      "max_abs_channel_difference_uint8": 5,
+      "mean_abs_channel_difference": 0.6646727109053497,
+      "fraction_pixels_with_any_channel_difference": 0.9488715277777777
+    },
+    {
+      "source_index_zero_based": 22,
+      "max_abs_channel_difference_uint8": 5,
+      "mean_abs_channel_difference": 0.671610725308642,
+      "fraction_pixels_with_any_channel_difference": 0.9515104166666667
+    }
+  ]
+}

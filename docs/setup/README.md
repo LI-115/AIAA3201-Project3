@@ -65,7 +65,7 @@ bash scripts/setup_unidepth_server.sh
 
 Git 中的固定元数据及导入流程已可 CPU 检查；全新 Linux 安装未在此次仓库整理中重新执行。实际已完成的 GPU 实验来自原服务器，见 [证据](../../results/README.md)。
 
-VDA现有独立入口 `VIDEO_PYTHON=python3.12 bash scripts/setup_video_env.sh`，使用 [requirements-video.txt](../../requirements-video.txt)，不继承framewise/UniDepth环境；不匹配资产停止，不覆盖。本地macOS/CPU安装及小尺寸1/23帧smoke已通过，Linux/CUDA FP16 / 518输入仍待实际验证，详见 [Part 2-B](../parts/part2b-video/README.md)。服务器已有Python3.10不能直接视作满足此新profile的Python3.12前提，需另备解释器，保持旧环境原位。
+VDA现有独立入口 `VIDEO_PYTHON=python3.12 bash scripts/setup_video_env.sh`，使用 [requirements-video.txt](../../requirements-video.txt)，不继承framewise/UniDepth环境；不匹配资产停止，不覆盖。本地macOS/CPU及独立Linux CUDA12.1环境已实际验证；CUDA FP16 / 518的1/23帧smoke通过，详见 [Part 2-B](../parts/part2b-video/README.md)。本轮另建conda-forge Python3.12.16前缀与隔离venv，Torch2.5.1+cu121 / torchvision0.20.1+cu121；实际wheel版本/hash见 [Linux安装记录](../../assets/vda/linux_cuda121_install.json)。原Python3.10环境原位保留，不继承其site-packages。GPU协调由用户明确确认，仍未建立独占。
 
 ## 共享 GPU 与输出
 

@@ -1,6 +1,6 @@
 # Part 2-B：Video Depth Anything 视频一致性
 
-状态：**固定资产、独立环境及 CPU 小尺寸 smoke 已验收；服务器与正式 100 帧未完成**。本轮只推进 T02 的本地阶段，未同时开展 NYU 改进。可复核结果见 [证据索引](../../../results/part2b-video/README.md)。
+状态：**T02已验收：固定资产、独立Linux环境、CUDA FP16 / 518的1/23真实帧smoke通过；正式100帧未完成**。本轮只接续VDA准备与最小验证，未同时开展NYU改进。可复核结果见 [证据索引](../../../results/part2b-video/README.md)。
 
 ## 固定版本与环境
 
@@ -18,7 +18,7 @@
 | 源码 / Small 权重许可证 | Apache-2.0；捆绑组件保留各文件通知 |
 | 项目兼容环境 | Python 3.12、Torch 2.5.1、torchvision 0.20.1、NumPy 2.2.6；[requirements](../../../requirements-video.txt) |
 
-独立 `envs/video` 不继承或移动 framewise/UniDepth 环境。本轮验证平台为 macOS arm64 / CPU；Linux、CUDA FP16、默认 input_size518 未验证。上游 requirements 的旧 Torch/NumPy 版本未原样采用；使用明确的项目兼容配置。未安装 xFormers、decord、OpenEXR：采用官方 attention fallback、自有 OpenCV 解码，只保存 NPZ/MP4/PNG。GPU fallback 的显存开销需实测；本轮不声称复现上游速度或显存。
+独立 `envs/video` 不继承或移动 framewise/UniDepth 环境。验证包含macOS arm64 / CPU小尺寸，以及独立Linux Python3.12.16、Torch2.5.1+cu121 / torchvision0.20.1+cu121、CUDA12.1 / RTX A6000的默认518输入。上游 requirements 的旧 Torch/NumPy 版本未原样采用；使用明确的项目兼容配置。未安装 xFormers、decord、OpenEXR：采用官方 attention fallback、自有 OpenCV 解码，只保存 NPZ/MP4/PNG。无xFormers fallback的23帧smoke峰值allocated约7.83GiB、reserved11.64GiB；这不是正式100帧或上游性能复现。实际wheel版本及hash见 [Linux安装记录](../../../assets/vda/linux_cuda121_install.json)。
 
 ```bash
 # 新建独立环境并准备固定资产；已存在但不匹配的资产会被拒绝，不覆盖
@@ -58,35 +58,74 @@ envs/video/bin/python scripts/check_video_contract.py
 
 runner 显式接收输入及预期 SHA，推理前严格校验源码和权重，输出目录必须不存在，失败留 `status.json`。只接受1/23/32帧，始终标 `smoke / course_clip=false`。目前的 `video_inputs.py` 提供真实源RGB及缩放后RGB字节hash，尚不是两模型已消费的共享持久帧清单。
 
-## 下一步：实际可用的服务器 GPU
+## 已执行的 Linux / CUDA FP16 验证
 
-本轮 BatchMode SSH 被拒绝，未取得 GPU 会话或核查占用；不记录凭据。先实际登录、确认 Python3.12 可用并协调 GPU，再在独立协作 checkout 安装，不覆盖原实验目录。以下是**尚未执行**的验收命令：
+用户在本机终端手动认证后成功复用SSH，并明确确认共享GPU已协调、允许两次短验证。未保存凭据。在独立的 `git archive cfcf8a1` 服务器快照准备环境；保持原framewise/UniDepth原位，不继承其site-packages。推理runner与CPU阶段同版，未重跑冻结基线。
+
+新建conda-forge Python3.12.16前缀 `envs/video-python`，再建隔离 `envs/video`。CUDA12.1的PyTorch/torchvision Linux cp312 wheels从官方源取得并核对官方SHA；网络慢时本机下载后传输。12个匹配CUDA依赖缓存也逐一核对PyPI SHA并提供给pip；解析器仍从官方PyPI下载部分同版依赖。最终 `pip check`、47源码文件/权重、Linux CPU输入契约检查通过，CUDA可用。完整实际版本见GPU结果中的pip freeze。
+
+通用setup不会自动强制cu121变体；复现本轮Linux验收时应先装已记录的cu121 wheels，再执行setup。本轮实际采用校验后的本地wheel加 `--find-links downloads --constraint requirements-video.txt`；若能直接访问官方wheel站，可使用以下**等价复现安装**（不是本轮实际网络下载路径）：
 
 ```bash
-VIDEO_PYTHON=python3.12 bash scripts/setup_video_env.sh
-nvidia-smi
-# 协调GPU后；新输出目录，默认 CUDA FP16 / input_size518 / max_res640
+envs/video-python/bin/python -m venv envs/video
+envs/video/bin/python -m pip install --constraint requirements-video.txt \
+  torch==2.5.1+cu121 torchvision==0.20.1+cu121 \
+  --index-url https://download.pytorch.org/whl/cu121
+VIDEO_PYTHON="$PWD/envs/video-python/bin/python" bash scripts/setup_video_env.sh
+```
+
+以下推理和审计命令已实际执行，两个GPU进程**串行**，无warmup；输出目录已存在时应保留证据，不原地重跑：
+
+```bash
 envs/video/bin/python scripts/vda_smoke.py \
   --input-video third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
   --expected-input-sha256 7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8 \
-  --frames 1 --output outputs/vda_cuda_fp16_smoke1
-# 再用 --frames 23 和新的输出目录验证第二窗口；对两个输出各跑 audit_vda_smoke.py
+  --frames 1 --device cuda --input-size 518 --max-res 640 \
+  --output outputs/vda_cuda_fp16_smoke1_20261110
+# 同配置 --frames 23，输出 outputs/vda_cuda_fp16_smoke23_20261110
+# 在服务器上对两个输出各执行（此例为23帧）：
+envs/video/bin/python scripts/audit_vda_smoke.py \
+  --output outputs/vda_cuda_fp16_smoke23_20261110 \
+  --input-video third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4
 ```
 
-记录实际 CUDA环境、tensor、精度、峰值 allocated/reserved 和 GPU 占用快照。smoke 无 warmup，时间包含官方整次 infer_video_depth 的预处理、窗口、拷贝和拼接，排除解码、模型加载及输出，不作为正式 benchmark。显存不足应记录失败和配置，不改冻结基线。
+两次实际BTCHW均为 `[1,32,3,518,924]`，窗口数1/2；autocast启用且dtype为float16，输入/参数仍float32。输出分别 `[1,360,640]` / `[23,360,640]`，float32且全部有限，MP4为1/23帧、24FPS。GPU峰值allocated为7.6270/7.8257GiB，reserved均11.640625GiB。仅存档冷启动整次infer耗时（约2.76/3.50s），包含预处理、窗口、拷贝和拼接，排除解码、模型加载与输出；不能据此比较稳态速度。前后快照均478MiB占用、0%利用率；其他用户常驻服务未改动，未建立独占。三张GPU预览0/11/22已查看。
+
+## 跨平台解码差异与本地精确输入审计
+
+源MP4 SHA一致，Linux服务器严格重解码审计PASS；Mac尝试对1帧输出做默认视频重解码审计时RGB hash不匹配。随后对23帧量化：两边都报告OpenCV4.12 / FFMPEG，但RGB最大通道差为5/255，约94.49%像素至少一个通道不同。此为实际平台解码差异观察，未进一步断言底层原因，详见 [逐帧对比](../../../results/part2b-video/decoder_comparison.json)。不把该失败改写成原视频本地审计PASS。
+
+新增 `export_video_audit_frames.py`：在原Linux解码环境重解码，**仅当源RGB与缩放RGB均匹配本次推理manifest的字节hash时**保存无损PNG；PNG再读回与原数组严格相等。实际导出23对、46张PNG，无模型重推理。完整PNG传回本机后核对全部文件hash，再显式使用精确PNG模式审计1/23帧浮点和视频：
+
+```bash
+# 服务器CPU导出，必须在能够匹配原推理RGB字节的解码环境执行
+envs/video/bin/python scripts/export_video_audit_frames.py \
+  --run-output outputs/vda_cuda_fp16_smoke23_20261110 \
+  --input-video third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
+  --destination outputs/vda_cuda_audit_inputs_20261110
+# 完整产物/PNG安全传回后，本机CPU审计；1帧同理
+envs/video/bin/python scripts/audit_vda_smoke.py \
+  --output outputs/vda_cuda_fp16_smoke23_20261110 \
+  --input-video third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
+  --decoded-input outputs/vda_cuda_audit_inputs_20261110
+```
+
+本地精确PNG模式PASS：源视频文件SHA、全部原始/缩放RGB字节hash、预测文件hash/float32/有限性/索引/FPS和MP4计数均匹配。该模式必须明确指定，不会从视频解码失败静默降级，不宣称Mac重新解码逐字节一致；仍未独立重推理或评价质量。CPU契约测试覆盖无损导出和单像素篡改拒绝。完整PNG/NPZ/MP4均留忽略outputs，只入库小型元数据与预览。
+
+此导出用于事后审计，不代表当前runner已消费持久PNG。正式DAV2/VDA入口必须先生成一次同源真实RGB帧清单，然后两模型读取同一份PNG及字节hash，避免分别解码时的差异。T02已完成，不默认重跑smoke；后续GPU仍按实际占用协调。
 
 ## 正式 100 帧及公平比较
 
 [素材核查](../../../reports/VIDEO_100_FRAME_CHECK.md) 仍成立：指定过山车只有70帧。正式任务等待新指定素材或明确替代许可及来源记录，不重复、插值、跨场景拼接或静默换片。`vda_smoke.py` 不能跑100帧；素材锁定后另建正式入口，并给 DAV2 新入口增加显式输入与强制权重/源hash，保留冻结脚本。
 
-两模型须消费同一批100个真实RGB帧和顺序/FPS，保存持久frame manifest、原始浮点输出、status、配置、环境、同步计时/暖机和并发记录。当前仅有VDA smoke，其manifest不等于完成双模型对照。后续预先固定整段色标映射及极性，不逐帧归一化，不用GT对齐；无视频GT不编造RMSE。DAV2为FP32，VDA拟用FP16，精度差异和不同计时范围必须披露。
+两模型须消费同一批100个真实RGB帧和顺序/FPS，保存持久frame manifest、原始浮点输出、status、配置、环境、同步计时/暖机和并发记录。当前仅有VDA smoke，其manifest不等于完成双模型对照。后续预先固定整段色标映射及极性，不逐帧归一化，不用GT对齐；无视频GT不编造RMSE。DAV2为FP32，VDA已验证FP16 autocast，精度差异和不同计时范围必须披露。
 
 ## 验收
 
 - [x] 固定官方版本、47文件哈希、权重revision/字节数/hash并实际下载校验。
 - [x] 独立本地环境、CPU小尺寸1/23真实帧、官方单/双窗口、浮点及视频审计。
-- [ ] Linux环境、实际CUDA FP16 / 518输入的单/双窗口验收。
+- [x] Linux独立环境、CUDA FP16 / 518输入的单/双窗口、服务器原视频与本地精确PNG审计。
 - [ ] 素材说明/批准与100个真实源帧可核验。
 - [ ] DAV2/VDA共享持久输入、正式预测/视频/性能与正常及失败案例。
 
-建议负责人 A，B 复核；仍只是建议，不绑定到成员。本轮文件责任与验证记录见 [session log](../../../worklogs/2026-11-10-vda-preparation.md)。
+建议负责人 A，B 复核；仍只是建议，不绑定到成员。本轮文件责任与验证记录见 [CPU阶段日志](../../../worklogs/2026-11-10-vda-preparation.md) 和 [CUDA阶段日志](../../../worklogs/2026-11-10-vda-cuda-validation.md)。

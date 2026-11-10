@@ -21,10 +21,11 @@
 | prepare_unidepth_assets.py | **新增**：官方固定下载或原项目核验导入 | stdlib、curl或本地资产 |
 | verify_repository.py | **新增**：链接/hash/精简表格/入库范围核验 | stdlib，无GPU/完整数据 |
 | vda_assets.py | VDA固定归档/47文件/权重严格校验和准备 | stdlib、curl；不覆盖不匹配文件 |
-| setup_video_env.sh | 独立Python3.12视频环境 | 本地CPU已执行，Linux/CUDA待验证 |
+| setup_video_env.sh | 独立Python3.12视频环境 | 本地CPU及Linux/CUDA12.1已执行 |
 | video_inputs.py | 显式视频hash、真实源RGBhash及官方窗口审计 | CPU；供新入口复用 |
 | vda_smoke.py | 官方离线Small单/双窗口smoke、NPZ/视频/状态 | 仅1/23/32帧，不能标正式完成 |
-| audit_vda_smoke.py | 重开浮点输出、独立解码并核对输入及MP4 | CPU、smoke完整输出与源视频 |
+| audit_vda_smoke.py | 重开浮点、MP4；严格视频解码或显式精确PNG模式 | CPU；默认视频模式仍严格拒绝跨平台RGB不匹配 |
+| export_video_audit_frames.py | 在原解码环境导出匹配推理hash的无损源/缩放RGB | CPU；仅事后审计，不重跑模型，不是正式共享推理入口 |
 | check_video_contract.py | 严格hash/短片/RGB/填充/入库smoke证据检查 | CPU合成视频及小型归档，无Torch/下载 |
 
 完整命令和验收见 [各部分](../README.md)。CI只做CPU协议和归档一致性检查，不运行GPU模型或下载完整课程数据。VDA仅smoke入口已实现，正式100帧、改进和应用runner尚未实现。

@@ -1,0 +1,18 @@
+{
+  "run": "vda_cuda_fp16_smoke1_20261110",
+  "audit": "PASS",
+  "real_frames": 1,
+  "depth_shape": [
+    1,
+    360,
+    640
+  ],
+  "finite_float32": true,
+  "source_and_model_png_frames_hashes_matched": 1,
+  "input_verification_mode": "explicit lossless PNGs matching original run byte hashes; source video file SHA verified; no local video re-decode identity claimed",
+  "encoded_video_frames": 1,
+  "encoded_video_fps": 24.0,
+  "predictions_sha256": "2b9f525ab5eac58ee856c4e2f695380634d990c48132366e5aa27013a2698416",
+  "summary_sha256": "fbb420d6c014cbc0712780886f1827830fe90537ba2d5539151fc42d72078cb5",
+  "scope": "array/hash/input frame order/shape/color/clip-wide range and video I/O audit; no independent model inference or quality metric"
+}

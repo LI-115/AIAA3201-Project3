@@ -1,0 +1,63 @@
+{
+  "infer_len": 32,
+  "overlap": 10,
+  "step": 22,
+  "keyframes": [
+    0,
+    12,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "interp_len": 8,
+  "real_source_frames": 1,
+  "tail_padding_frames": 31,
+  "window_count": 1,
+  "model_frame_evaluations": 32,
+  "output_frames": 1,
+  "windows": [
+    {
+      "start": 0,
+      "source_indices_after_keyframe_reuse": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "note": "Official tail padding/keyframe reuse; never additional real source frames"
+}

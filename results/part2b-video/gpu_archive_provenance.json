@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-10",
+  "files": {
+    "results/part2b-video/cuda_fp16_1/summary.json": {
+      "source": "outputs/vda_cuda_fp16_smoke1_20261110/summary.json",
+      "source_sha256": "fbb420d6c014cbc0712780886f1827830fe90537ba2d5539151fc42d72078cb5",
+      "repository_sha256": "fbb420d6c014cbc0712780886f1827830fe90537ba2d5539151fc42d72078cb5",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_1/status.json": {
+      "source": "outputs/vda_cuda_fp16_smoke1_20261110/status.json",
+      "source_sha256": "04741c51b37b6f6a5974ddf8e29c8432fb75c31abf8731b6f77e8579b402741a",
+      "repository_sha256": "04741c51b37b6f6a5974ddf8e29c8432fb75c31abf8731b6f77e8579b402741a",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_1/frame_manifest.json": {
+      "source": "outputs/vda_cuda_fp16_smoke1_20261110/frame_manifest.json",
+      "source_sha256": "6f28702eaa3b032175208464a80bf887b7449ae198bd21c1f7ae410ee5a24498",
+      "repository_sha256": "6f28702eaa3b032175208464a80bf887b7449ae198bd21c1f7ae410ee5a24498",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_1/window_plan.json": {
+      "source": "outputs/vda_cuda_fp16_smoke1_20261110/window_plan.json",
+      "source_sha256": "c8eee91362513dd260e87fa7e8629311522283e161646faeb8d9db307d28b066",
+      "repository_sha256": "c8eee91362513dd260e87fa7e8629311522283e161646faeb8d9db307d28b066",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_1/normalization.json": {
+      "source": "outputs/vda_cuda_fp16_smoke1_20261110/normalization.json",
+      "source_sha256": "3fddfa0233ad1b9c4c5ea8a85c567f18e5608a9c49b336f8859de38e51d17c09",
+      "repository_sha256": "3fddfa0233ad1b9c4c5ea8a85c567f18e5608a9c49b336f8859de38e51d17c09",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_1/pip_freeze.txt": {
+      "source": "outputs/vda_cuda_fp16_smoke1_20261110/pip_freeze.txt",
+      "source_sha256": "3ce78e40689d212bd60749587a0d2262b82cdf187c9ebd3c3d2f77d01cc60dfa",
+      "repository_sha256": "ec3f0460eed7dff1ee04c27a8c528be3b20d60bbd1fd59a0a81856e15ff2a47e",
+      "transformation": "replaced only torch/torchvision local wheel file URLs with verified installed version pins; original remains ignored outputs; wheel SHA provenance in assets/vda/linux_cuda121_install.json"
+    },
+    "results/part2b-video/cuda_fp16_1/audit_server.json": {
+      "source": "outputs/vda_cuda_fp16_smoke1_20261110/audit_server.json",
+      "source_sha256": "8790912b1526d88d9521f6b87fd9e008e0e32fbef59ccbbbc2d57c5f6aba8fc9",
+      "repository_sha256": "8790912b1526d88d9521f6b87fd9e008e0e32fbef59ccbbbc2d57c5f6aba8fc9",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_1/audit_local_exact_png.json": {
+      "source": "outputs/vda_cuda_fp16_smoke1_20261110/audit_local_exact_png.json",
+      "source_sha256": "3610c3b8e95562a4477d0d7d7885c98a565ef461a49b2b9c947e7a4ef256d0fc",
+      "repository_sha256": "3610c3b8e95562a4477d0d7d7885c98a565ef461a49b2b9c947e7a4ef256d0fc",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/summary.json": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/summary.json",
+      "source_sha256": "33f89043e8a0a08fd8b460eb9e9423dbc288e0fcf95ee577c9bab32215169c99",
+      "repository_sha256": "33f89043e8a0a08fd8b460eb9e9423dbc288e0fcf95ee577c9bab32215169c99",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/status.json": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/status.json",
+      "source_sha256": "7b82473e428d6786c99ec338f7af9097d1249bbc794568fc2eef09549ce8ae3d",
+      "repository_sha256": "7b82473e428d6786c99ec338f7af9097d1249bbc794568fc2eef09549ce8ae3d",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/frame_manifest.json": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/frame_manifest.json",
+      "source_sha256": "e8072e74a988351d216276b845cf5d48a232abc2cc38a467bb6ebec39c0edae6",
+      "repository_sha256": "e8072e74a988351d216276b845cf5d48a232abc2cc38a467bb6ebec39c0edae6",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/window_plan.json": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/window_plan.json",
+      "source_sha256": "f67591cd8bb08eebe89e781dd7f250bd2119ef7d0ded8f3fefb1eb6247e76081",
+      "repository_sha256": "f67591cd8bb08eebe89e781dd7f250bd2119ef7d0ded8f3fefb1eb6247e76081",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/normalization.json": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/normalization.json",
+      "source_sha256": "29b09b45b7a706a8d8cd5e7f32d700290c2ef440c277bf040183089cf548991b",
+      "repository_sha256": "29b09b45b7a706a8d8cd5e7f32d700290c2ef440c277bf040183089cf548991b",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/pip_freeze.txt": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/pip_freeze.txt",
+      "source_sha256": "3ce78e40689d212bd60749587a0d2262b82cdf187c9ebd3c3d2f77d01cc60dfa",
+      "repository_sha256": "ec3f0460eed7dff1ee04c27a8c528be3b20d60bbd1fd59a0a81856e15ff2a47e",
+      "transformation": "replaced only torch/torchvision local wheel file URLs with verified installed version pins; original remains ignored outputs; wheel SHA provenance in assets/vda/linux_cuda121_install.json"
+    },
+    "results/part2b-video/cuda_fp16_23/audit_server.json": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/audit_server.json",
+      "source_sha256": "91fbfc5f16ffce21bbfc8509da3b4baa0f79465bf4170ea5a052f82f12dbb489",
+      "repository_sha256": "91fbfc5f16ffce21bbfc8509da3b4baa0f79465bf4170ea5a052f82f12dbb489",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/audit_local_exact_png.json": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/audit_local_exact_png.json",
+      "source_sha256": "e6790596a241a1a1bb485e2c10728b323116364f896de32bdc8b20cfb6efd20a",
+      "repository_sha256": "e6790596a241a1a1bb485e2c10728b323116364f896de32bdc8b20cfb6efd20a",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/preview_000.png": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/preview_000.png",
+      "source_sha256": "1a8d9451bfaffd06e4fd6f4764ac298a7e23b52fe59c5a228dc8950dfe24b7ee",
+      "repository_sha256": "1a8d9451bfaffd06e4fd6f4764ac298a7e23b52fe59c5a228dc8950dfe24b7ee",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/preview_011.png": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/preview_011.png",
+      "source_sha256": "888e98fe70687c5bb8856e224f0a65e0985ec373ee2dc994784e4bc13610708c",
+      "repository_sha256": "888e98fe70687c5bb8856e224f0a65e0985ec373ee2dc994784e4bc13610708c",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/cuda_fp16_23/preview_022.png": {
+      "source": "outputs/vda_cuda_fp16_smoke23_20261110/preview_022.png",
+      "source_sha256": "e8e02240d624bb9d11248b1c33701b91f95e4e93772cb12870f93f4b29b68b61",
+      "repository_sha256": "e8e02240d624bb9d11248b1c33701b91f95e4e93772cb12870f93f4b29b68b61",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/decoder_comparison.json": {
+      "source": "outputs/vda_cuda_decoder_comparison_20261110.json",
+      "source_sha256": "3a873e93527a76084bde025214bbf8c757216bfb9cdff4c9407a089ea2fcf266",
+      "repository_sha256": "3a873e93527a76084bde025214bbf8c757216bfb9cdff4c9407a089ea2fcf266",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "results/part2b-video/exact_input_export.json": {
+      "source": "outputs/vda_cuda_audit_inputs_20261110/export_summary.json",
+      "source_sha256": "a9749ddc46d8284e98eae2f166aa85ead945e7bd81943939fed508373ef95146",
+      "repository_sha256": "a9749ddc46d8284e98eae2f166aa85ead945e7bd81943939fed508373ef95146",
+      "transformation": "none; byte-for-byte copy"
+    }
+  },
+  "full_predictions_and_lossless_inputs": "remain in ignored outputs; raw GPU snapshots/logs in outputs/downloads; no machine paths exported"
+}

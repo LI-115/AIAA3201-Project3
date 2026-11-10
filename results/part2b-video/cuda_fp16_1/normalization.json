@@ -1,0 +1,8 @@
+{
+  "method": "single min/max over all real output frames",
+  "min": 0.0,
+  "max": 6.124574661254883,
+  "colormap": "OpenCV INFERNO",
+  "per_frame_normalization": false,
+  "semantics": "relative inverse depth; larger nearer; not meters"
+}

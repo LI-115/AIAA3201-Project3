@@ -15,7 +15,7 @@ AIAA3201 Introduction to Computer Vision 的两人课程 Project 3，主题是 M
 | Part 1-A | 15 场景 StereoSGBM 全量 | 数值、逐场景配置/指标、环境和总览已归档 |
 | Part 1-B | 单帧服务器验证 | 用户提供 stdout：0.0626 s/frame、0.40 GiB；预览未取回，未做100帧 |
 | Part 2-A | dev795/test654 全量完成 | 服务器输出已下载；完整浮点预测本地逐张重算，与 CSV/summary 一致；预览已检查 |
-| Part 2-B | 本地准备阶段通过，服务器/正式任务待完成 | VDA 固定源码/权重下载校验，独立环境、CPU 小尺寸 1/23 帧 smoke 和独立 I/O 审计；[证据](results/part2b-video/README.md) |
+| Part 2-B | T02准备/最小验证通过；正式100帧待完成 | 固定资产、独立Linux环境、CUDA FP16 / 518的1/23帧smoke；服务器与本地精确输入审计通过；[证据](results/part2b-video/README.md) |
 | Part 3 / 应用 | 未开始 | 边缘细化/背景虚化只是候选 |
 | 最终报告与提交 | 未完成 | Canvas 最新版本和确切日期待核对 |
 
@@ -49,11 +49,11 @@ NYU 固定：dev795/test654；filled depths 米；RGB axes 转为480×640；crop
 
 VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `256875362cff76724b920335dfb4b29dd611f66e`，权重 SHA `13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609`。`vda_assets.py` 严格验证47文件及权重；`setup_video_env.sh` 创建独立 `envs/video`，不继承冻结环境。CPU FP32、input_size98 / max_res224 的1/23帧真实输入已运行且审计通过。实际tensor为 `[1,32,3,98,168]`；23帧执行2窗口，内部填充不计源帧。官方相对预测重叠拟合/混合保持不变，不使用 GT。
 
-2026-11-10 本轮服务器免交互登录失败，未取得 GPU 会话。`vda_smoke.py` 已有显式输入/强制源hash，严格权重校验和失败状态，**只允许 smoke**。默认 CUDA FP16 / 518 尚未实际执行，Linux依赖安装也未验证；不能把本地CPU结果当成服务器验收。完整浮点/视频留忽略outputs，小型清单/审计/预览在results。
+2026-11-10早先免交互登录失败；随后用户在本机认证并明确确认短GPU验证协调，已复用SSH成功。`vda_smoke.py` 已有显式输入/强制源hash，严格权重校验和失败状态，**只允许 smoke**。现已完成独立Linux Python3.12.16、Torch2.5.1+cu121 / torchvision0.20.1+cu121；CUDA FP16 / 518、max_res640的1/23帧成功，tensor `[1,32,3,518,924]`，23帧峰值allocated约7.83GiB、reserved11.64GiB。未安装xFormers，保留官方fallback。计时无warmup且非独占，只作smoke记录。完整浮点/视频留忽略outputs，小型清单/审计/预览在results。
 
 ## 6. 下一步怎么做
 
-**视频方向 A**：读 [Part 2-B](docs/parts/part2b-video/README.md) 的实际命令，复用已实现的固定资产与独立安装入口；先实际登录并协调 GPU，再完成 CUDA FP16 / 518 的1帧和23帧 smoke（无xFormers fallback显存开销仍待验证）。素材确认后另建正式入口，两模型消费同一持久RGB帧清单，适配DAV2严格hash；当前新帧解码工具只是可复用组件，并非已完成双模型共享输入。DAV2原FP32和VDA拟FP16有差异，要披露。
+**视频方向 A**：T02已验收，不默认重跑1/23帧smoke。读 [Part 2-B](docs/parts/part2b-video/README.md) 的实际证据与后续步骤；素材确认后另建正式入口，让DAV2/VDA消费同一持久PNG及字节hash清单，适配DAV2强制源/权重校验。Mac/Linux对同一视频的RGB解码hash存在差异（最大5/255）；服务器原解码审计PASS，本地采用明确的 `--decoded-input` 精确PNG模式，原本地视频重解码失败单独保留，不放宽hash。当前导出工具为事后审计用途，尚不是正式两模型共享输入入口。DAV2原FP32和VDA FP16差异要披露。
 
 **NYU方向 B**：读 [Part 3](docs/parts/part3-improvement/README.md)，取得已有dev795浮点预测和对应RGB/GT，仅开发集做问题归类和固定案例；提出一个假设，再选一个改进。边缘细化若选中，至少原始/普通平滑/边缘引导机制对照，辅助边界评价在开发期预定义。冻结参数及代码后才评完整test654，测试负面结果也如实保留。
 
