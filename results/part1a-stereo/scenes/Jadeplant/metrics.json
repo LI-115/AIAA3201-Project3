@@ -1,0 +1,14 @@
+{
+  "scene": "Jadeplant",
+  "mae_px": 5.512497717355024,
+  "valid_fraction": 0.5674790303653314,
+  "gt_valid_pixels": 322967,
+  "evaluated_pixels": 183277,
+  "absolute_error_sum_px": 1010314.0441436768,
+  "width": 659,
+  "height": 497,
+  "num_disparities": 160,
+  "matcher_seconds_mean": 0.03929987495454649,
+  "matcher_seconds_std": 0.0006183083866341667,
+  "gpu_peak_memory_bytes": null
+}

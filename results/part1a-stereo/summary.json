@@ -1,0 +1,14 @@
+{
+  "scene_count": 15,
+  "scene_equal_mean_mae_px": 1.9743271652354983,
+  "scene_equal_mean_valid_fraction": 0.7598080079388916,
+  "pixel_weighted_mae_px": 1.8389637603535451,
+  "pixel_weighted_valid_fraction": 0.7643424240243698,
+  "scene_equal_mean_matcher_seconds": 0.025854222233303716,
+  "validity_rule": "raw_fixed16 > (minDisparity - 1) * 16; finite prediction",
+  "gt_rule": "finite disparity > 0; all such pixels, including occlusions",
+  "mae_support": "Intersection of GT-valid and prediction-valid pixels",
+  "coverage_denominator": "All GT-valid pixels",
+  "timing_scope": "CPU matcher.compute only; excludes loading, gray conversion, depth conversion and output; 1 warmup per scene",
+  "gpu_memory": "Not applicable: CPU-only matcher"
+}

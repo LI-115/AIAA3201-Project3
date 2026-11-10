@@ -1,0 +1,37 @@
+{
+  "checked_date_client": "2026-11-04",
+  "course_required_frames": 100,
+  "local_file": "data/video/davis_rollercoaster.mp4",
+  "bytes": 1809560,
+  "sha256": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8",
+  "git_blob_sha1": "f385e1bb30f90b48e0c6a8f485b8ff4862f082a5",
+  "matches_github_current_main_blob": true,
+  "opencv_reported_frames": 70.0,
+  "opencv_decoded_frames": 70,
+  "ffmpeg_decoded_frames": 70,
+  "fps": 24.0,
+  "duration_seconds": 2.9166666666666665,
+  "github_file_history_successful_api_response": [
+    {
+      "sha": "0c0f21c2dd8dc37288e10c08e92cd4c30c51354f",
+      "date_utc": "2025-01-21T13:17:27Z",
+      "message": "add demo"
+    }
+  ],
+  "davis_official_metadata_observed": {
+    "name": "rollercoaster",
+    "num_frames": 70,
+    "set": "test-dev",
+    "year": 2017
+  },
+  "source_urls": {
+    "course_clip": "https://github.com/DepthAnything/Video-Depth-Anything/raw/refs/heads/main/assets/example_videos/davis_rollercoaster.mp4",
+    "github_current_file": "https://github.com/DepthAnything/Video-Depth-Anything/blob/main/assets/example_videos/davis_rollercoaster.mp4",
+    "history_api": "https://api.github.com/repos/DepthAnything/Video-Depth-Anything/commits?path=assets/example_videos/davis_rollercoaster.mp4&per_page=100",
+    "davis_metadata": "https://github.com/davisvideochallenge/davis-2017/blob/master/data/db_info.yaml",
+    "loader": "https://github.com/DepthAnything/Video-Depth-Anything/blob/4f5ae23172ba60fd7bc11ef671cca678842c7072/utils/dc_utils.py"
+  },
+  "evidence_limit": "DAVIS metadata and history were read successfully in this session; later requests to save complete responses failed with intermittent TLS errors. Selected verified fields retained here. No claim that initial-commit binary was independently downloaded.",
+  "alternative_tokyo_clip": "Listed in the same repository but attempted download was incomplete; its frame count is unverified. It is not selected as the course clip.",
+  "decision": "Keep the 100-frame requirement. Do not use 70 frames as completion, repeat/interpolate frames, or silently substitute another video."
+}

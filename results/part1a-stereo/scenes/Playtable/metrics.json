@@ -1,0 +1,14 @@
+{
+  "scene": "Playtable",
+  "mae_px": 1.2706303563699122,
+  "valid_fraction": 0.8209076518872697,
+  "gt_valid_pixels": 306395,
+  "evaluated_pixels": 251522,
+  "absolute_error_sum_px": 319591.48849487305,
+  "width": 680,
+  "height": 463,
+  "num_disparities": 80,
+  "matcher_seconds_mean": 0.02276712461995582,
+  "matcher_seconds_std": 5.340515478511963e-05,
+  "gpu_peak_memory_bytes": null
+}

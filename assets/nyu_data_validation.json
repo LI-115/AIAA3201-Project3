@@ -1,0 +1,40 @@
+{
+  "file": "data/nyu/nyu_depth_v2_labeled_redownload.mat",
+  "file_bytes": 2972037809,
+  "samples_checked": 1449,
+  "bad_samples": [],
+  "images_shape": [
+    1449,
+    3,
+    640,
+    480
+  ],
+  "images_dtype": "uint8",
+  "depths_shape": [
+    1449,
+    640,
+    480
+  ],
+  "depths_dtype": "float32",
+  "train_count": 795,
+  "test_count": 654,
+  "train_test_overlap": 0,
+  "split_covers_1449": true,
+  "image_value_range": [
+    0,
+    255
+  ],
+  "depth_value_range_m": [
+    0.7132995128631592,
+    9.99547004699707
+  ],
+  "depth_zero_fraction_range": [
+    0.0,
+    0.0
+  ],
+  "full_scan_elapsed_seconds": 20.48,
+  "all_samples_valid": true,
+  "sha256": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+  "h5dump_header_check": "Passed; independent HDF5 1.12.1 listed all groups and root arrays.",
+  "rendered_sample": "nyu_sample_000.png"
+}

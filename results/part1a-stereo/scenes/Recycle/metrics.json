@@ -1,0 +1,14 @@
+{
+  "scene": "Recycle",
+  "mae_px": 0.8160268273315364,
+  "valid_fraction": 0.833061583935687,
+  "gt_valid_pixels": 344067,
+  "evaluated_pixels": 286629,
+  "absolute_error_sum_px": 233896.95349121094,
+  "width": 720,
+  "height": 486,
+  "num_disparities": 80,
+  "matcher_seconds_mean": 0.025306291684197884,
+  "matcher_seconds_std": 4.610518851960152e-05,
+  "gpu_peak_memory_bytes": null
+}

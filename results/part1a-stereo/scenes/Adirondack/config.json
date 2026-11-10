@@ -1,0 +1,28 @@
+{
+  "calibration": {
+    "focal_px": 1038.018,
+    "baseline_mm": 176.252,
+    "doffs": 53.271,
+    "width": 718,
+    "height": 496,
+    "ndisp": 73
+  },
+  "sgbm": {
+    "minDisparity": 0,
+    "numDisparities": 80,
+    "blockSize": 5,
+    "P1": 200,
+    "P2": 800,
+    "disp12MaxDiff": 1,
+    "preFilterCap": 31,
+    "uniquenessRatio": 10,
+    "speckleWindowSize": 100,
+    "speckleRange": 2,
+    "mode": 2
+  },
+  "matcher_seconds": [
+    0.030492500052787364,
+    0.027275374974124134,
+    0.02704504190478474
+  ]
+}

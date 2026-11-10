@@ -1,0 +1,40 @@
+{
+  "review_date_local": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "run": "outputs/server_results/unidepth_dev795_20261110T072104Z",
+  "complete_development_verified": true,
+  "sample_count": 795,
+  "previous_baseline_freeze_sha256": "420f89eee8dac7cbc3eda1d690ef14a216b8ce88b4fb01cff57eb9faf5991ae4",
+  "frozen_fields_match": [
+    "method",
+    "model_id",
+    "model_revision",
+    "source_revision",
+    "data_sha256",
+    "splits_sha256",
+    "checkpoint_sha256",
+    "config_sha256",
+    "script_sha256",
+    "protocol_script_sha256",
+    "protocol",
+    "aggregation",
+    "precision",
+    "attention_backend",
+    "actual_network_tensor_nchw",
+    "resolution_level",
+    "shape_constraints",
+    "tf32_enabled",
+    "seed"
+  ],
+  "full_development_indices_match_frozen_manifest": true,
+  "first20_predictions_identical_to_previous_validation": true,
+  "preview_files_identical_to_previously_reviewed_previews": {
+    "preview_000_nyu_0003.png": true,
+    "preview_001_nyu_0004.png": true,
+    "preview_002_nyu_0005.png": true
+  },
+  "visual_review": "All three files match previously reviewed previews byte-for-byte; index 4 preview directly reopened during this review.",
+  "full_test_results_located": false,
+  "full_test_run_completion": "User reports completion, but test artifacts have not been located locally; not independently verified.",
+  "no_model_or_evaluation_changes": true
+}

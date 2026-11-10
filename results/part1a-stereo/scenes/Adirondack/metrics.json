@@ -1,0 +1,14 @@
+{
+  "scene": "Adirondack",
+  "mae_px": 1.2950976678313102,
+  "valid_fraction": 0.833023402588767,
+  "gt_valid_pixels": 354918,
+  "evaluated_pixels": 295655,
+  "absolute_error_sum_px": 382902.100982666,
+  "width": 718,
+  "height": 496,
+  "num_disparities": 80,
+  "matcher_seconds_mean": 0.028270972310565412,
+  "matcher_seconds_std": 0.0015736692712265703,
+  "gpu_peak_memory_bytes": null
+}

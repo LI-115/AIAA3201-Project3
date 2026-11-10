@@ -1,0 +1,14 @@
+{
+  "scene": "Teddy",
+  "mae_px": 0.71030612396922,
+  "valid_fraction": 0.8145220008251827,
+  "gt_valid_pixels": 164812,
+  "evaluated_pixels": 134243,
+  "absolute_error_sum_px": 95353.625,
+  "width": 450,
+  "height": 375,
+  "num_disparities": 64,
+  "matcher_seconds_mean": 0.010142569663003087,
+  "matcher_seconds_std": 3.139832594571165e-05,
+  "gpu_peak_memory_bytes": null
+}

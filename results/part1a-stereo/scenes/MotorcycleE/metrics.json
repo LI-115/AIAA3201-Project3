@@ -1,0 +1,14 @@
+{
+  "scene": "MotorcycleE",
+  "mae_px": 1.288802361940987,
+  "valid_fraction": 0.7721336797996633,
+  "gt_valid_pixels": 360593,
+  "evaluated_pixels": 278426,
+  "absolute_error_sum_px": 358836.08642578125,
+  "width": 741,
+  "height": 497,
+  "num_disparities": 80,
+  "matcher_seconds_mean": 0.02731451434859385,
+  "matcher_seconds_std": 2.190665234936841e-05,
+  "gpu_peak_memory_bytes": null
+}

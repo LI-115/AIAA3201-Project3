@@ -1,0 +1,18 @@
+{
+  "evidence_type": "user_pasted_server_stdout",
+  "model": "Depth Anything V2 Small",
+  "run_kind": "smoke",
+  "reported_success": true,
+  "processed_frames": 1,
+  "reported_seconds_per_frame": 0.0626,
+  "reported_peak_allocated_gib": 0.4,
+  "remote_run_directory": "outputs/dav2_smoke_20261103T184154Z",
+  "reported_warnings": [
+    "xFormers not available",
+    "xFormers not available"
+  ],
+  "artifacts_retrieved_locally": false,
+  "visual_review_completed": false,
+  "course_part_1b_complete": false,
+  "interpretation": "Single-frame GPU inference and output pipeline reported success. Runtime and allocated memory are smoke measurements, not full-video results. Optional xFormers is absent; the official PyTorch fallback is used."
+}

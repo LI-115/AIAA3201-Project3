@@ -1,0 +1,14 @@
+{
+  "scene": "Vintage",
+  "mae_px": 1.8447548199514885,
+  "valid_fraction": 0.6687844985350595,
+  "gt_valid_pixels": 338239,
+  "evaluated_pixels": 226209,
+  "absolute_error_sum_px": 417300.14306640625,
+  "width": 722,
+  "height": 480,
+  "num_disparities": 192,
+  "matcher_seconds_mean": 0.04570740302248547,
+  "matcher_seconds_std": 8.614151751329409e-05,
+  "gpu_peak_memory_bytes": null
+}

@@ -1,0 +1,14 @@
+{
+  "scene": "ArtL",
+  "mae_px": 2.075610810464632,
+  "valid_fraction": 0.6509499838455847,
+  "gt_valid_pixels": 95949,
+  "evaluated_pixels": 62458,
+  "absolute_error_sum_px": 129638.5,
+  "width": 347,
+  "height": 277,
+  "num_disparities": 64,
+  "matcher_seconds_mean": 0.006383277631054322,
+  "matcher_seconds_std": 0.00012231497936307804,
+  "gpu_peak_memory_bytes": null
+}

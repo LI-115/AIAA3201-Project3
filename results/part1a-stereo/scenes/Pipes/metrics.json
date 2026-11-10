@@ -1,0 +1,14 @@
+{
+  "scene": "Pipes",
+  "mae_px": 2.103912067269669,
+  "valid_fraction": 0.7836602485447282,
+  "gt_valid_pixels": 343922,
+  "evaluated_pixels": 269518,
+  "absolute_error_sum_px": 567042.1725463867,
+  "width": 735,
+  "height": 485,
+  "num_disparities": 80,
+  "matcher_seconds_mean": 0.026688250014558434,
+  "matcher_seconds_std": 0.00014907537354568262,
+  "gpu_peak_memory_bytes": null
+}

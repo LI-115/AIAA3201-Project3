@@ -1,0 +1,14 @@
+{
+  "scene": "Shelves",
+  "mae_px": 1.7310554374175395,
+  "valid_fraction": 0.8014530421169426,
+  "gt_valid_pixels": 328965,
+  "evaluated_pixels": 263650,
+  "absolute_error_sum_px": 456392.7660751343,
+  "width": 738,
+  "height": 497,
+  "num_disparities": 64,
+  "matcher_seconds_mean": 0.02391741700315227,
+  "matcher_seconds_std": 9.916130867557517e-05,
+  "gpu_peak_memory_bytes": null
+}

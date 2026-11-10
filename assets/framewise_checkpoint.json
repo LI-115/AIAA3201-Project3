@@ -1,0 +1,8 @@
+{
+  "model": "depth-anything/Depth-Anything-V2-Small",
+  "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/main/depth_anything_v2_vits.pth?download=true",
+  "metadata_url": "https://huggingface.co/api/models/depth-anything/Depth-Anything-V2-Small/tree/main?recursive=false&expand=false",
+  "sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+  "bytes": 99218434,
+  "matches_official_lfs_sha256": true
+}

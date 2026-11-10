@@ -1,0 +1,14 @@
+{
+  "scene": "Playroom",
+  "mae_px": 1.3601202048578112,
+  "valid_fraction": 0.7561291019547037,
+  "gt_valid_pixels": 314728,
+  "evaluated_pixels": 237975,
+  "absolute_error_sum_px": 323674.6057510376,
+  "width": 699,
+  "height": 476,
+  "num_disparities": 96,
+  "matcher_seconds_mean": 0.027235097290637594,
+  "matcher_seconds_std": 4.019720342562152e-05,
+  "gpu_peak_memory_bytes": null
+}

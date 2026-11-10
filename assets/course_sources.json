@@ -1,0 +1,77 @@
+{
+  "source_pdf": "Course Project 3 assignment PDF (not redistributed)",
+  "links": [
+    {
+      "page": 1,
+      "url": "https://github.com/cvpr-org/author-kit"
+    },
+    {
+      "page": 2,
+      "url": "https://github.com/DepthAnything/Depth-Anything-V2"
+    },
+    {
+      "page": 2,
+      "url": "https://github.com/DepthAnything/Video-Depth-Anything"
+    },
+    {
+      "page": 3,
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2014/"
+    },
+    {
+      "page": 3,
+      "url": "https://github.com/lpiccinelli-eth/UniDepth"
+    },
+    {
+      "page": 3,
+      "url": "https://huggingface.co/lpiccinelli/unidepth-v2-vits14"
+    },
+    {
+      "page": 3,
+      "url": "https://github.com/apple/ml-depth-pro"
+    },
+    {
+      "page": 4,
+      "url": "https://vision.middlebury.edu/stereo/submit3/zip/MiddEval3-data-Q.zip"
+    },
+    {
+      "page": 4,
+      "url": "https://vision.middlebury.edu/stereo/submit3/zip/MiddEval3-GT0-Q.zip"
+    },
+    {
+      "page": 4,
+      "url": "https://vision.middlebury.edu/stereo/submit3/"
+    },
+    {
+      "page": 4,
+      "url": "https://horatio.cs.nyu.edu/mit/silberman/nyu_depth_v2/nyu_depth_v2_labeled.mat"
+    },
+    {
+      "page": 4,
+      "url": "https://horatio.cs.nyu.edu/mit/silberman/indoor_seg_sup/splits.mat"
+    },
+    {
+      "page": 4,
+      "url": "https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html"
+    },
+    {
+      "page": 4,
+      "url": "https://gist.github.com/ranftlr/a1c7a24ebb24ce0e2f2ace5bce917022"
+    },
+    {
+      "page": 4,
+      "url": "https://github.com/DepthAnything/Video-Depth-Anything/tree/main/assets/example_videos"
+    },
+    {
+      "page": 4,
+      "url": "https://github.com/DepthAnything/Video-Depth-Anything/raw/refs/heads/main/assets/example_videos/davis_rollercoaster.mp4"
+    },
+    {
+      "page": 4,
+      "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/main/depth_anything_v2_vits.pth?download=true"
+    },
+    {
+      "page": 4,
+      "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small/resolve/main/video_depth_anything_vits.pth?download=true"
+    }
+  ]
+}

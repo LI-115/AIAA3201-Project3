@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-11-03T08:37:26.223370+00:00",
+  "platform": "macOS-15.7.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "numpy": "2.2.6",
+  "opencv": "4.12.0",
+  "opencv_threads": 8,
+  "opencl": false,
+  "command": [
+    "scripts/stereo_baseline.py",
+    "--output",
+    "outputs/stereo_baseline_v1"
+  ],
+  "script_sha256": "ecdc0d5956f9c47ffc871639284e85ba38e8e80aabbed7f5cba4c96c6c215b96",
+  "data_manifest_sha256": "802955dcf5c82c79c6b0cd851ba9a79f32c5f3528c3f94b7f614f6fbb786b8e0"
+}

@@ -1,0 +1,340 @@
+{
+  "created_date": "2026-11-10",
+  "purpose": "Clean collaborative repository exported from verified local experiments; original experiment files retained separately",
+  "code_files": {
+    "scripts/audit_nyu_results.py": {
+      "sha256": "de3ba80bb308c637aec617004d68de17cb15949cb169342ad540e57e00326365",
+      "unchanged_from_experiment": true
+    },
+    "scripts/check_framewise_io.py": {
+      "sha256": "e5cf8b8cb529241ce9db47923f406b493e5d0943aa5997ffd3428db9343310e4",
+      "unchanged_from_experiment": true
+    },
+    "scripts/check_nyu_protocol.py": {
+      "sha256": "130f18147ae80c7050a192a6675ed1c4537aa006c2a13b1368aa45a350a72795",
+      "unchanged_from_experiment": true
+    },
+    "scripts/check_stereo_protocol.py": {
+      "sha256": "20a018d1f566e674522538079edc5d063d8c496ebfaac99fc74d77543456da60",
+      "unchanged_from_experiment": true
+    },
+    "scripts/framewise_baseline.py": {
+      "sha256": "004bac9ab52c0bd99e584d81a5e791aab399e30d80133464fc176ab9ed9f44e5",
+      "unchanged_from_experiment": true
+    },
+    "scripts/nyu_protocol.py": {
+      "sha256": "85d20c48168f62eda4c0496fb28e1bf3ebbac63f0bc84c190aff09777f3dc8cd",
+      "unchanged_from_experiment": true
+    },
+    "scripts/prepare_middlebury.py": {
+      "sha256": "75084cd729a9a0c160f4887da18e9529ee89085e790ee9319371bc83f297197d",
+      "unchanged_from_experiment": true
+    },
+    "scripts/run_stage1b_server.sh": {
+      "sha256": "168e1d92a2cc9d77359e72e700f08ec0657a49185af044ae1fbf33102236d53b",
+      "unchanged_from_experiment": true
+    },
+    "scripts/setup_framewise_server.sh": {
+      "sha256": "7d8651929e2990b9d51badab8aab3f625426f5a17e237b7548d89b6702474ce8",
+      "unchanged_from_experiment": true
+    },
+    "scripts/setup_unidepth_server.sh": {
+      "sha256": "083d6e9ba890d35b2c0d8848143579b516a856e0235ea7f00b824c9ab0b0fcc3",
+      "unchanged_from_experiment": true
+    },
+    "scripts/stereo_baseline.py": {
+      "sha256": "ecdc0d5956f9c47ffc871639284e85ba38e8e80aabbed7f5cba4c96c6c215b96",
+      "unchanged_from_experiment": true
+    },
+    "scripts/unidepth_assets.py": {
+      "sha256": "9a7390af3a64451fb4e0fa9998e725a468f09038d31017a209238706505d147c",
+      "unchanged_from_experiment": true
+    },
+    "scripts/unidepth_nyu_eval.py": {
+      "sha256": "cc822af50a5963f11123e3bc595d8681711793e256effebf4094a87df654ad42",
+      "unchanged_from_experiment": true
+    },
+    "scripts/upstream_source.py": {
+      "sha256": "c260242fe9f91937839abdfc025d000f0ff6852a5efcbcded037008f5d5fce94",
+      "unchanged_from_experiment": true
+    }
+  },
+  "evidence_files": {
+    "assets/course_sources.json": {
+      "original_relative_path": "sources.json",
+      "original_sha256": "88c55f7e92a1edecbb17eb63d8e405be0dec665be0da2875876a2ec136167956",
+      "repository_sha256": "27e63f35324efb7de2df4e10c9eb1894ffe9ab4947fe924554b7eaa3e093ac79",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "assets/unidepth/source_manifest.json": {
+      "original_relative_path": "third_party/UniDepth/.project3_source.json",
+      "original_sha256": "6b50870b6cc8f86034514da22814ad1d50c8b4c5b1e9d1f43b0c8214b7bda1de",
+      "repository_sha256": "6b50870b6cc8f86034514da22814ad1d50c8b4c5b1e9d1f43b0c8214b7bda1de",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "assets/unidepth/checkpoint_manifest.json": {
+      "original_relative_path": "checkpoints/unidepth-v2-vits14/source.json",
+      "original_sha256": "f88ebce045a9a4234e4f8707a31b711d35869722e0b32fd71cbeb6be20707be1",
+      "repository_sha256": "f88ebce045a9a4234e4f8707a31b711d35869722e0b32fd71cbeb6be20707be1",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "assets/framewise_checkpoint.json": {
+      "original_relative_path": "checkpoints/depth_anything_v2_vits.source.json",
+      "original_sha256": "008abd6d626a7a8acbaecb1b910741279f95f809bb2fe256198bc54f7957bfd4",
+      "repository_sha256": "008abd6d626a7a8acbaecb1b910741279f95f809bb2fe256198bc54f7957bfd4",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/summary.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/summary.json",
+      "original_sha256": "a58953969e671839b0eb12da38a464c03560bfd8e45cc7ed933be85dda6c42d2",
+      "repository_sha256": "a58953969e671839b0eb12da38a464c03560bfd8e45cc7ed933be85dda6c42d2",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/environment.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/environment.json",
+      "original_sha256": "358068ea8ef217223a5c70eed9a5a08543447241c9babbe88bad921df212fc6b",
+      "repository_sha256": "358068ea8ef217223a5c70eed9a5a08543447241c9babbe88bad921df212fc6b",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Adirondack/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Adirondack/config.json",
+      "original_sha256": "5d742533705ea7db2b0325db4033b3be867fe3ce33e3bc9b53d9d82fe0e268cd",
+      "repository_sha256": "5d742533705ea7db2b0325db4033b3be867fe3ce33e3bc9b53d9d82fe0e268cd",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Adirondack/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Adirondack/metrics.json",
+      "original_sha256": "85f7d65c361ff28c2145c09b7b1eb91ac33a767defcb32a56cca5b3f9ce3165a",
+      "repository_sha256": "85f7d65c361ff28c2145c09b7b1eb91ac33a767defcb32a56cca5b3f9ce3165a",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/ArtL/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/ArtL/config.json",
+      "original_sha256": "edc38cb3b0d127fafec31f764591b0849a6810b66f99b0442d6890c3e01cbc36",
+      "repository_sha256": "edc38cb3b0d127fafec31f764591b0849a6810b66f99b0442d6890c3e01cbc36",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/ArtL/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/ArtL/metrics.json",
+      "original_sha256": "3ac3f6e3235067b14234407e7b97c426b5f6dd6d732fea637840a9a29c599bf2",
+      "repository_sha256": "3ac3f6e3235067b14234407e7b97c426b5f6dd6d732fea637840a9a29c599bf2",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Jadeplant/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Jadeplant/config.json",
+      "original_sha256": "0b77e6c1e21d9cd6e947673600157a1030868245d554504bb16bb1dff7a3a224",
+      "repository_sha256": "0b77e6c1e21d9cd6e947673600157a1030868245d554504bb16bb1dff7a3a224",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Jadeplant/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Jadeplant/metrics.json",
+      "original_sha256": "f7e18565b6a65c3d3eb7789f6bd5a16858ff470c90ba642d8aa17986e702868b",
+      "repository_sha256": "f7e18565b6a65c3d3eb7789f6bd5a16858ff470c90ba642d8aa17986e702868b",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Motorcycle/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Motorcycle/config.json",
+      "original_sha256": "b3c7f592bb23d825ef48a75554c7505653a0db5e4c752e36b4d6675f55171364",
+      "repository_sha256": "b3c7f592bb23d825ef48a75554c7505653a0db5e4c752e36b4d6675f55171364",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Motorcycle/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Motorcycle/metrics.json",
+      "original_sha256": "80e9f5af02607861b957f7151419ff1a42e8aae147b9dbee3b466ecd22dd310c",
+      "repository_sha256": "80e9f5af02607861b957f7151419ff1a42e8aae147b9dbee3b466ecd22dd310c",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/MotorcycleE/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/MotorcycleE/config.json",
+      "original_sha256": "f3a8b20e6e9f01bd4a4c3d48ffecace59df5cb68546e4f60eb4416064050bfd7",
+      "repository_sha256": "f3a8b20e6e9f01bd4a4c3d48ffecace59df5cb68546e4f60eb4416064050bfd7",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/MotorcycleE/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/MotorcycleE/metrics.json",
+      "original_sha256": "72ea14cc716971cf73d3113030821c05ccb62c82dda47d2de530e82e2bbae0c1",
+      "repository_sha256": "72ea14cc716971cf73d3113030821c05ccb62c82dda47d2de530e82e2bbae0c1",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Piano/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Piano/config.json",
+      "original_sha256": "75bfbb46a0020eec3b7b9bfe6698f94749b029e35ed186611cdbe7e199336c01",
+      "repository_sha256": "75bfbb46a0020eec3b7b9bfe6698f94749b029e35ed186611cdbe7e199336c01",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Piano/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Piano/metrics.json",
+      "original_sha256": "a9e29cd618c8dbdfa5190d3d2cd235e24d8d5b4d942397b9d9069a78580e4a2a",
+      "repository_sha256": "a9e29cd618c8dbdfa5190d3d2cd235e24d8d5b4d942397b9d9069a78580e4a2a",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/PianoL/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/PianoL/config.json",
+      "original_sha256": "88c2d6cc642c9e28111039d27f938da7ddcf10ea3c1eb846166bc6172355a9c8",
+      "repository_sha256": "88c2d6cc642c9e28111039d27f938da7ddcf10ea3c1eb846166bc6172355a9c8",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/PianoL/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/PianoL/metrics.json",
+      "original_sha256": "a72f2fbfb64329aa1154ee0addee78e0b11072e9826be67cd1c92e95ab211bc0",
+      "repository_sha256": "a72f2fbfb64329aa1154ee0addee78e0b11072e9826be67cd1c92e95ab211bc0",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Pipes/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Pipes/config.json",
+      "original_sha256": "6d0181c1a2c0fb396ce06e9c087582bf5844f4449a2ea56d6942e9454c4c5567",
+      "repository_sha256": "6d0181c1a2c0fb396ce06e9c087582bf5844f4449a2ea56d6942e9454c4c5567",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Pipes/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Pipes/metrics.json",
+      "original_sha256": "6462021b10080fabd98b715aeb09e5998e2d69667a8b266cc2a7baace9bfd17c",
+      "repository_sha256": "6462021b10080fabd98b715aeb09e5998e2d69667a8b266cc2a7baace9bfd17c",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Playroom/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Playroom/config.json",
+      "original_sha256": "423ccdcccff17286f1fe7d00f52cc8bb2f46f096710cc891f7994c9038c8bda7",
+      "repository_sha256": "423ccdcccff17286f1fe7d00f52cc8bb2f46f096710cc891f7994c9038c8bda7",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Playroom/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Playroom/metrics.json",
+      "original_sha256": "92e7aeb228acfd2fe0757fd0fd84958709b5475ce236f058b6e6e4a4e2daf6f7",
+      "repository_sha256": "92e7aeb228acfd2fe0757fd0fd84958709b5475ce236f058b6e6e4a4e2daf6f7",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Playtable/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Playtable/config.json",
+      "original_sha256": "8e5f31d2483a4c836ff31211545d00dab3dbfcb79db179f83f22c5b24b1ac874",
+      "repository_sha256": "8e5f31d2483a4c836ff31211545d00dab3dbfcb79db179f83f22c5b24b1ac874",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Playtable/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Playtable/metrics.json",
+      "original_sha256": "aad86429a2e230dbcf79d6b6ab47f4e6b9658ec7416a51719ef71c25f026b607",
+      "repository_sha256": "aad86429a2e230dbcf79d6b6ab47f4e6b9658ec7416a51719ef71c25f026b607",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/PlaytableP/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/PlaytableP/config.json",
+      "original_sha256": "a2c78ad18c80f04af9197ac5730e369a1056c3e7bf57796e1c254c22128ac02d",
+      "repository_sha256": "a2c78ad18c80f04af9197ac5730e369a1056c3e7bf57796e1c254c22128ac02d",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/PlaytableP/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/PlaytableP/metrics.json",
+      "original_sha256": "2f33f5010e955628271b194930e13a15ee86369dd47bd5947d6b333fb6029820",
+      "repository_sha256": "2f33f5010e955628271b194930e13a15ee86369dd47bd5947d6b333fb6029820",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Recycle/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Recycle/config.json",
+      "original_sha256": "9e5546501f5b091b3fb77df4489c5d4fa9d8f70d593770cc1a08e174f850c755",
+      "repository_sha256": "9e5546501f5b091b3fb77df4489c5d4fa9d8f70d593770cc1a08e174f850c755",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Recycle/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Recycle/metrics.json",
+      "original_sha256": "31820cb31104f29cf4e7e30b7fb13897cdb92f4820c6e961613a3664836eb863",
+      "repository_sha256": "31820cb31104f29cf4e7e30b7fb13897cdb92f4820c6e961613a3664836eb863",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Shelves/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Shelves/config.json",
+      "original_sha256": "e56650e08cbac84c5c65e4d4bad73a04dc40a59f1d7945e4eb1a5365e1920c31",
+      "repository_sha256": "e56650e08cbac84c5c65e4d4bad73a04dc40a59f1d7945e4eb1a5365e1920c31",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Shelves/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Shelves/metrics.json",
+      "original_sha256": "27d8de23d7e1e242085850a2f9b79517acf8c7e7326ba9f19e278a1714893c8e",
+      "repository_sha256": "27d8de23d7e1e242085850a2f9b79517acf8c7e7326ba9f19e278a1714893c8e",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Teddy/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Teddy/config.json",
+      "original_sha256": "6f12df4db54187f04c1fc3f0279fadfbf08ca49940401a5f5eb6f83a5cd918a9",
+      "repository_sha256": "6f12df4db54187f04c1fc3f0279fadfbf08ca49940401a5f5eb6f83a5cd918a9",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Teddy/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Teddy/metrics.json",
+      "original_sha256": "65853de04457455b6d577d8cf386c6f8edd65d090b9f1dae5513a39d9c07609d",
+      "repository_sha256": "65853de04457455b6d577d8cf386c6f8edd65d090b9f1dae5513a39d9c07609d",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Vintage/config.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Vintage/config.json",
+      "original_sha256": "fc06c0bbf5ee8d76cba93c4409ea776fcb08951d41486ca2b8ea22b084c5d313",
+      "repository_sha256": "fc06c0bbf5ee8d76cba93c4409ea776fcb08951d41486ca2b8ea22b084c5d313",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1a-stereo/scenes/Vintage/metrics.json": {
+      "original_relative_path": "outputs/stereo_baseline_v1/Vintage/metrics.json",
+      "original_sha256": "05dec100f665536410c14199fd03b99cd239ff5171bd4edc56a77de2413bef06",
+      "repository_sha256": "05dec100f665536410c14199fd03b99cd239ff5171bd4edc56a77de2413bef06",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part1b-framewise/smoke_user_report.json": {
+      "original_relative_path": "reports/server_smoke_user_report.json",
+      "original_sha256": "7c2651c678317113ba9e2409c367e891beb0d98ea1e700a7080ac391cb530867",
+      "repository_sha256": "0abc0676e2546d65f9340b67eeae54d47746fba346e548761a579ae33c5fa272",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part2a-nyu/dev795/summary.json": {
+      "original_relative_path": "outputs/server_results/unidepth_dev795_20261110T072104Z/summary.json",
+      "original_sha256": "64c129f2b02b7228e11c1e889f2a0d112d0882dc8127442ae6a36c2b4c6d8623",
+      "repository_sha256": "64c129f2b02b7228e11c1e889f2a0d112d0882dc8127442ae6a36c2b4c6d8623",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part2a-nyu/test654/summary.json": {
+      "original_relative_path": "outputs/server_results/unidepth_test654_20261110T072238Z/summary.json",
+      "original_sha256": "edd20624c94a7e065195a5ad6f59a3aa536bb47185ca18035832c34448652cc8",
+      "repository_sha256": "edd20624c94a7e065195a5ad6f59a3aa536bb47185ca18035832c34448652cc8",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part2a-nyu/development_numeric_audit.json": {
+      "original_relative_path": "reports/nyu_full_review_20261110/development_numeric_audit.json",
+      "original_sha256": "9ad7c2291a26178712f4f1a7b09ef07659f488be1834e357a9f46e800cb1ff2e",
+      "repository_sha256": "bb470ecd4376c3f1a75d349385f935c2ce4f595a88382de7aa98979de0a6820b",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part2a-nyu/test_numeric_audit.json": {
+      "original_relative_path": "reports/nyu_full_review_20261110/test_numeric_audit.json",
+      "original_sha256": "b1d791b2d2244ed8129ffb504696cb9c152d31565a6fc18a45a44d1879a7cc83",
+      "repository_sha256": "4ddfe98c7c00d8952671d51af4dbc64f465fe27757ed20f6ccf8c83361fd5331",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part2a-nyu/development_consistency.json": {
+      "original_relative_path": "reports/nyu_full_review_20261110/development_consistency.json",
+      "original_sha256": "925599d111ea2a538f1506b726478584b581427ab3b855f640f24c886fb44ac6",
+      "repository_sha256": "44b643719e8d1d532b0f8a76d75d0022127a7361fbd2ee2c7778aaf2e59f18a7",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part2a-nyu/completed_baseline.json": {
+      "original_relative_path": "reports/nyu_full_review_20261110/completed_baseline.json",
+      "original_sha256": "f3aef588f83db093b854ebc0c6661f3cae968922a3746a32ba8b2890ae8da543",
+      "repository_sha256": "71816f005479e068a6da5a14ae7a73208c9d710ac8da760636fa7ad473d02653",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "results/part2a-nyu/pre_test_baseline_freeze.json": {
+      "original_relative_path": "reports/nyu_dev20_review_20261106/baseline_freeze.json",
+      "original_sha256": "420f89eee8dac7cbc3eda1d690ef14a216b8ce88b4fb01cff57eb9faf5991ae4",
+      "repository_sha256": "420f89eee8dac7cbc3eda1d690ef14a216b8ce88b4fb01cff57eb9faf5991ae4",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "assets/nyu_data_validation.json": {
+      "original_relative_path": "reports/new_dataset_audit_20261105/redownload_validation.json",
+      "original_sha256": "c3932bf2c401846b356a36393349f858066d54dd1bc8182ec6e0bb328efd0dcb",
+      "repository_sha256": "88c823f38290a911bd81862fad4e93077a556c41c97dfb9f948f30f44cf50033",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    },
+    "reports/video_source_evidence.json": {
+      "original_relative_path": "reports/video_source_audit/evidence.json",
+      "original_sha256": "2f293b528c3e96d88bd5b8adad138e17595e31e647fc8d589f1617126a861caa",
+      "repository_sha256": "7f3a8bfa69ce4c32efc65fd2e3cb1fb862604bcfb2c69c31228246efcdc13b15",
+      "transformation": "Local absolute paths replaced by portable relative paths; numerical fields retained"
+    }
+  }
+}

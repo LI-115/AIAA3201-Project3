@@ -1,0 +1,14 @@
+{
+  "scene": "Piano",
+  "mae_px": 1.2486626911106133,
+  "valid_fraction": 0.8185264125970161,
+  "gt_valid_pixels": 321854,
+  "evaluated_pixels": 263446,
+  "absolute_error_sum_px": 328955.19132232666,
+  "width": 707,
+  "height": 481,
+  "num_disparities": 80,
+  "matcher_seconds_mean": 0.02637440268881619,
+  "matcher_seconds_std": 0.0005924057417400859,
+  "gpu_peak_memory_bytes": null
+}

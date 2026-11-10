@@ -1,0 +1,25 @@
+# Local datasets, environments, model sources, checkpoints and predictions
+/.venv/
+/envs/
+/data/
+/checkpoints/
+/third_party/
+/downloads/
+/outputs/
+/logs/
+/.unidepth_bundle_manifest.json
+/LOCAL_CONTEXT.md
+/.env
+/.env.*
+*.partial
+*.tar.gz
+*.zip
+*.npy
+*.npz
+*.pth
+*.safetensors
+*.mat
+*.h5
+__pycache__/
+*.pyc
+.DS_Store

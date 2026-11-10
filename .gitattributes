@@ -1,0 +1,10 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+# Preserve archived csv.writer CRLF bytes and their recorded hashes.
+*.csv -text whitespace=cr-at-eol
+*.png binary
