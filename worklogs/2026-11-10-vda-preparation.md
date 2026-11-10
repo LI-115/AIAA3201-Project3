@@ -75,4 +75,7 @@ T01的70/100素材问题未改变。素材/许可锁定后另建正式入口，�
 - 本地 `python3 scripts/verify_repository.py`：PASS，149候选文件、188本地链接、14冻结脚本和46历史证据hash一致；精简Stereo/NYU表格一致。此检查未重读NYU完整数据/预测。
 - 新CPU契约及归档核验PASS；最终1/23帧summary中的runner、解码器、资产工具和requirements的hash均与当前文件匹配。
 - `PIP_CERT=/etc/ssl/cert.pem bash scripts/setup_video_env.sh` 幂等执行PASS，pip无依赖冲突；未写入系统或原环境。
-- GitHub分支/草稿PR及远端CI在完成后继续补记；不把计划当作已发布。
+- 实现commit `ec6e126a0a0af2343ee55ede1e508e7152690e6f` 已推送 `origin/feat/vda-preparation`，[草稿PR #1](https://github.com/LI-115/AIAA3201-Project3/pull/1)已建立，未合并；仓库保持私有。此次收尾证据作为后续真实文档提交，不回写该commit。
+- [push CI](https://github.com/LI-115/AIAA3201-Project3/actions/runs/42791014327)与[PR CI](https://github.com/LI-115/AIAA3201-Project3/actions/runs/42791075740)均SUCCESS。PR CI于2026-11-10 17:29:23（Asia/Shanghai）完成：Ubuntu/Python3.12安装requirements-checks后，stereo/NYU/framewise/video契约和仓库核验逐项成功。该Linux CI没有安装VDA模型环境、没有下载权重或运行GPU。
+- 推送后实查分支与远端同步、工作区干净；Git不追踪data/checkpoints/third_party/envs/outputs/downloads/logs或LOCAL_CONTEXT。用户授权身份仍为LI-115；未对队友发送消息、未绑定A/B，草稿等待人工复核。
+- 本次收尾记录于17:30左右（Asia/Shanghai），对应精确提交时间以Git记录为准。
