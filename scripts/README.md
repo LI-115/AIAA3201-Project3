@@ -38,3 +38,9 @@
 - `check_shared_video_frames.py`：短片/100/101、缺失/篡改/重复、非有限预测等CPU检查，已加入CI。
 
 正式命令见 [统一说明](../docs/parts/video-comparison.md)。
+
+2026-11-12补充工具：
+
+- `package_shared_video.py`：白名单可重现USTAR传输包，防Mac AppleDouble混入PNG清单。
+- `watch_gpu_idle.py`：只读NVML采样门禁，无未知compute PID、0%利用率、显存阈值及稳定采样；不保证独占、不终止任务。
+- `compare_course_video.py`：先审计两方法同源结果，再输出同步三列视频/全帧联系表和描述性分布，非质量指标。

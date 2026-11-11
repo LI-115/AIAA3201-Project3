@@ -31,6 +31,10 @@ Codex在 `feat/vda-preparation` 固定官方离线Small源码/权重并实际下
 
 用户转述老师规则为min(真实源帧数,100)，指定过山车正式使用全部70帧，素材数量阻塞解除。已生成并重新核验70张共享RGB PNG，新增两模型同一PNG/manifest的严格入口及审计，两个模型资产/输入CPU预检通过；新GPU分支尚未运行，当前SSH复用认证失败。历史smoke、原14脚本和46份JSON证据保持原样。[本轮记录](worklogs/2026-11-11-video-rule-and-shared-inputs.md)、[规则来源](assets/video/course_protocol_20261111.json)、[70帧证据](results/video-inputs/README.md)。
 
+## 2026-11-12 · 正式70帧服务器准备与等待计算窗口
+
+用户重新认证成功，代码与完整70PNG已传入独立服务器目录，两个原环境全部输入/模型资产预检PASS。修复Mac tar的AppleDouble打包问题，新增可重现USTAR、只读空闲门禁和先审计再生成的并排工具，CPU夹具测试通过。GPU有其他活动任务，按用户要求等待空闲，未启动正式推理。[本轮记录](worklogs/2026-11-12-formal-video-comparison.md)。
+
 ## 下一步
 
 1. 帧数规则已由用户转述老师澄清，当前正式70帧；Canvas最新版本和截止仍待核对（T01其余项）。

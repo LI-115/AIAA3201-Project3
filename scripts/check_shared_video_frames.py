@@ -4,6 +4,8 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import tarfile
+import shutil
 
 import cv2
 import numpy as np
@@ -11,6 +13,9 @@ import numpy as np
 from shared_video_frames import PROTOCOL, load_shared, prepare, require, selected_count, write_json
 from course_video_infer import parse_args, save_visuals
 from audit_course_video import audit
+from package_shared_video import package
+from compare_course_video import compare
+from watch_gpu_idle import idle
 from vda_assets import digest
 
 
@@ -98,6 +103,28 @@ def main():
                            'depth_min': 0., 'depth_max': 2.}
                 write_json(vis / 'summary.json', summary)
                 assert audit(vis, output, expected, policy)['audit'] == 'PASS'
+                packed = root / 'portable.tar'
+                packed_again = root / 'portable_again.tar'
+                pack_info = package(output, expected, packed, 'portable', policy)
+                package(output, expected, packed_again, 'portable', policy)
+                assert digest(packed) == digest(packed_again) == pack_info['archive_sha256']
+                with tarfile.open(packed) as archive:
+                    members = archive.getmembers()
+                    assert len(members) == 6 and all(m.isfile() for m in members)
+                    assert all(not m.pax_headers and m.uname == m.gname == '' for m in members)
+                    assert all('/._' not in m.name and m.name.startswith('portable/') for m in members)
+                rejects(lambda: package(output, expected, root / 'bad.tar', '../escape', policy))
+                methods = {}
+                for method in ['dav2', 'vda']:
+                    folder = root / f'synthetic_{method}'
+                    shutil.copytree(vis, folder)
+                    synthetic = dict(summary, method=method, precision='synthetic fixture; no model inference')
+                    write_json(folder / 'summary.json', synthetic)
+                    methods[method] = folder
+                compared = compare(methods['dav2'], methods['vda'], output, expected, root / 'pair_fixture', policy)
+                assert compared['frame_count'] == 3 and compared['contact_sheets'] == 1
+                assert compared['quality_metrics_computed'] is False and compared['visual_review_completed'] is False
+                rejects(lambda: compare(methods['vda'], methods['dav2'], output, expected, root / 'swapped', policy))
                 depths[0, 0, 0] = np.nan
                 np.savez_compressed(vis / 'depths.npz', depths=depths, frame_indices=np.arange(3), fps=25.)
                 summary['predictions_sha256'] = digest(vis / 'depths.npz')
@@ -108,6 +135,11 @@ def main():
         rejects(lambda: parse_args(common))  # Missing output; cannot silently run.
     assert parse_args(common + ['--validate-only']).validate_only
     assert parse_args(common + ['--output', 'unused']).warmup_calls == 1
+    base = {'utilization_percent': 0, 'memory_used_mib': 478, 'processes': [{'pid': 1, 'memory_mib': 470}]}
+    assert idle(base, {1})
+    assert not idle(dict(base, utilization_percent=100), {1})
+    assert not idle(dict(base, processes=[*base['processes'], {'pid': 2, 'memory_mib': 1000}]), {1})
+    assert not idle(dict(base, memory_used_mib=3000), {1})
     # Small real-input evidence is checked in CI without downloading PNGs or models.
     from vda_assets import ROOT
     folder = ROOT / 'results/video-inputs/rollercoaster70'

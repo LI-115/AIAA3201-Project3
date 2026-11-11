@@ -1,6 +1,6 @@
 # 项目状态与待办
 
-最后更新：2026-11-11，Asia/Shanghai。本轮接手分支 `feat/vda-preparation`；状态须由实际日志或产物支持，详细历史见 [WORKLOG](WORKLOG.md)。
+最后更新：2026-11-12，Asia/Shanghai。本轮接手分支 `feat/vda-preparation`；状态须由实际日志或产物支持，详细历史见 [WORKLOG](WORKLOG.md)。
 
 ## 已完成
 
@@ -24,7 +24,7 @@
 |---|---|---|---|---|
 | T01 | 确认课程版本、截止日期和视频帧数口径 | 帧数规则已由用户转述老师澄清；版本/截止仍待核对 | 两人共同，A 汇总 | 记录说明来源及日期，锁定视频和帧清单 |
 | T02 | 固定并准备 Video Depth Anything-Small | 已验收：Linux独立环境、CUDA FP16 / 518的1/23帧及双端审计 | A；本轮 AI 完成准备与验证 | 固定 commit/权重哈希，服务器最小输入验证 |
-| T03 | 正式同源70帧 DAV2 与 VDA 对照 | 70帧PNG/新严格入口及CPU预检通过；待重新登录/协调GPU运行 | A，B 复核 | 同一帧清单、原始深度、固定色图、视频、性能记录 |
+| T03 | 正式同源70帧 DAV2 与 VDA 对照 | 服务器两原环境70帧/资产预检PASS；用户要求等待满载GPU空闲后运行 | A，B 复核 | 同一帧清单、原始深度、固定色图、视频、性能记录 |
 | T04 | NYU 开发集误差诊断 | 未开始 | B | 仅开发数据的问题记录、代表案例、明确研究假设 |
 | T05 | 一个改进、消融与最终评价 | 等待 T04；正式执行按路线接续视频基线 | B，A 复核 | 基线、机制对照、冻结参数、完整最终评价 |
 | T06 | 背景虚化应用 | 未开始 | B，A 复核展示 | 固定焦点/设置、原始与改进输出、失败例 |
@@ -47,7 +47,7 @@ Part 1-B 和Part 2-B 尚无正式70帧对照结果。早先CPU/CUDA单/双窗口
 
 GitHub授权可用，仓库保持私有；当前在 `feat/vda-preparation`、草稿PR #1，接手工作区干净，未发现其他视频任务占用记录。本地原实验数据、UniDepth 权重与 dev/test 浮点预测文件存在；本轮不重读 NYU 全集、不重算冻结基线。本机为 macOS arm64。早先BatchMode登录失败后，用户手动认证并确认GPU协调，现已成功复用SSH；在独立快照/独立Python3.12.16环境完成CUDA验证，未移动原环境。A6000仍有其他用户常驻服务，未建立独占状态。
 
-T02已通过 [CUDA证据](results/part2b-video/README.md)：FP16 autocast、tensor `[1,32,3,518,924]`、输出1/23张有限float32；服务器原视频审计及本地精确无损PNG输入审计通过。Mac/Linux虽视频SHA相同，解码RGB不同（最大通道差5/255），不得宣称本地视频重解码逐字节匹配。2026-11-11用户转述老师规则后，100/70素材数量阻塞已解除。新 `shared_video_frames.py`、`course_video_infer.py` 和 `audit_course_video.py` 已实现，70张PNG全部重新读回核验，两个模型资产/输入CPU预检PASS；[命令](docs/parts/video-comparison.md)。本轮SSH复用认证失败，未取得当前GPU状态，未执行新GPU入口。
+T02已通过 [CUDA证据](results/part2b-video/README.md)：FP16 autocast、tensor `[1,32,3,518,924]`、输出1/23张有限float32；服务器原视频审计及本地精确无损PNG输入审计通过。Mac/Linux虽视频SHA相同，解码RGB不同（最大通道差5/255），不得宣称本地视频重解码逐字节匹配。2026-11-11用户转述老师规则后，100/70素材数量阻塞已解除。新 `shared_video_frames.py`、`course_video_infer.py` 和 `audit_course_video.py` 已实现，70张PNG全部重新读回核验，两个模型资产/输入CPU预检PASS；[命令](docs/parts/video-comparison.md)。2026-11-12重新认证已成功；代码和完整70PNG传至独立目录，两个原环境全部PNG/模型资产预检PASS。GPU初查100%利用率、其他计算任务活动，用户明确选择等待；只读监测已启动，尚未执行正式GPU入口。
 
 下一步传输并核验**完整PNG目录**，在实际登录和共享GPU协调后，分别运行新入口并审计，再制作并排视频/正常与失败例。旧 `vda_smoke.py` 仍只接受1/23/32帧，冻结DAV2和历史pilot标签保留。
 

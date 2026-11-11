@@ -69,3 +69,35 @@ export PROJECT3_SHARED_SHA=7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a49
 同步计时排除PNG读取、模型加载、预热与输出，包含高层官方推理的预处理/传输/网络/回原尺寸；DAV2循环还含逐帧检查/堆叠，VDA还含窗口拼接。不是纯网络forward计时；FP32/FP16及并发差异必须披露，VDA摊销耗时不是逐帧独立延迟。峰值allocated/reserved是本进程分配器值，不是整卡独占占用。
 
 原视频没有米制深度GT，不计算虚构RMSE；整段各自固定映射与极性，不逐帧归一化。后续仍需双方法同源结果审计、同步并排视频、具体正常/失败帧分析与人工视觉复核。当前没有新的正式预测、性能结果或稳定性结论。
+
+
+## 2026-11-12服务器准备与便携传输
+
+本次已实际复用用户认证、传输代码与70PNG，并在原framewise和VDA两套解释器中通过全部输入/资产CPU预检。GPU发现其他计算进程满载，用户选择先准备并等待空闲；没有在繁忙GPU上抢跑。当前进展见 [本次日志](../../worklogs/2026-11-12-formal-video-comparison.md)。
+
+Mac原生tar可能自动加入 `._*.png` AppleDouble和xattr，严格loader会把它们视为多余帧并拒绝。已新增可重现USTAR白名单打包工具，不放宽输入检查：
+
+```bash
+envs/video/bin/python scripts/package_shared_video.py \
+  --frames-root outputs/course_shared_rollercoaster70_20261111 \
+  --expected-manifest-sha256 7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300 \
+  --prefix course_shared_rollercoaster70_portable_20261112 \
+  --output downloads/shared70_portable.tar
+```
+
+该归档只含70PNG+3JSON，清单和像素不变；无xattr/AppleDouble/机器owner，实际重生成的归档SHA与已验证传输包一致。传输后按新前缀设置frames-root并再验证，不能自行忽略额外PNG或重解码视频。
+
+`watch_gpu_idle.py`只读监测NVIDIA：先人工辨认原常驻服务PID，允许名单之外的compute PID必须全部退出、util=0且显存低于阈值，连续3次15秒采样才输出ready。不会终止任务、占位或保证独占；新进程即使暂时util=0也不会被当作空闲。正式运行前仍检查即时状态。
+
+运行及审计完成后，`compare_course_video.py`先验证两个方法同一清单/RGB与原始浮点，再生成RGB/DAV2/VDA三列固定色标视频、0/中间/末帧PNG和覆盖全部源帧的联系表。分布CSV只是描述，不是无GT的质量/稳定性分数：
+
+```bash
+envs/video/bin/python scripts/compare_course_video.py \
+  --dav2-run outputs/course_dav2_70_20261112 \
+  --vda-run outputs/course_vda_70_20261112 \
+  --frames-root outputs/course_shared_rollercoaster70_20261111 \
+  --expected-manifest-sha256 7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300 \
+  --output outputs/course_video_comparison_20261112
+```
+
+此处对照命令在取得正式输出后才执行，不代表当前已有结果。模型输出完整性、视频可解码与人工视觉结论分别记录；不从静态分布变化直接推断闪烁，也不声称重新运行了模型来“独立复现”。

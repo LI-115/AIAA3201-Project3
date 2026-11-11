@@ -1,6 +1,6 @@
 # AI 迁移与接手文档
 
-版本：2026-11-11。面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
+版本：2026-11-12。面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
 
 ## 1. 项目及协作目标
 
@@ -47,7 +47,7 @@ NYU 固定：dev795/test654；filled depths 米；RGB axes 转为480×640；crop
 
 新入口 `shared_video_frames.py` 已一次性完整扫描70源帧，保存70张无损PNG；清单SHA `7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`。`course_video_infer.py` 同时支持DAV2/VDA，强制相同显式manifest SHA和每张PNG/RGB hash；DAV2新增严格固定权重及源码校验，原冻结脚本不改。两个模型的本地资产和输入预检PASS。[输入证据](results/video-inputs/README.md)。
 
-新GPU分支尚未实际运行，本轮SSH复用认证失败，不能沿用昨天的GPU占用/协调记录声称当前可运行。准备器输出不是模型结果；后续按 [统一运行说明](docs/parts/video-comparison.md) 传输完整PNG并验证，实际登录/协调后执行新入口、审计与并排分析。
+新GPU分支尚未实际运行。2026-11-12用户再次认证已成功，独立服务器快照7cb6094及完整70PNG已传输，两个原位环境预检PASS。GPU被其他任务占满，用户明确要求等待空闲，只读watcher在运行；不得因有空余显存就抢跑，也不能把采样空闲说成独占。Mac tar附加AppleDouble曾被拒绝，改用package_shared_video.py便携USTAR并严格再验，不忽略额外PNG。准备器输出不是模型结果；后续按 [统一运行说明](docs/parts/video-comparison.md) 传输完整PNG并验证，实际登录/协调后执行新入口、审计与并排分析。
 
 VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `256875362cff76724b920335dfb4b29dd611f66e`，权重 SHA `13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609`。`vda_assets.py` 严格验证47文件及权重；`setup_video_env.sh` 创建独立 `envs/video`，不继承冻结环境。CPU FP32、input_size98 / max_res224 的1/23帧真实输入已运行且审计通过。实际tensor为 `[1,32,3,98,168]`；23帧执行2窗口，内部填充不计源帧。官方相对预测重叠拟合/混合保持不变，不使用 GT。
 
