@@ -16,7 +16,7 @@
 | 问题与方法关系 | [总 README](../../../README.md)、课程要求 | 两人组织论述和引用 |
 | 双目基线 | [Part 1-A](../part1a-stereo/README.md) | 遮挡/低纹理案例分析 |
 | 米制单目基线 | [Part 2-A](../part2a-nyu/README.md) | 协议说明、表格、误差解释 |
-| 视频比较 | [Part 1-B](../part1b-framewise/README.md)、[Part 2-B](../part2b-video/README.md) | 完成正式 100 帧实验 |
+| 视频比较 | [Part 1-B](../part1b-framewise/README.md)、[Part 2-B](../part2b-video/README.md) | 完成min(源帧数,100)规则下的正式同源对照（本片70帧） |
 | 一个改进 | [Part 3](../part3-improvement/README.md) | 假设、消融、最终测试、失败例 |
 | 应用 | [应用 README](../application/README.md) | 固定设置的演示 |
 | 复现与贡献 | [WORKLOG](../../../WORKLOG.md)、[协作](../../collaboration/README.md) | 最终人员署名、实际贡献和 AI 披露 |
@@ -28,7 +28,7 @@ Related Work 按既有课程工作线覆盖 SGM、KITTI、DPT、Depth Anything�
 - [ ] 版本/截止日/组员署名确认；正文页数和匿名/实名要求正确。
 - [ ] 每个主结论对应实际产物；没有把 smoke、计划或不同平台计时混作完成结果。
 - [ ] 指标单位、有效区域、crop、聚合、数据划分与精度全部披露。
-- [ ] 视频 100 帧来源及选择方式、模型对照和显示映射可追溯。
+- [ ] 视频min(源帧数,100)口径、来源及选择方式、模型对照和显示映射可追溯。
 - [ ] 改进已冻结且测试不参与选参，负面结果和失败例保留。
 - [ ] 从干净 clone 完成 CPU 检查，并按条件复现代表任务；不声称此次已完成干净 GPU 复现。
 - [ ] 私有访问配置完成；临近最终提交时由仓库所有者按课程要求决定公开，检查材料使用条件。

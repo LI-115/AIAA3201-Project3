@@ -6,6 +6,7 @@
 
 | 文件 | 用途 |
 |---|---|
+| [video/course_protocol_20261111.json](video/course_protocol_20261111.json) | 用户转述老师的min(源帧数,100)规则、指定70帧源hash及证据边界 |
 | [course_sources.json](course_sources.json) | 从原课程PDF提取的官方链接，PDF不再分发 |
 | [export_provenance.json](export_provenance.json) | 原14脚本hash、46份JSON的原/导出hash及路径转换说明 |
 | [framewise_checkpoint.json](framewise_checkpoint.json) | DAV2官方权重来源及hash |

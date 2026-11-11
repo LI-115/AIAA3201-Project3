@@ -25,6 +25,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/check_nyu_protocol.py
 .venv/bin/python scripts/check_framewise_io.py
 .venv/bin/python scripts/check_video_contract.py
+.venv/bin/python scripts/check_shared_video_frames.py
 .venv/bin/python scripts/verify_repository.py
 ```
 
@@ -75,3 +76,5 @@ VDA现有独立入口 `VIDEO_PYTHON=python3.12 bash scripts/setup_video_env.sh`�
 - 传输完成后验证大小和哈希，尤其 NYU 浮点预测；不要审计还在写入的文件。
 
 回到 [项目入口](../../README.md)。
+
+2026-11-11视频帧数已由用户转述老师澄清为min(N,100)。正式70帧共享PNG及新入口CPU预检通过，GPU分支未运行；按 [统一入口](../parts/video-comparison.md) 复用原位解释器和资产。当前SSH复用认证未成功，不依据旧会话推断当前GPU可用。

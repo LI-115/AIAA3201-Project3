@@ -1,0 +1,71 @@
+# DAV2 / VDA 正式共享输入入口
+
+2026-11-11用户转述老师解释：**超过100帧取前100，不足100取全部**。因此原指定过山车正式使用全部70真实源帧，不需要换视频或补帧。[来源及规则](../../assets/video/course_protocol_20261111.json)标明这是用户转述，未独立查看教师原文。原70帧完整性核查依然有效，旧“必须100帧”的阻塞解释已被本次澄清取代。
+
+## 本轮已完成的范围
+
+完整扫描源MP4至EOF，核对源SHA/字节数及70帧后，一次性输出70张360×640 RGB无损PNG；原始960×540 RGB和缩放RGB均记录字节hash。两模型的新入口读取同一份PNG，不再分别解码MP4，因此可严格检查跨平台传输后的输入是否相同。
+
+已实际重新读回70张PNG并核对文件/像素hash；DAV2/VDA源码、权重和共享输入预检均PASS。完整输入在忽略的 `outputs/course_shared_rollercoaster70_20261111`，清单SHA为 `7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`；[小型证据](../../results/video-inputs/README.md)。**正式GPU入口尚未执行**：本轮已认证SSH连接未能复用，返回认证失败。
+
+冻结 `framewise_baseline.py`、`run_stage1b_server.sh` 与 `vda_smoke.py` 保留。旧入口的 `--pilot-70` / `course_clip=false` 是历史语义，不用于本次正式运行，不把旧smoke事后改名当完成。
+
+## 已实际执行的准备与预检
+
+```bash
+envs/video/bin/python scripts/shared_video_frames.py \
+  --video third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
+  --expected-video-sha256 7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8 \
+  --output outputs/course_shared_rollercoaster70_20261111
+
+envs/video/bin/python scripts/shared_video_frames.py \
+  --verify outputs/course_shared_rollercoaster70_20261111 \
+  --expected-manifest-sha256 7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300
+
+envs/video/bin/python scripts/course_video_infer.py --method dav2 \
+  --frames-root outputs/course_shared_rollercoaster70_20261111 \
+  --expected-manifest-sha256 7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300 \
+  --validate-only
+# 同参数 --method vda：资产及输入预检PASS，不导入Torch/不执行推理
+envs/video/bin/python scripts/check_shared_video_frames.py
+```
+
+已有不匹配资产拒绝、不覆盖。DAV2新入口严格使用原固定commit/权重SHA，VDA使用已验证官方offline Small。CPU检查覆盖真实短片、70/100/101帧、选取min(N,100)、源hash/EOF计数、缺帧/多帧/改像素/重复源编号拒绝、固定色标视频及NaN预测拒绝；合成预测只存在临时测试目录，不是模型结果。
+
+## GPU运行与审计：准备好但尚未执行
+
+先重新建立实际SSH认证，核查共享GPU/进程并协调测量窗口。保留所有原环境位置，使用已有解释器；可用 `--asset-root` 指向已有已核验资产目录，不复制或搬动venv。机器实际位置见忽略的LOCAL_CONTEXT。
+
+将代码及**完整70张PNG、frame_manifest.json、course_protocol.json、status.json**传至独立工作目录。不得只传Git中的小清单，然后在另一平台重新解码来冒充相同RGB；可传原始已生成PNG目录，传完再次执行 `--verify`。以下变量填入实际解释器/资产根目录，不写入Git：
+
+```bash
+export PROJECT3_DAV2_PYTHON=/absolute/path/to/existing/framewise/bin/python
+export PROJECT3_VDA_PYTHON=/absolute/path/to/existing/video/bin/python
+export PROJECT3_DAV2_ASSETS=/absolute/path/to/existing/dav2/project
+export PROJECT3_VDA_ASSETS=/absolute/path/to/existing/vda/project
+export PROJECT3_SHARED_INPUT=outputs/course_shared_rollercoaster70_20261111
+export PROJECT3_SHARED_SHA=7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300
+
+# 两个方法先分别validate-only，再协调后串行运行；必须使用新输出目录
+"$PROJECT3_DAV2_PYTHON" scripts/course_video_infer.py --method dav2 \
+  --frames-root "$PROJECT3_SHARED_INPUT" --expected-manifest-sha256 "$PROJECT3_SHARED_SHA" \
+  --asset-root "$PROJECT3_DAV2_ASSETS" --output outputs/course_dav2_70_20261111
+"$PROJECT3_VDA_PYTHON" scripts/course_video_infer.py --method vda \
+  --frames-root "$PROJECT3_SHARED_INPUT" --expected-manifest-sha256 "$PROJECT3_SHARED_SHA" \
+  --asset-root "$PROJECT3_VDA_ASSETS" --output outputs/course_vda_70_20261111
+
+"$PROJECT3_VDA_PYTHON" scripts/audit_course_video.py \
+  --output outputs/course_vda_70_20261111 --frames-root "$PROJECT3_SHARED_INPUT" \
+  --expected-manifest-sha256 "$PROJECT3_SHARED_SHA"
+# DAV2输出同样审计；可用同一CPU解释器检查两个方法，不需要GPU。
+```
+
+## 输出与结论边界
+
+每个新运行保存输入/协议副本、源与模型hash、原始float32 NPZ、固定全段色标视频、少量预览、summary/status、实际网络输入和精度、pip freeze及GPU前后快照。状态分别记录“推理完成”“帧数规则满足”“视觉验收尚未完成”，不由输入准备或单模型成功直接宣布整个视频实验完成。
+
+默认input_size518，DAV2保持FP32，VDA保持官方FP16 autocast/FP32参数；每方法默认一次预热，DAV2为首帧，VDA为首真实帧通过官方32帧填充窗口。VDA对70源帧按原机制运行4个窗口、内部末帧填充28个，返回70张；内部128次模型帧计算不计额外源帧。
+
+同步计时排除PNG读取、模型加载、预热与输出，包含高层官方推理的预处理/传输/网络/回原尺寸；DAV2循环还含逐帧检查/堆叠，VDA还含窗口拼接。不是纯网络forward计时；FP32/FP16及并发差异必须披露，VDA摊销耗时不是逐帧独立延迟。峰值allocated/reserved是本进程分配器值，不是整卡独占占用。
+
+原视频没有米制深度GT，不计算虚构RMSE；整段各自固定映射与极性，不逐帧归一化。后续仍需双方法同源结果审计、同步并排视频、具体正常/失败帧分析与人工视觉复核。当前没有新的正式预测、性能结果或稳定性结论。

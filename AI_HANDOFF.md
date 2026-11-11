@@ -1,6 +1,6 @@
 # AI 迁移与接手文档
 
-版本：2026-11-10。面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
+版本：2026-11-11。面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
 
 ## 1. 项目及协作目标
 
@@ -13,9 +13,9 @@ AIAA3201 Introduction to Computer Vision 的两人课程 Project 3，主题是 M
 | 部分 | 实际状态 | 证据及边界 |
 |---|---|---|
 | Part 1-A | 15 场景 StereoSGBM 全量 | 数值、逐场景配置/指标、环境和总览已归档 |
-| Part 1-B | 单帧服务器验证 | 用户提供 stdout：0.0626 s/frame、0.40 GiB；预览未取回，未做100帧 |
+| Part 1-B | 单帧服务器验证 | 用户提供 stdout：0.0626 s/frame、0.40 GiB；预览未取回，未做正式70帧 |
 | Part 2-A | dev795/test654 全量完成 | 服务器输出已下载；完整浮点预测本地逐张重算，与 CSV/summary 一致；预览已检查 |
-| Part 2-B | T02准备/最小验证通过；正式100帧待完成 | 固定资产、独立Linux环境、CUDA FP16 / 518的1/23帧smoke；服务器与本地精确输入审计通过；[证据](results/part2b-video/README.md) |
+| Part 2-B | T02通过；共享70帧准备/CPU预检通过，正式推理待运行 | 固定资产、独立Linux环境、CUDA FP16 / 518的1/23帧smoke；服务器与本地精确输入审计通过；[证据](results/part2b-video/README.md) |
 | Part 3 / 应用 | 未开始 | 边缘细化/背景虚化只是候选 |
 | 最终报告与提交 | 未完成 | Canvas 最新版本和确切日期待核对 |
 
@@ -43,9 +43,11 @@ NYU 固定：dev795/test654；filled depths 米；RGB axes 转为480×640；crop
 
 ## 5. 当前真正阻塞项
 
-人类明确要求视频 **100 个原始帧**。指定过山车官方完整输入只有70帧，不是传输/解码错误；已核对两种解码及官方DAVIS清单。[证据](reports/VIDEO_100_FRAME_CHECK.md)。其他检查视频80/70帧，PNG为分割mask，不能用于深度定量。不得重复、插值、拼不同场景、静默换视频、或把70帧标完成。
+**2026-11-11更新：视频数量阻塞已解除。** 用户转述已问老师：“超过100帧用100，不够就用原本的”。正式取前 `min(真实源帧数,100)`；原指定过山车70帧全部可用，无需换视频或补帧。[规则/来源](assets/video/course_protocol_20261111.json)明确为用户转述，未独立查看教师原文。旧报告70帧事实保留，旧必须100帧的解释被本次澄清取代，不重新归类旧smoke/pilot。
 
-获取新指定素材/明确替代许可并记录来源后，再做100帧正式运行。现有DAV2代码固定输入路径、记录源/权重哈希，但不强制它们等于清单中的预期值；没有显式视频参数。不能将改名替换视为来源核验。应为获准的新输入新增显式入口和严格的源/权重校验、固定视频与帧清单，保持原代码不变。
+新入口 `shared_video_frames.py` 已一次性完整扫描70源帧，保存70张无损PNG；清单SHA `7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`。`course_video_infer.py` 同时支持DAV2/VDA，强制相同显式manifest SHA和每张PNG/RGB hash；DAV2新增严格固定权重及源码校验，原冻结脚本不改。两个模型的本地资产和输入预检PASS。[输入证据](results/video-inputs/README.md)。
+
+新GPU分支尚未实际运行，本轮SSH复用认证失败，不能沿用昨天的GPU占用/协调记录声称当前可运行。准备器输出不是模型结果；后续按 [统一运行说明](docs/parts/video-comparison.md) 传输完整PNG并验证，实际登录/协调后执行新入口、审计与并排分析。
 
 VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `256875362cff76724b920335dfb4b29dd611f66e`，权重 SHA `13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609`。`vda_assets.py` 严格验证47文件及权重；`setup_video_env.sh` 创建独立 `envs/video`，不继承冻结环境。CPU FP32、input_size98 / max_res224 的1/23帧真实输入已运行且审计通过。实际tensor为 `[1,32,3,98,168]`；23帧执行2窗口，内部填充不计源帧。官方相对预测重叠拟合/混合保持不变，不使用 GT。
 
@@ -53,7 +55,7 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 
 ## 6. 下一步怎么做
 
-**视频方向 A**：T02已验收，不默认重跑1/23帧smoke。读 [Part 2-B](docs/parts/part2b-video/README.md) 的实际证据与后续步骤；素材确认后另建正式入口，让DAV2/VDA消费同一持久PNG及字节hash清单，适配DAV2强制源/权重校验。Mac/Linux对同一视频的RGB解码hash存在差异（最大5/255）；服务器原解码审计PASS，本地采用明确的 `--decoded-input` 精确PNG模式，原本地视频重解码失败单独保留，不放宽hash。当前导出工具为事后审计用途，尚不是正式两模型共享输入入口。DAV2原FP32和VDA FP16差异要披露。
+**视频方向 A**：T02不默认重跑。下一步为正式同源70帧：重新建立实际服务器认证并协调GPU，复用原位framewise/VDA解释器，通过 `--asset-root` 指向各自资产，两个方法读取同一已生成PNG目录及上述manifest SHA。新入口/审计命令见 [统一运行说明](docs/parts/video-comparison.md)。Mac/Linux视频解码差异已留证，不能在不同平台分别重解码冒充同一RGB；当前70帧输入在Mac生成，两个模型应消费这些相同PNG。保留所有历史预测/环境，不把smoke或输入准备标成正式完成。DAV2 FP32与VDA FP16差异、计时范围和非独占状态必须披露。
 
 **NYU方向 B**：读 [Part 3](docs/parts/part3-improvement/README.md)，取得已有dev795浮点预测和对应RGB/GT，仅开发集做问题归类和固定案例；提出一个假设，再选一个改进。边缘细化若选中，至少原始/普通平滑/边缘引导机制对照，辅助边界评价在开发期预定义。冻结参数及代码后才评完整test654，测试负面结果也如实保留。
 

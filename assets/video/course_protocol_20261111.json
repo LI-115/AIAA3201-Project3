@@ -1,0 +1,20 @@
+{
+  "protocol_id": "course-video-up-to-100-v1",
+  "reported_date_client": "2026-11-11",
+  "evidence_type": "user_report_of_teacher_clarification",
+  "user_message_verbatim": "问了老师，那个要求的意思是超过100帧用100，不够就用原本的",
+  "evidence_limit": "Teacher clarification relayed by the user; no teacher message, screenshot or updated Canvas document independently inspected. Teacher communication date not supplied.",
+  "selection_rule": "first min(total_real_source_frames, 100) consecutive source frames",
+  "maximum_frames": 100,
+  "source": {
+    "filename": "davis_rollercoaster.mp4",
+    "url": "https://github.com/DepthAnything/Video-Depth-Anything/raw/refs/heads/main/assets/example_videos/davis_rollercoaster.mp4",
+    "sha256": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8",
+    "bytes": 1809560,
+    "expected_total_frames": 70,
+    "expected_selected_frames": 70
+  },
+  "prohibited": ["synthetic source-frame repetition", "source-frame interpolation", "cross-scene concatenation", "silent source replacement"],
+  "vda_internal_padding": "Preserve the official temporal padding and stitching, record it separately, and never count it as additional real source frames.",
+  "historical_evidence": "Previous 1/23-frame smoke runs remain smoke; this clarification does not retroactively create a completed formal experiment."
+}

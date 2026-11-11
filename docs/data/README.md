@@ -39,7 +39,7 @@ MAT 是 HDF5 格式，使用 h5py；splits 使用 scipy.io.loadmat。不能依�
 
 评价统一使用 Python crop `[45:471, 41:601]`、GT 闭区间 `[0.001,10] m`、预测裁剪至同区间，非有限预测显式报错。模型 RGB-only 推理，不提供真实相机内参、不以 GT 做尺度对齐。每图算 AbsRel / RMSE / δ1 后等权平均。协议实现见 [nyu_protocol.py](../../scripts/nyu_protocol.py)。
 
-## 视频：100 帧要求仍未满足
+## 视频：按老师澄清使用min(源帧数,100)，当前70帧
 
 官方 `davis_rollercoaster.mp4` 完整文件为 70 帧、960×540、24 FPS、1,809,560 字节，SHA-256：
 
@@ -47,7 +47,9 @@ MAT 是 HDF5 格式，使用 h5py；splits 使用 scipy.io.loadmat。不能依�
 
 已通过 OpenCV、FFmpeg 和 DAVIS 官方清单核查，见 [证据报告](../../reports/VIDEO_100_FRAME_CHECK.md)。其他已检查输入 bmx-trees 为 80 帧、tennis 为 70 帧；0/255 PNG 是掩码，不能用于米制深度评价。
 
-课程要求保持 100 个源帧。获取更新素材或明确替代许可后，记录说明来源、视频哈希、帧数、帧率和所选编号。不能重复/插值凑数，不能拼接不同场景，也不能静默替换指定片段。当前 DAV2 脚本固定输入名并记录源哈希，但没有显式 `--video` 参数，也不强制哈希等于指定官方文件。**仅把长视频改名放进去不能作为合规的素材处理**；替代方案应新增显式输入/来源校验，并保留旧基线代码。
+2026-11-11用户转述老师澄清：超过100帧用100，不足则用全部原始帧。正式选择前min(N,100)，本片用全部70帧；[规则来源](../../assets/video/course_protocol_20261111.json)标明用户转述，未独立查看教师原文。素材数量不再阻塞。仍不重复/插值、不拼不同场景、不静默替换。
+
+[共享输入准备](../../results/video-inputs/README.md)已完整扫描70帧并保存70张无损PNG，记录源/PNG/RGB hash。两个新入口只读取同一PNG目录，强制相同manifest及固定模型资产hash；保留旧固定路径脚本不改。实际命令和GPU待办见 [统一运行说明](../parts/video-comparison.md)。
 
 ## 原始预测与 Git 导出
 

@@ -28,4 +28,13 @@
 | export_video_audit_frames.py | 在原解码环境导出匹配推理hash的无损源/缩放RGB | CPU；仅事后审计，不重跑模型，不是正式共享推理入口 |
 | check_video_contract.py | 严格hash/短片/RGB/填充/入库smoke证据检查 | CPU合成视频及小型归档，无Torch/下载 |
 
-完整命令和验收见 [各部分](../README.md)。CI只做CPU协议和归档一致性检查，不运行GPU模型或下载完整课程数据。VDA仅smoke入口已实现，正式100帧、改进和应用runner尚未实现。
+完整命令和验收见 [各部分](../README.md)。CI只做CPU协议和归档一致性检查，不运行GPU模型或下载完整课程数据。VDA仅smoke入口已实现，正式70帧新入口已实现并CPU预检通过，GPU分支未执行；改进和应用runner尚未实现。
+
+新课程帧数规则入口（原冻结脚本保留）：
+
+- `shared_video_frames.py`：完整扫描并取min(N,100)，持久PNG及严格清单。
+- `course_video_infer.py`：DAV2/VDA共用同一PNG与manifest SHA，严格资产校验；CPU validate-only已执行，GPU新分支未执行。
+- `audit_course_video.py`：共享PNG、浮点、色标及视频审计；合成夹具通过，尚无正式运行可审计。
+- `check_shared_video_frames.py`：短片/100/101、缺失/篡改/重复、非有限预测等CPU检查，已加入CI。
+
+正式命令见 [统一说明](../docs/parts/video-comparison.md)。

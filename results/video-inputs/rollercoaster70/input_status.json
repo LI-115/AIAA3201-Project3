@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "stage": "shared_input_preparation",
+  "source_frames": 70,
+  "selected_frames": 70,
+  "inference_executed": false
+}

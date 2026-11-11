@@ -1,6 +1,6 @@
 # Part 1-B：Depth Anything V2 逐帧基线
 
-状态：固定代码/权重、服务器单帧验证通过；**正式 100 帧未完成**。本方法逐张独立预测相对深度，用于和视频模型比较时间一致性，不把输出当米制深度。
+状态：固定代码/权重和历史服务器单帧验证通过；新共享70帧输入及严格入口CPU预检PASS，**正式GPU推理未执行**。本方法逐张独立预测相对深度，用于和视频模型比较时间一致性，不把输出当米制深度。
 
 ## 固定配置
 
@@ -15,35 +15,27 @@
 
 源码由 [upstream_source.py](../../../scripts/upstream_source.py) 固定下载及验证。安装和故障处理见 [环境](../../setup/README.md)。
 
-## 现有命令
+## 正式帧数与新入口（2026-11-11）
 
-```bash
-bash scripts/setup_framewise_server.sh
-bash scripts/run_stage1b_server.sh --smoke-only
-envs/framewise/bin/python scripts/framewise_baseline.py --frames 100 --output outputs/dav2_100_reproduction
-```
+用户转述老师答复：超过100帧取前100，不足100帧取全部。因此指定过山车正式取全部70真实源帧；不补帧、不换视频。[规则/证据边界](../../../assets/video/course_protocol_20261111.json)明确为用户转述，未独立查看教师原文。
 
-最后一条是**满足素材条件后**的正式运行入口；当前官方视频只有 70 帧，程序会明确拒绝。默认 `run_stage1b_server.sh` 也会在单帧后检查 100 帧，并停止。历史 `--pilot-70` 仅是调试接口，当前主线不再安排它，不能作为完成证明。
+新入口 `shared_video_frames.py` 已一次性完整扫描70帧并保存同一批RGB PNG；`course_video_infer.py --method dav2` 强制manifest SHA、PNG文件/像素hash、固定DAV2源码和权重hash。实际70帧输入/资产CPU预检通过，当前无正式模型输出。[统一命令](../video-comparison.md)、[输入证据](../../../results/video-inputs/README.md)。
 
-当前脚本固定路径 `data/video/davis_rollercoaster.mp4`，会记录源哈希，但不强制核对已知官方视频哈希；权重哈希也主要用于记录。若课程允许更换素材，须以新入口显式接收视频路径/预期哈希、严格核验固定权重，建立同一份 100 帧清单，并记录许可；不能把改名替换当作完成来源核验。此适配尚未实现，原冻结脚本保留。
+两模型正式读取相同PNG及顺序/FPS，不各自在不同平台重新解码；DAV2将共享RGB转回官方API要求的BGR，再用原 `infer_image`，保持FP32。记录预热、同步高层推理时间、实际tensor、精度、峰值与GPU并发；不把双目CPU和单目GPU时间直接比较。
 
-## 实验步骤与实现目标
+## 冻结旧入口：仅保留历史复现
 
-1. 确定正式视频，完整解码确认至少 100 个源帧，保存课程说明和源哈希。
-2. 保存前 100 帧的编号、时间戳、尺寸和 RGB 哈希；DAV2 与 VDA 消费同一帧清单。
-3. 独立逐帧推理，记录 warmup、同步后的模型时间、输入 tensor、精度、GPU 峰值及并发。
-4. 保存原始浮点预测及固定色标的视频，不逐帧归一化掩盖尺度波动。
-5. 选择连续边缘、细物体、快速运动等时间片段，与视频模型并排观察；不将相对深度直接与米制 NYU 指标混算。
+`framewise_baseline.py` 与 `run_stage1b_server.sh` 按原字节保留；旧入口仍固定视频路径，记录但不强制全部源/权重预期hash，旧 `--pilot-70` 仍是pilot。这些历史限制不再代表课程当前帧数规则，**不要通过修改旧脚本/改名旧输出把pilot当正式结果**。新正式70帧使用上述新入口和新输出目录。
 
-现有 runner 生成 `status.json`、`frame_manifest.json`、`rgb_frames/`、`depths.npz`、`metrics.json`、`normalization.json`、`rgb_depth.mp4`、少量比较图及 pip freeze。对照需核验解码帧数、顺序和帧率。
+新入口保存原始float32 NPZ、输入/协议副本、固定全段色标视频、summary/status、环境、实际网络输入及计时/显存；审计使用 `audit_course_video.py`。模型推理成功后还需同源双模型比较和具体失败例复核，不能由准备状态直接标Part1-B完成。
 
 ## 当前证据及验收
 
-[单帧证据](../../../results/part1b-framewise/README.md) 来自用户提供的服务器日志：0.0626 s/frame、0.40 GiB allocated；只处理 1 帧，预览尚未取回。这不是 100 帧稳定速度，也不能代替完整视频质量审查。
+[单帧证据](../../../results/part1b-framewise/README.md) 来自用户提供的服务器日志：0.0626 s/frame、0.40 GiB allocated；只处理 1 帧，预览尚未取回。这不是正式70帧稳定速度，也不能代替完整视频质量审查。
 
 - [x] CUDA 单帧推理通过；xFormers 缺失可使用官方 fallback。
-- [ ] 正式素材与 100 帧 manifest。
+- [x] 正式70帧口径、完整扫描及共享PNG manifest，严格输入/权重/源码CPU预检。
 - [ ] 完整预测、固定色标视频、性能和环境记录。
 - [ ] 与 Part 2-B 同源帧对照及失败例。
 
-下一步：与 [Part 2-B](../part2b-video/README.md) 协同准备，素材问题见 [核查报告](../../../reports/VIDEO_100_FRAME_CHECK.md)。
+下一步：恢复实际服务器认证并协调GPU，按 [统一入口](../video-comparison.md) 运行新正式70帧、审计并与VDA比较。原素材70帧事实不变，老师澄清后数量阻塞已解除。

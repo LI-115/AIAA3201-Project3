@@ -1,6 +1,6 @@
 # 问题核查与阶段材料
 
-- [VIDEO_100_FRAME_CHECK.md](VIDEO_100_FRAME_CHECK.md)：指定过山车只有70帧的证据链，以及尚待确认的100帧解决方式。
+- [VIDEO_100_FRAME_CHECK.md](VIDEO_100_FRAME_CHECK.md)：指定过山车70帧证据链；2026-11-11用户转述老师的min(N,100)澄清，数量阻塞已解除。
 - [video_source_evidence.json](video_source_evidence.json)：机器可读来源与完整性摘要；原始FFmpeg完整日志未随仓库再分发。
 
 最终报告、文献笔记及演示清单后续在此添加并索引。已有NYU数值审计集中在 [results/part2a-nyu](../results/part2a-nyu/README.md)，不维护两份不同主表。尚不存在的报告PDF或depth_results.zip不计为已完成。

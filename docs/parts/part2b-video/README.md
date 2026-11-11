@@ -1,6 +1,6 @@
 # Part 2-B：Video Depth Anything 视频一致性
 
-状态：**T02已验收：固定资产、独立Linux环境、CUDA FP16 / 518的1/23真实帧smoke通过；正式100帧未完成**。本轮只接续VDA准备与最小验证，未同时开展NYU改进。可复核结果见 [证据索引](../../../results/part2b-video/README.md)。
+状态：**T02已验收：固定资产、独立Linux环境、CUDA FP16 / 518的1/23真实帧smoke通过；正式70帧尚未运行**。本轮只接续VDA准备与最小验证，未同时开展NYU改进。可复核结果见 [证据索引](../../../results/part2b-video/README.md)。
 
 ## 固定版本与环境
 
@@ -18,7 +18,7 @@
 | 源码 / Small 权重许可证 | Apache-2.0；捆绑组件保留各文件通知 |
 | 项目兼容环境 | Python 3.12、Torch 2.5.1、torchvision 0.20.1、NumPy 2.2.6；[requirements](../../../requirements-video.txt) |
 
-独立 `envs/video` 不继承或移动 framewise/UniDepth 环境。验证包含macOS arm64 / CPU小尺寸，以及独立Linux Python3.12.16、Torch2.5.1+cu121 / torchvision0.20.1+cu121、CUDA12.1 / RTX A6000的默认518输入。上游 requirements 的旧 Torch/NumPy 版本未原样采用；使用明确的项目兼容配置。未安装 xFormers、decord、OpenEXR：采用官方 attention fallback、自有 OpenCV 解码，只保存 NPZ/MP4/PNG。无xFormers fallback的23帧smoke峰值allocated约7.83GiB、reserved11.64GiB；这不是正式100帧或上游性能复现。实际wheel版本及hash见 [Linux安装记录](../../../assets/vda/linux_cuda121_install.json)。
+独立 `envs/video` 不继承或移动 framewise/UniDepth 环境。验证包含macOS arm64 / CPU小尺寸，以及独立Linux Python3.12.16、Torch2.5.1+cu121 / torchvision0.20.1+cu121、CUDA12.1 / RTX A6000的默认518输入。上游 requirements 的旧 Torch/NumPy 版本未原样采用；使用明确的项目兼容配置。未安装 xFormers、decord、OpenEXR：采用官方 attention fallback、自有 OpenCV 解码，只保存 NPZ/MP4/PNG。无xFormers fallback的23帧smoke峰值allocated约7.83GiB、reserved11.64GiB；这不是正式70帧或上游性能复现。实际wheel版本及hash见 [Linux安装记录](../../../assets/vda/linux_cuda121_install.json)。
 
 ```bash
 # 新建独立环境并准备固定资产；已存在但不匹配的资产会被拒绝，不覆盖
@@ -34,7 +34,7 @@ python3 scripts/vda_assets.py --verify-only
 
 固定 [video_depth.py](https://github.com/DepthAnything/Video-Depth-Anything/blob/4f5ae23172ba60fd7bc11ef671cca678842c7072/video_depth_anything/video_depth.py)：`INFER_LEN=32`，`OVERLAP=10`，步长22，`KEYFRAMES=[0,12,24,25,26,27,28,29,30,31]`，`INTERP_LEN=8`。下一个窗口前10位置复用上一个窗口的 keyframes；相对深度用2个锚帧拟合窗口间 scale/shift，再在8个重叠预测上混合。这是预测之间的官方拼接，不使用 GT。
 
-尾部追加末源帧副本，数量为 `(22 - N % 22) % 22 + 10`；返回结果截回 N。N=1 时补31帧、执行1窗口；N=23 时补31帧、执行2窗口。内部填充和重叠不是额外真实源帧，输出始终只有1/23帧，不能用于满足课程100帧。每次保存 `window_plan.json` 和实际 forward 的 BTCHW / autocast 记录。
+尾部追加末源帧副本，数量为 `(22 - N % 22) % 22 + 10`；返回结果截回 N。N=1 时补31帧、执行1窗口；N=23 时补31帧、执行2窗口。内部填充和重叠不是额外真实源帧，输出始终只有1/23帧，不能替代完整70帧正式运行。每次保存 `window_plan.json` 和实际 forward 的 BTCHW / autocast 记录。
 
 ## 已执行的 CPU 最小验证
 
@@ -56,7 +56,7 @@ envs/video/bin/python scripts/check_video_contract.py
 
 实际张量 `[1,32,3,98,168]`，输出分别 `[1,126,224]` / `[23,126,224]`，float32 且全部有限。独立重开 NPZ、从源视频重新解码并逐帧复核 RGB hash、顺序、维度和 MP4 帧数/FPS（24）。已查看中间帧预览；未做质量验收或稳定性结论。CPU一帧与23帧最终 smoke 同时运行，冷启动时间仅存档，不做性能比较。
 
-runner 显式接收输入及预期 SHA，推理前严格校验源码和权重，输出目录必须不存在，失败留 `status.json`。只接受1/23/32帧，始终标 `smoke / course_clip=false`。目前的 `video_inputs.py` 提供真实源RGB及缩放后RGB字节hash，尚不是两模型已消费的共享持久帧清单。
+runner 显式接收输入及预期 SHA，推理前严格校验源码和权重，输出目录必须不存在，失败留 `status.json`。只接受1/23/32帧，始终标 `smoke / course_clip=false`。旧smoke使用 `video_inputs.py`；2026-11-11新正式入口已实现同一持久PNG消费和严格校验，见 [统一命令](../video-comparison.md)，GPU分支尚未实跑。
 
 ## 已执行的 Linux / CUDA FP16 验证
 
@@ -112,20 +112,22 @@ envs/video/bin/python scripts/audit_vda_smoke.py \
 
 本地精确PNG模式PASS：源视频文件SHA、全部原始/缩放RGB字节hash、预测文件hash/float32/有限性/索引/FPS和MP4计数均匹配。该模式必须明确指定，不会从视频解码失败静默降级，不宣称Mac重新解码逐字节一致；仍未独立重推理或评价质量。CPU契约测试覆盖无损导出和单像素篡改拒绝。完整PNG/NPZ/MP4均留忽略outputs，只入库小型元数据与预览。
 
-此导出用于事后审计，不代表当前runner已消费持久PNG。正式DAV2/VDA入口必须先生成一次同源真实RGB帧清单，然后两模型读取同一份PNG及字节hash，避免分别解码时的差异。T02已完成，不默认重跑smoke；后续GPU仍按实际占用协调。
+该导出仍是旧smoke的事后审计工具。2026-11-11新增 `shared_video_frames.py` 与 `course_video_infer.py`，正式70帧已先生成相同PNG，新入口直接消费并强制逐张hash；两方法CPU资产/输入预检PASS，正式GPU推理尚未执行。T02不默认重跑；后续GPU按实际连接和占用协调。
 
-## 正式 100 帧及公平比较
+## 正式70帧：老师澄清后解除素材数量阻塞
 
-[素材核查](../../../reports/VIDEO_100_FRAME_CHECK.md) 仍成立：指定过山车只有70帧。正式任务等待新指定素材或明确替代许可及来源记录，不重复、插值、跨场景拼接或静默换片。`vda_smoke.py` 不能跑100帧；素材锁定后另建正式入口，并给 DAV2 新入口增加显式输入与强制权重/源hash，保留冻结脚本。
+2026-11-11用户转述老师：“超过100用100，不足取全部”，即前 `min(真实源帧数,100)`；当前指定过山车用全部70帧。[规则来源](../../../assets/video/course_protocol_20261111.json)是用户转述而非独立教师原文。原 [70帧核查](../../../reports/VIDEO_100_FRAME_CHECK.md)事实仍成立，不重复、插值、拼接或静默换片，不将旧smoke/pilot事后改为正式结果。
 
-两模型须消费同一批100个真实RGB帧和顺序/FPS，保存持久frame manifest、原始浮点输出、status、配置、环境、同步计时/暖机和并发记录。当前仅有VDA smoke，其manifest不等于完成双模型对照。后续预先固定整段色标映射及极性，不逐帧归一化，不用GT对齐；无视频GT不编造RMSE。DAV2为FP32，VDA已验证FP16 autocast，精度差异和不同计时范围必须披露。
+新共享输入/正式入口和命令见 [video-comparison.md](../video-comparison.md)，[70帧准备证据](../../../results/video-inputs/README.md)已归档。两模型直接读相同PNG，强制manifest/逐图hash与固定模型资产；使用新输出目录。VDA70帧按官方时间机制运行4窗口，尾部内部填充28帧，返回70张真实输出，不计内部重复为新源帧。
+
+当前没有正式GPU结果：本轮SSH认证失败，尚未取得当前GPU占用或协调。运行后保存原始预测、固定全段色标视频和时间/显存记录，并做同源双模型审计、并排视频和正常/失败帧分析。无视频GT不编造RMSE；DAV2 FP32 / VDA FP16及高层API计时范围差异须披露，不做逐帧归一化。
 
 ## 验收
 
 - [x] 固定官方版本、47文件哈希、权重revision/字节数/hash并实际下载校验。
 - [x] 独立本地环境、CPU小尺寸1/23真实帧、官方单/双窗口、浮点及视频审计。
 - [x] Linux独立环境、CUDA FP16 / 518输入的单/双窗口、服务器原视频与本地精确PNG审计。
-- [ ] 素材说明/批准与100个真实源帧可核验。
+- [x] 用户转述老师的min(N,100)说明及70个真实源帧；共享PNG与严格入口CPU预检。
 - [ ] DAV2/VDA共享持久输入、正式预测/视频/性能与正常及失败案例。
 
 建议负责人 A，B 复核；仍只是建议，不绑定到成员。本轮文件责任与验证记录见 [CPU阶段日志](../../../worklogs/2026-11-10-vda-preparation.md) 和 [CUDA阶段日志](../../../worklogs/2026-11-10-vda-cuda-validation.md)。

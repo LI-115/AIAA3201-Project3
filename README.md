@@ -17,12 +17,12 @@ GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**
 
 ## 每部分进度与 README
 
-| 部分 | 当前状态（2026-11-10） | 详细说明 |
+| 部分 | 当前状态（2026-11-11） | 详细说明 |
 |---|---|---|
 | Part 1-A · StereoSGBM / Middlebury | **15 场景已完成并核验** | [README](docs/parts/part1a-stereo/README.md) |
-| Part 1-B · Depth Anything V2-Small | 单帧 GPU 通过；正式 100 帧待完成 | [README](docs/parts/part1b-framewise/README.md) |
+| Part 1-B · Depth Anything V2-Small | 单帧GPU通过；共享70帧输入/严格入口预检通过，正式推理待运行 | [README](docs/parts/part1b-framewise/README.md) |
 | Part 2-A · UniDepthV2 / NYU | **795 开发图 + 654 测试图全部核验** | [README](docs/parts/part2a-nyu/README.md) |
-| Part 2-B · Video Depth Anything-Small | Linux独立环境及CUDA FP16 / 518的1/23帧验证通过；正式100帧待完成 | [README](docs/parts/part2b-video/README.md) |
+| Part 2-B · Video Depth Anything-Small | Linux/CUDA smoke通过；新正式70帧入口预检通过，待GPU运行 | [README](docs/parts/part2b-video/README.md) |
 | Part 3 · 一个改进与消融 | 开发集诊断和方案尚待开展 | [README](docs/parts/part3-improvement/README.md) |
 | 深度应用 | 暂定背景虚化，尚未实现 | [README](docs/parts/application/README.md) |
 | 报告、演示与提交 | 尚未完成 | [README](docs/parts/report-submission/README.md) |
@@ -43,8 +43,8 @@ NYU 原始浮点预测在本地逐张重算，与服务器表格、汇总完全�
 
 ## 当前优先级
 
-1. **T02 已验收**：VDA 固定资产、独立Linux环境、CUDA FP16 / 518的1/23真实帧smoke及服务器/本地精确输入审计通过；参见 [本轮证据](results/part2b-video/README.md)。正式入口仍需两模型消费同一持久RGB清单，避免跨平台解码差异。
-2. **解决 100 帧素材问题**：指定过山车视频只有 70 帧；其他已检查片段也不足 100 帧。获取课程明确说明或允许的长片段后，两模型复用同一批 100 个源帧。参见 [核查证据](reports/VIDEO_100_FRAME_CHECK.md)。
+1. **T02 已验收**：VDA 固定资产、独立Linux环境、CUDA FP16 / 518的1/23真实帧smoke及服务器/本地精确输入审计通过；参见 [本轮证据](results/part2b-video/README.md)。新正式入口已实现，两模型读取同一持久PNG清单；70帧输入与严格资产预检通过，GPU分支尚未实跑。
+2. **按老师澄清推进正式70帧对照**：2026-11-11用户转述“超过100用100，不足取全部”，即 `min(真实源帧数,100)`；指定视频正式使用全部70帧。[来源记录](assets/video/course_protocol_20261111.json)、[输入证据](results/video-inputs/README.md)、[运行命令](docs/parts/video-comparison.md)。当前未能复用SSH认证，正式GPU运行仍待实际登录与资源协调。
 3. 完成逐帧模型与视频模型的同片段对照，再开展 Part 3。开发集误差诊断可先准备，参数只用开发集选择。
 4. 实现一个应用，整理 CVPR 模板报告、视频、公开仓库和提交材料。
 
@@ -59,6 +59,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/check_nyu_protocol.py
 .venv/bin/python scripts/check_framewise_io.py
 .venv/bin/python scripts/check_video_contract.py
+.venv/bin/python scripts/check_shared_video_frames.py
 .venv/bin/python scripts/verify_repository.py
 ```
 

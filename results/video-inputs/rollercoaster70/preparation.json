@@ -1,0 +1,46 @@
+{
+  "reported_date_client": "2026-11-11",
+  "stage": "formal_shared_input_preparation_only",
+  "source_frames": 70,
+  "selected_real_frames": 70,
+  "input_shape_nhwc": [
+    70,
+    360,
+    640,
+    3
+  ],
+  "manifest_sha256": "7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300",
+  "protocol_sha256": "d8b862e4c09648d72cc669c4e2062369e3cf8f17e6d6d37c1cb49954decabbf7",
+  "selection_rule": "first min(total_real_source_frames, 100) consecutive source frames",
+  "all_70_png_file_and_rgb_byte_hashes_verified": true,
+  "inference_executed": false,
+  "gpu_entry_exercised": false,
+  "server_access_latest": "SSH BatchMode/ControlPath attempt failed authentication; no GPU query or formal inference in this stage",
+  "model_asset_preflights": {
+    "dav2": {
+      "preflight": "PASS",
+      "inference_executed": false,
+      "assets": {
+        "source": {
+          "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+          "installation": "official GitHub source archive",
+          "archive_sha256": "b2669539dd6d9d1bfe1b28ee50989525c1c13d44226d59d7574a618b4fe2f798",
+          "verified_source_files": 74
+        },
+        "checkpoint_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378"
+      }
+    },
+    "vda": {
+      "preflight": "PASS",
+      "inference_executed": false,
+      "assets": {
+        "source": {
+          "commit": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
+          "verified_files": 47
+        },
+        "checkpoint_sha256": "13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609",
+        "manifest_sha256": "e6d4bd149198c16f3b9b931a11adc401aa1a5e064e138d722fe8d3953ba8a5c6"
+      }
+    }
+  }
+}

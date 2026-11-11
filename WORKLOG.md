@@ -27,10 +27,14 @@ Codex在 `feat/vda-preparation` 固定官方离线Small源码/权重并实际下
 
 用户完成SSH认证并明确确认GPU协调后，Codex在独立Linux环境完成默认518输入、FP16 autocast的1/23真实帧单/双窗口验证；服务器审计通过，完整预测与无损精确输入传回本地复核通过。发现并量化Mac/Linux视频解码RGB差异，保留失败记录，新增显式PNG审计模式；不放宽hash、不重跑模型。T02现已验收，正式100帧仍待素材与共享输入入口。[本轮session log](worklogs/2026-11-10-vda-cuda-validation.md)、[GPU证据](results/part2b-video/README.md)。
 
+## 2026-11-11 · 老师澄清帧数与共享70帧准备
+
+用户转述老师规则为min(真实源帧数,100)，指定过山车正式使用全部70帧，素材数量阻塞解除。已生成并重新核验70张共享RGB PNG，新增两模型同一PNG/manifest的严格入口及审计，两个模型资产/输入CPU预检通过；新GPU分支尚未运行，当前SSH复用认证失败。历史smoke、原14脚本和46份JSON证据保持原样。[本轮记录](worklogs/2026-11-11-video-rule-and-shared-inputs.md)、[规则来源](assets/video/course_protocol_20261111.json)、[70帧证据](results/video-inputs/README.md)。
+
 ## 下一步
 
-1. 共同核对课程素材/100帧范围、最新Canvas说明和截止日期（T01）。
-2. T02已通过；A在素材明确后实现共享持久RGB严格输入及DAV2新适配，做同源100帧对照（T03），保留已验证环境。
+1. 帧数规则已由用户转述老师澄清，当前正式70帧；Canvas最新版本和截止仍待核对（T01其余项）。
+2. T02已通过，T03共享输入/严格入口CPU预检通过；恢复登录/协调GPU，传输完整70PNG后运行双模型正式对照并审计/分析，保留原位环境。
 3. B先用已有dev795预测做诊断（T04），之后一个改进、消融、冻结与最终测试（T05），再做应用（T06）。
 4. 两人确认分工、访问权限，持续写session log；报告/文献可同步积累（T07/T08）。
 

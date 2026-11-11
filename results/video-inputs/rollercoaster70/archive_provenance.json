@@ -1,0 +1,7 @@
+{
+  "frame_manifest_sha256": "7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300",
+  "status_sha256": "31252f8bfc6a9935822472f1b738fff1f5ef7ac76d434d3f6f692672bbbf0365",
+  "source_directory": "outputs/course_shared_rollercoaster70_20261111",
+  "transformation": "manifest and input_status copied byte-for-byte; PNGs remain in ignored outputs and are not included in Git",
+  "protocol_sha256": "d8b862e4c09648d72cc669c4e2062369e3cf8f17e6d6d37c1cb49954decabbf7"
+}

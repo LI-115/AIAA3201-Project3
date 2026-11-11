@@ -1,6 +1,6 @@
 # VDA 准备与最小验证证据（2026-11-10）
 
-**T02已验收：CPU小尺寸及Linux CUDA FP16 / 518的1/23真实帧smoke均通过；正式100帧仍未完成。** 输入均为指定官方过山车的开头真实源帧，源 SHA 为 `7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8`，未替换视频。原素材仍只有70帧。
+**T02已验收：CPU小尺寸及Linux CUDA FP16 / 518的1/23真实帧smoke均通过；正式70帧（min(N,100)）尚未运行。** 输入均为指定官方过山车的开头真实源帧，源 SHA 为 `7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8`，未替换视频。原素材仍只有70帧。
 
 ## CUDA FP16 / 518（本轮新增）
 
@@ -23,7 +23,7 @@
 - [无损输入导出](exact_input_export.json)：服务器重新解码的23对源/缩放RGB均匹配**原推理**hash，保存并读回PNG严格相等。本机下载全部46PNG，校验文件及像素字节hash后明确使用 `--decoded-input` 模式PASS；不等于Mac原视频重新解码PASS，不放宽hash，不重跑GPU。
 - [GPU归档来源/转换hash](gpu_archive_provenance.json)：除pip freeze中torch/torchvision的机器本地wheel URL转为同版 `==` pin外，按字节复制；原/归档hash均保留，wheel SHA见 [安装记录](../../assets/vda/linux_cuda121_install.json)。无机器连接/账号路径入库。
 
-完整NPZ、MP4、原始GPU快照和46张输入PNG均留忽略outputs/downloads；本地和服务器各保留副本。GPU预览0/11/22均已查看，可辨识轨道与支架；无视频GT，未做定量质量或稳定性验收。当前PNG导出是事后审计，正式两模型共享持久PNG推理入口尚未实现。
+完整NPZ、MP4、原始GPU快照和46张输入PNG均留忽略outputs/downloads；本地和服务器各保留副本。GPU预览0/11/22均已查看，可辨识轨道与支架；无视频GT，未做定量质量或稳定性验收。旧PNG导出仍是事后审计；2026-11-11新共享70帧正式入口已实现并CPU预检PASS，见 [新输入证据](../video-inputs/README.md)，GPU分支尚未实跑。
 
 ![GPU默认518输入的第11帧smoke](cuda_fp16_23/preview_011.png)
 
@@ -57,4 +57,4 @@
 
 接续命令与验收见 [Part 2-B](../../docs/parts/part2b-video/README.md)，具体命令、失败及基线保护检查见 [工作日志](../../worklogs/2026-11-10-vda-preparation.md)。
 
-本轮CUDA命令、跨平台失败与接续见 [CUDA session log](../../worklogs/2026-11-10-vda-cuda-validation.md)。T01的70/100帧缺口不变。
+本轮CUDA命令、跨平台失败与接续见 [CUDA session log](../../worklogs/2026-11-10-vda-cuda-validation.md)。2026-11-11用户转述老师min(N,100)规则后，素材数量阻塞已解除；当前70帧准备就绪，正式GPU运行仍待实际登录/协调。
