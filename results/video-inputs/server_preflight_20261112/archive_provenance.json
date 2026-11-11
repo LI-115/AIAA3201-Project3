@@ -1,0 +1,18 @@
+{
+  "evidence_date": "2026-11-12",
+  "evidence_scope": "server validate-only in both original environments; no model inference",
+  "runtime_code_commit": "7cb6094",
+  "input_manifest_sha256": "7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300",
+  "files": [
+    {
+      "file": "preflight_dav2.json",
+      "sha256": "40fff597537477aec1400c617fa998bc1cd1d2926fd4a7d9a566c57d2faa42dc",
+      "transformation": "none; exact byte copy from inspected server stdout"
+    },
+    {
+      "file": "preflight_vda.json",
+      "sha256": "f932d938ab283e7236403c3969b2c21c91141832157e4bda7348e02f1ad6fd0e",
+      "transformation": "none; exact byte copy from inspected server stdout"
+    }
+  ]
+}

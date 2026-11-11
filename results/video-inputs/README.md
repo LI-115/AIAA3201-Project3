@@ -10,4 +10,4 @@
 
 清单SHA-256：`7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`。该清单在Mac上完整解码一次生成；后续两个模型只读同一批PNG，不各自重新解码MP4。传输后必须再验证PNG文件及RGB字节hash，才能保证与这批输入一致。
 
-新入口是 `shared_video_frames.py`、`course_video_infer.py` 和 `audit_course_video.py`。使用命令见 [统一运行说明](../../docs/parts/video-comparison.md)。新GPU入口尚未实际执行；本轮SSH认证未成功。原冻结DAV2脚本和VDA smoke入口保持不动。
+新入口是 `shared_video_frames.py`、`course_video_infer.py` 和 `audit_course_video.py`。使用命令见 [统一运行说明](../../docs/parts/video-comparison.md)。2026-11-12已实际登录并完成服务器双环境预检，见[原始预检JSON](server_preflight_20261112/archive_provenance.json)；GPU有其他活动任务，用户选择等待空闲，新GPU入口尚未实际执行。原冻结DAV2脚本和VDA smoke入口保持不动。

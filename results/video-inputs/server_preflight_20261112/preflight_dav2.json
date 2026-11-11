@@ -1,0 +1,15 @@
+{
+  "preflight": "PASS",
+  "inference_executed": false,
+  "method": "dav2",
+  "frame_count": 70,
+  "assets": {
+    "source": {
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+      "installation": "official GitHub source archive",
+      "archive_sha256": "b2669539dd6d9d1bfe1b28ee50989525c1c13d44226d59d7574a618b4fe2f798",
+      "verified_source_files": 74
+    },
+    "checkpoint_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378"
+  }
+}
