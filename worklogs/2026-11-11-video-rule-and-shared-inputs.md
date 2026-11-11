@@ -67,3 +67,10 @@ git diff --check
 - 本地stereo/NYU/framewise/video/shared-video共五项CPU检查均PASS；编译与diff检查PASS。仅协议/夹具/轻量证据检查，不重跑模型或NYU全量评价。
 - 仓库核验187候选文件、261本地链接、14冻结脚本及46历史JSON hash一致。完整PNG、模型权重、源码和环境仍在忽略目录，LOCAL_CONTEXT未入库。
 - 代码与证据将沿用草稿PR #1更新；远端提交/CI在实际成功后补记，不合并或改变仓库可见性。
+
+## 远端发布与验收
+
+- 实现commit `45a7dc20803bd83071cb64358df52a1dd4e0dde8` 已推送至feat/vda-preparation；[草稿PR #1](https://github.com/LI-115/AIAA3201-Project3/pull/1)标题/说明已更新为老师澄清规则与共享70帧准备，未合并。仓库仍为私有。
+- 该实现的 [push CI](https://github.com/LI-115/AIAA3201-Project3/actions/runs/43024728354) 和 [PR CI](https://github.com/LI-115/AIAA3201-Project3/actions/runs/43024736750)均SUCCESS；包含新共享帧CPU契约，不运行GPU模型。
+- 发布后本地/远端一致且工作区干净；最后实查本地SSH认证socket已不存在。源70帧数量条件已满足，剩余是实际认证/资源协调及正式GPU执行和分析，不再等待新的长视频或替代许可。
+- 本次发布记录作为后续真实文档提交，不回写实现commit。
