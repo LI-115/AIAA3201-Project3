@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-12",
+  "files": {
+    "summary.json": {
+      "source": "outputs/course_video_comparison_20261112/summary.json",
+      "source_sha256": "13c14be341a50e27366eff16f27ee1370f01a7685649f8bedc5be2d37c548606",
+      "repository_sha256": "13c14be341a50e27366eff16f27ee1370f01a7685649f8bedc5be2d37c548606",
+      "transformation": "none; exact byte copy"
+    },
+    "status.json": {
+      "source": "outputs/course_video_comparison_20261112/status.json",
+      "source_sha256": "a3357aeb9b880840e40da6c32aec9fd35dda40cacbb5d71ca17f1452099bf3e1",
+      "repository_sha256": "a3357aeb9b880840e40da6c32aec9fd35dda40cacbb5d71ca17f1452099bf3e1",
+      "transformation": "none; exact byte copy"
+    },
+    "dav2_audit.json": {
+      "source": "outputs/course_video_comparison_20261112/dav2_audit.json",
+      "source_sha256": "30ce2965af2ac0cba987502f31896ed5afb5db92acd6b5919b5c64fdbbd2f94f",
+      "repository_sha256": "30ce2965af2ac0cba987502f31896ed5afb5db92acd6b5919b5c64fdbbd2f94f",
+      "transformation": "none; exact byte copy"
+    },
+    "vda_audit.json": {
+      "source": "outputs/course_video_comparison_20261112/vda_audit.json",
+      "source_sha256": "145dae52f3697313d5d08288af1a126a8a4d5c3ba0f1d8b21fbf70af5fdc6add",
+      "repository_sha256": "145dae52f3697313d5d08288af1a126a8a4d5c3ba0f1d8b21fbf70af5fdc6add",
+      "transformation": "none; exact byte copy"
+    },
+    "normalizations.json": {
+      "source": "outputs/course_video_comparison_20261112/normalizations.json",
+      "source_sha256": "bb9fe494515f12ed2a38e38c619f01e305305665350c4b2462d68d2a2d97cb15",
+      "repository_sha256": "bb9fe494515f12ed2a38e38c619f01e305305665350c4b2462d68d2a2d97cb15",
+      "transformation": "none; exact byte copy"
+    },
+    "frame_descriptors.csv": {
+      "source": "outputs/course_video_comparison_20261112/frame_descriptors.csv",
+      "source_sha256": "f44762a2cad5f918e46a6dec76a65ebea7765809dc3463471bde9578b3282fbe",
+      "repository_sha256": "f44762a2cad5f918e46a6dec76a65ebea7765809dc3463471bde9578b3282fbe",
+      "transformation": "none; exact byte copy"
+    },
+    "comparison_000.png": {
+      "source": "outputs/course_video_comparison_20261112/comparison_000.png",
+      "source_sha256": "9840b4d5166cc411823f4f691e8db9a6007d5ceb430f956cf04ee090810c128b",
+      "repository_sha256": "9840b4d5166cc411823f4f691e8db9a6007d5ceb430f956cf04ee090810c128b",
+      "transformation": "none; exact byte copy"
+    },
+    "comparison_035.png": {
+      "source": "outputs/course_video_comparison_20261112/comparison_035.png",
+      "source_sha256": "b8d59d1e45558f9a578edf20e85363a7282fea5452c04f2638053c5f8f1152c2",
+      "repository_sha256": "b8d59d1e45558f9a578edf20e85363a7282fea5452c04f2638053c5f8f1152c2",
+      "transformation": "none; exact byte copy"
+    },
+    "comparison_069.png": {
+      "source": "outputs/course_video_comparison_20261112/comparison_069.png",
+      "source_sha256": "5ee40a135c825765a4e737a95fd379a71b7417abb55896aa2c6138da77e10e2f",
+      "repository_sha256": "5ee40a135c825765a4e737a95fd379a71b7417abb55896aa2c6138da77e10e2f",
+      "transformation": "none; exact byte copy"
+    },
+    "contact_04.png": {
+      "source": "outputs/course_video_comparison_20261112/contact_04.png",
+      "source_sha256": "221e0635fe8599b5d2d817ce438ba4986bf52de4c3bd9c03ce62d2c135ae8d18",
+      "repository_sha256": "221e0635fe8599b5d2d817ce438ba4986bf52de4c3bd9c03ce62d2c135ae8d18",
+      "transformation": "none; exact byte copy"
+    },
+    "contact_09.png": {
+      "source": "outputs/course_video_comparison_20261112/contact_09.png",
+      "source_sha256": "abe23c053fea16d3edd2c440248ea8cd506435526bbe5a41c4305a9a2f3bcf25",
+      "repository_sha256": "abe23c053fea16d3edd2c440248ea8cd506435526bbe5a41c4305a9a2f3bcf25",
+      "transformation": "none; exact byte copy"
+    },
+    "contact_13.png": {
+      "source": "outputs/course_video_comparison_20261112/contact_13.png",
+      "source_sha256": "15b531e5e396aaa871093db58841778dd92cb6e121e3e0ad816f46eb7e5196db",
+      "repository_sha256": "15b531e5e396aaa871093db58841778dd92cb6e121e3e0ad816f46eb7e5196db",
+      "transformation": "none; exact byte copy"
+    }
+  },
+  "comparison_run_summary_sha256_scope": "original machine-path-bearing summaries in ignored outputs; source SHA mappings in each formal70 archive_provenance.json; not redacted Git summaries",
+  "full_contact_sheets_and_video": "ignored outputs/course_video_comparison_20261112",
+  "review_scope": "all70 static contact images plus9 full-size static frames; no video playback/human review",
+  "extra_full_size_rendering": "same compare_course_video.colored mapping and header applied to audited RGB/raw floats; no inference; six additional PNGs remain ignored review_cases",
+  "extra_renderer_sha256": "cf555fd796a09556d327685dfc7c0c2da5ddfea584b4e493912cbedd9ddbf986"
+}

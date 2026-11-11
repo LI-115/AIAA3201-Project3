@@ -14,4 +14,4 @@
 
 - [2026-11-11：老师帧数澄清与正式共享70帧准备](2026-11-11-video-rule-and-shared-inputs.md)。
 
-- [2026-11-12：正式70帧服务器准备、计算窗口与对照](2026-11-12-formal-video-comparison.md)。
+- [2026-11-12：正式70帧双模型、双端审计与有限定性比较](2026-11-12-formal-video-comparison.md)。

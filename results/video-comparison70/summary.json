@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "stage": "qualitative_comparison",
+  "frame_count": 70,
+  "fps": 24.0,
+  "input_manifest_sha256": "7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300",
+  "same_source_and_prepared_rgb": true,
+  "raw_prediction_sha256": {
+    "dav2": "91e46698bebadd196ccc2a58082ad7b52a198ede0aca13756357ecd3c1fde1b0",
+    "vda": "3901a74925e36bd52077c51251a57d0ca11a7c1bda338f9828201f58023365d6"
+  },
+  "run_summary_sha256": {
+    "dav2": "8c53e7702a9f3ce7098066abc705c91899b4fabca42c5ba44ad3e10aa65091b6",
+    "vda": "2fbb002c97a52fac697e22dfedba0a1e465206a578d4e14a8b071baf37624b87"
+  },
+  "normalization": "per-method fixed min/max over full clip; no per-frame normalization or GT alignment",
+  "precisions": {
+    "dav2": "FP32",
+    "vda": "FP16 autocast / FP32 parameters"
+  },
+  "contact_sheets": 14,
+  "all_frames_in_contact_sheets": true,
+  "video_sha256": "1887a5aa761da248bf9c9927949e09fa90a557d62ba988604ee1dec578be0caf",
+  "script_sha256": "4619f0bc4c292a999a893edb4a699230d80ed5d309511137cb8d0a97eb2c5f1e",
+  "descriptor_scope": "raw prediction distribution per frame, descriptive only; motion and differing relative scales confound temporal interpretation",
+  "quality_metrics_computed": false,
+  "visual_review_completed": false,
+  "limitations": "no video GT, no optical-flow warping/occlusion masks, no scalar stability ranking; timing/precision/environment differences remain"
+}

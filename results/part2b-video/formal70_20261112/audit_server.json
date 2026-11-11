@@ -1,0 +1,13 @@
+{
+  "audit": "PASS",
+  "scope": "shared PNG/file/RGB hashes, raw float array shape/finite/order/range, fixed display and output video I/O; no independent model inference or quality metric",
+  "method": "vda",
+  "real_source_frames": 70,
+  "selected_output_frames": 70,
+  "input_manifest_sha256": "7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300",
+  "predictions_sha256": "3901a74925e36bd52077c51251a57d0ca11a7c1bda338f9828201f58023365d6",
+  "summary_sha256": "2fbb002c97a52fac697e22dfedba0a1e465206a578d4e14a8b071baf37624b87",
+  "encoded_frames": 70,
+  "encoded_fps": 24.0,
+  "visual_acceptance_completed": false
+}

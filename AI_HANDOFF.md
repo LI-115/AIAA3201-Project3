@@ -13,9 +13,9 @@ AIAA3201 Introduction to Computer Vision 的两人课程 Project 3，主题是 M
 | 部分 | 实际状态 | 证据及边界 |
 |---|---|---|
 | Part 1-A | 15 场景 StereoSGBM 全量 | 数值、逐场景配置/指标、环境和总览已归档 |
-| Part 1-B | 正式70帧推理与双端产物审计PASS | 完整浮点已下载；[证据](results/part1b-framewise/README.md)；与VDA的同源质量比较未完成，非独占测速 |
+| Part 1-B | 正式70帧推理与双端产物审计PASS | 完整浮点已下载；[证据](results/part1b-framewise/README.md)；同源并排与AI静态检查完成，人工播放待；非独占测速 |
 | Part 2-A | dev795/test654 全量完成 | 服务器输出已下载；完整浮点预测本地逐张重算，与 CSV/summary 一致；预览已检查 |
-| Part 2-B | T02通过；共享70帧准备/CPU预检通过，正式推理待运行 | 固定资产、独立Linux环境、CUDA FP16 / 518的1/23帧smoke；服务器与本地精确输入审计通过；[证据](results/part2b-video/README.md) |
+| Part 2-B | 正式70帧/4窗口推理及双端产物审计PASS | 完整浮点已下载；[同源比较与检查范围](results/video-comparison70/README.md)；人工播放与最终案例确认待 |
 | Part 3 / 应用 | 未开始 | 边缘细化/背景虚化只是候选 |
 | 最终报告与提交 | 未完成 | Canvas 最新版本和确切日期待核对 |
 
@@ -47,7 +47,9 @@ NYU 固定：dev795/test654；filled depths 米；RGB axes 转为480×640；crop
 
 新入口 `shared_video_frames.py` 已一次性完整扫描70源帧，保存70张无损PNG；清单SHA `7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`。`course_video_infer.py` 同时支持DAV2/VDA，强制相同显式manifest SHA和每张PNG/RGB hash；DAV2新增严格固定权重及源码校验，原冻结脚本不改。两个模型的本地资产和输入预检PASS。[输入证据](results/video-inputs/README.md)。
 
-2026-11-12用户再次认证已成功，独立服务器快照7cb6094及完整70PNG已传输，两个原位环境预检PASS。用户明确要求等待GPU空闲，只读门禁已等到一次稳定空闲并完成DAV2全部70帧及双端审计；VDA前又出现活动任务，控制器重新等待，不得重复启动或重跑DAV2。实际运行目录/会话见LOCAL_CONTEXT；不得因有空余显存就抢跑，也不能把采样空闲说成独占。Mac tar附加AppleDouble曾被拒绝，改用package_shared_video.py便携USTAR并严格再验，不忽略额外PNG。准备器输出不是模型结果；后续按 [统一运行说明](docs/parts/video-comparison.md) 传输完整PNG并验证，空闲后仅接续VDA、下载/本地审计与并排分析。DAV2加载时已有新进程，速度只作非独占观察。
+2026-11-12再次认证成功，独立7cb6094快照和完整70PNG已传服务器，两原环境预检PASS。Mac tar附加AppleDouble曾被严格拒绝，改用可重现USTAR，未放宽校验。按用户要求等待空闲，在01:17和02:30两次独立稳定资源门禁后完成DAV2/VDA；加载阶段新进程出现，非独占。**两方法、服务器/本地审计和比较工具均完成，控制器已退出成功；不要重复启动。**
+
+完整NPZ已下载，70输出全部有限float32，服务器/本地审计完全一致。新[比较证据](results/video-comparison70/README.md)含高层API时间/显存、相同PNG/manifest SHA、并排视频I/O和AI静态观察。AI查看70帧联系表及9张完整图，未播放视频；原summary视觉验收false保留。需人工播放并确认报告正常/失败例，不能从无GT静态分布推导稳定性排名。审计中的summary SHA指原始未脱敏summary；入Git副本的机器路径转换和前后SHA有明确provenance。
 
 VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `256875362cff76724b920335dfb4b29dd611f66e`，权重 SHA `13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609`。`vda_assets.py` 严格验证47文件及权重；`setup_video_env.sh` 创建独立 `envs/video`，不继承冻结环境。CPU FP32、input_size98 / max_res224 的1/23帧真实输入已运行且审计通过。实际tensor为 `[1,32,3,98,168]`；23帧执行2窗口，内部填充不计源帧。官方相对预测重叠拟合/混合保持不变，不使用 GT。
 
@@ -55,7 +57,7 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 
 ## 6. 下一步怎么做
 
-**视频方向 A**：T02及已通过的正式DAV2不默认重跑。当前控制器等待GPU空闲后仅接续正式VDA；先检查控制器状态/会话，避免重复启动（本机位置见LOCAL_CONTEXT）。会话失效时重新核验实际认证和GPU，复用原位framewise/VDA解释器，通过 `--asset-root` 指向各自资产，两个方法读取同一已生成PNG目录及上述manifest SHA。新入口/审计命令见 [统一运行说明](docs/parts/video-comparison.md)。Mac/Linux视频解码差异已留证，不能在不同平台分别重解码冒充同一RGB；当前70帧输入在Mac生成，两个模型应消费这些相同PNG。保留所有历史预测/环境，不把smoke或输入准备标成正式完成。DAV2 FP32与VDA FP16差异、计时范围和非独占状态必须披露。
+**视频方向 A**：不重跑已完成的T02或正式DAV2/VDA。先按[比较索引](results/video-comparison70/README.md)播放完整三列视频，复核20–22局部外观变化、45细节和69远处显示局限，确认可用于报告的正常/失败例并署名。全视频、浮点和所有联系表在本地/服务器忽略outputs，实际路径见LOCAL_CONTEXT；无活动等待控制器。保留Mac/Linux输入差异、FP32/FP16、环境版本、计时范围与共享GPU限制。
 
 **NYU方向 B**：读 [Part 3](docs/parts/part3-improvement/README.md)，取得已有dev795浮点预测和对应RGB/GT，仅开发集做问题归类和固定案例；提出一个假设，再选一个改进。边缘细化若选中，至少原始/普通平滑/边缘引导机制对照，辅助边界评价在开发期预定义。冻结参数及代码后才评完整test654，测试负面结果也如实保留。
 

@@ -1,0 +1,18 @@
+{
+  "dav2": {
+    "method": "single min/max over all selected real output frames",
+    "min": 0.0,
+    "max": 3.8166348934173584,
+    "per_frame_normalization": false,
+    "colormap": "OpenCV INFERNO",
+    "semantics": "relative inverse depth; larger nearer; not meters"
+  },
+  "vda": {
+    "method": "single min/max over all selected real output frames",
+    "min": 0.0,
+    "max": 7.4135541915893555,
+    "per_frame_normalization": false,
+    "colormap": "OpenCV INFERNO",
+    "semantics": "relative inverse depth; larger nearer; not meters"
+  }
+}

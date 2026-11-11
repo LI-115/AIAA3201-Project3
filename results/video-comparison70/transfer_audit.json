@@ -1,0 +1,7 @@
+{
+  "audit": "PASS",
+  "scope": "local-to-server comparison transfer; all relative paths and file SHA256; no model inference",
+  "file_count": 31,
+  "manifest_sha256": "74ea102adcaf81bf3bf9977f3761c10eee833875030dbb841a0fccf02bd26b7b",
+  "video_sha256": "1887a5aa761da248bf9c9927949e09fa90a557d62ba988604ee1dec578be0caf"
+}

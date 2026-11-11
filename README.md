@@ -20,14 +20,14 @@ GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**
 | 部分 | 当前状态（2026-11-12） | 详细说明 |
 |---|---|---|
 | Part 1-A · StereoSGBM / Middlebury | **15 场景已完成并核验** | [README](docs/parts/part1a-stereo/README.md) |
-| Part 1-B · Depth Anything V2-Small | 正式70帧推理及双端审计PASS；与VDA比较待完成 | [README](docs/parts/part1b-framewise/README.md) |
+| Part 1-B · Depth Anything V2-Small | 正式70帧及双端审计PASS；同源并排与AI静态检查完成，人工播放待 | [README](docs/parts/part1b-framewise/README.md) |
 | Part 2-A · UniDepthV2 / NYU | **795 开发图 + 654 测试图全部核验** | [README](docs/parts/part2a-nyu/README.md) |
-| Part 2-B · Video Depth Anything-Small | Linux/CUDA smoke通过；正式70帧服务器预检通过；等待GPU空闲 | [README](docs/parts/part2b-video/README.md) |
+| Part 2-B · Video Depth Anything-Small | 正式70帧/4窗口及双端审计PASS；人工播放复核待 | [README](docs/parts/part2b-video/README.md) |
 | Part 3 · 一个改进与消融 | 开发集诊断和方案尚待开展 | [README](docs/parts/part3-improvement/README.md) |
 | 深度应用 | 暂定背景虚化，尚未实现 | [README](docs/parts/application/README.md) |
 | 报告、演示与提交 | 尚未完成 | [README](docs/parts/report-submission/README.md) |
 
-Part 1 和 Part 2 各还有视频部分；不能因为两项静态实验完成就标记全部完成。
+Part 1/2的四项基线计算和产物审计已完成，视频仍需人工播放与报告案例确认；Part 3、应用与最终提交尚未完成。
 
 ## 已验证结果
 
@@ -43,10 +43,10 @@ NYU 原始浮点预测在本地逐张重算，与服务器表格、汇总完全�
 
 ## 当前优先级
 
-1. **T02 已验收**：VDA 固定资产、独立Linux环境、CUDA FP16 / 518的1/23真实帧smoke及服务器/本地精确输入审计通过；参见 [本轮证据](results/part2b-video/README.md)。新正式入口已实现，两模型读取同一持久PNG清单；70帧输入与严格资产预检通过；DAV2正式70帧已运行并双端审计，VDA等待GPU空闲。
-2. **按老师澄清推进正式70帧对照**：2026-11-11用户转述“超过100用100，不足取全部”，即 `min(真实源帧数,100)`；指定视频正式使用全部70帧。[来源记录](assets/video/course_protocol_20261111.json)、[输入证据](results/video-inputs/README.md)、[运行命令](docs/parts/video-comparison.md)。2026-11-12认证已恢复，两个原环境对完整70PNG和资产预检PASS；DAV2已在空闲门禁通过后完成70帧及双端审计；VDA启动前又有活动任务，继续按用户要求等待。
-3. 完成逐帧模型与视频模型的同片段对照，再开展 Part 3。开发集误差诊断可先准备，参数只用开发集选择。
-4. 实现一个应用，整理 CVPR 模板报告、视频、公开仓库和提交材料。
+1. **T02已验收，T03推理/产物审计阶段完成**：两模型正式读取相同70PNG清单，全部浮点已下载、服务器/本地审计完全一致；并排视频和覆盖70帧的联系表已生成。[正式比较与有限定性观察](results/video-comparison70/README.md)。
+2. 两位成员播放完整三列视频，复核局部外观变化和细节/远处显示局限，确认报告案例。AI检查了全部静态联系表及9张完整图，未播放视频，不声称VDA整体优胜；非独占、FP32/FP16与环境差异已披露。
+3. 下一实验为T04：只用已有dev795浮点预测做误差诊断；先选一个假设，再做一个改进/消融，冻结后才最终评test654。不默认重跑视频、NYU或双目已通过基线。
+4. 实现一个应用，整理CVPR报告、演示和提交材料；版本/截止日期及A/B具体成员分工仍需确认。
 
 ## 快速检查（无 GPU、无需下载数据）
 
