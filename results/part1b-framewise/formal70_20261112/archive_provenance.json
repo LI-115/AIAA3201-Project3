@@ -1,0 +1,76 @@
+{
+  "evidence_date": "2026-11-12",
+  "runtime_code_commit": "7cb6094",
+  "files": {
+    "summary.json": {
+      "source": "outputs/course_dav2_70_20261112/summary.json",
+      "source_sha256": "8c53e7702a9f3ce7098066abc705c91899b4fabca42c5ba44ad3e10aa65091b6",
+      "repository_sha256": "afe45763ade613dec67574a52cc9ac8dea43f7addad89b1263979de945ad4ac0",
+      "transformation": "replaced command --asset-root machine absolute path with logical placeholder; all numerical results and other fields unchanged"
+    },
+    "status.json": {
+      "source": "outputs/course_dav2_70_20261112/status.json",
+      "source_sha256": "1e4ea920c271931d2a9dcbf6001b8d61ffaf43dae0fedcb543f9e49f717baa24",
+      "repository_sha256": "1e4ea920c271931d2a9dcbf6001b8d61ffaf43dae0fedcb543f9e49f717baa24",
+      "transformation": "none; exact byte copy"
+    },
+    "normalization.json": {
+      "source": "outputs/course_dav2_70_20261112/normalization.json",
+      "source_sha256": "3fc5eaba43e512ef69a31411d3ab0193013b2da9bd99c7e4a77706c2bc69829c",
+      "repository_sha256": "3fc5eaba43e512ef69a31411d3ab0193013b2da9bd99c7e4a77706c2bc69829c",
+      "transformation": "none; exact byte copy"
+    },
+    "input_manifest.json": {
+      "source": "outputs/course_dav2_70_20261112/input_manifest.json",
+      "source_sha256": "7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300",
+      "repository_sha256": "7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300",
+      "transformation": "none; exact byte copy"
+    },
+    "course_protocol.json": {
+      "source": "outputs/course_dav2_70_20261112/course_protocol.json",
+      "source_sha256": "d8b862e4c09648d72cc669c4e2062369e3cf8f17e6d6d37c1cb49954decabbf7",
+      "repository_sha256": "d8b862e4c09648d72cc669c4e2062369e3cf8f17e6d6d37c1cb49954decabbf7",
+      "transformation": "none; exact byte copy"
+    },
+    "audit_server.json": {
+      "source": "outputs/course_dav2_70_20261112/audit_server.json",
+      "source_sha256": "30ce2965af2ac0cba987502f31896ed5afb5db92acd6b5919b5c64fdbbd2f94f",
+      "repository_sha256": "30ce2965af2ac0cba987502f31896ed5afb5db92acd6b5919b5c64fdbbd2f94f",
+      "transformation": "none; exact byte copy"
+    },
+    "audit_local.json": {
+      "source": "outputs/course_dav2_70_20261112/audit_local.json",
+      "source_sha256": "30ce2965af2ac0cba987502f31896ed5afb5db92acd6b5919b5c64fdbbd2f94f",
+      "repository_sha256": "30ce2965af2ac0cba987502f31896ed5afb5db92acd6b5919b5c64fdbbd2f94f",
+      "transformation": "none; exact byte copy"
+    },
+    "pip_freeze.txt": {
+      "source": "outputs/course_dav2_70_20261112/pip_freeze.txt",
+      "source_sha256": "d4d12991d72d012cf58dca127ad8a1de4573447f8069ff95c9a8381726423a3b",
+      "repository_sha256": "129992b98af8237682510c3c239d433d2eb9eb7784b6f5410bb3305667a6630a",
+      "transformation": "replaced local file URLs with installed versions verified by original-interpreter pip list: packaging"
+    },
+    "preview_000.png": {
+      "source": "outputs/course_dav2_70_20261112/preview_000.png",
+      "source_sha256": "51622c31a5b397481d911189f671631296217e9d5f52420ef376d0f99b54171c",
+      "repository_sha256": "51622c31a5b397481d911189f671631296217e9d5f52420ef376d0f99b54171c",
+      "transformation": "none; exact byte copy"
+    },
+    "preview_035.png": {
+      "source": "outputs/course_dav2_70_20261112/preview_035.png",
+      "source_sha256": "a5b4c04ab9468ec7f5313ecec87a2a4fca4a6b04e797e9a34330b48273eb6540",
+      "repository_sha256": "a5b4c04ab9468ec7f5313ecec87a2a4fca4a6b04e797e9a34330b48273eb6540",
+      "transformation": "none; exact byte copy"
+    },
+    "preview_069.png": {
+      "source": "outputs/course_dav2_70_20261112/preview_069.png",
+      "source_sha256": "fb18c9a41eef47c64c26e86287595d66a9d1440419f1abf1b83c3d74366489c8",
+      "repository_sha256": "fb18c9a41eef47c64c26e86287595d66a9d1440419f1abf1b83c3d74366489c8",
+      "transformation": "none; exact byte copy"
+    }
+  },
+  "audit_summary_sha256_scope": "audit JSON refers to original unredacted summary.json in ignored outputs; use source_sha256 above, not redacted repository summary SHA",
+  "full_predictions": "ignored outputs on server and local, not in Git",
+  "gpu_snapshots_transformation": "parsed numerical totals/utilization/process count and process memory, removed IDs/names/paths; raw source SHA retained",
+  "installed_versions_metadata_sha256": "ef183dccf3896a2d14f5c971bc1130f7ff99e83bfd7f9fd2351eab1b113e490f"
+}

@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-11-11T17:17:03.773428+00:00",
+  "gpu_index": 0,
+  "memory_used_mib": 478,
+  "utilization_percent": 0,
+  "idle_condition_met": true,
+  "consecutive_idle_samples": 3,
+  "wait_seconds": 3647.507854706142,
+  "condition": "zero utilization, bounded memory, no unapproved compute PID, stable samples",
+  "exclusive_access_guaranteed": false,
+  "allowed_background_process_count": 1,
+  "compute_process_memory_mib": [
+    470
+  ],
+  "original_sha256": "cfd2af7a7b92ed9b8dda4de826816a3f2a345da68f66d629b9e532cd266d1d3b",
+  "transformation": "removed process identifiers; preserved all other resource/condition/timing fields"
+}

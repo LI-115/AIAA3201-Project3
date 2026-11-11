@@ -20,7 +20,7 @@ GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**
 | 部分 | 当前状态（2026-11-12） | 详细说明 |
 |---|---|---|
 | Part 1-A · StereoSGBM / Middlebury | **15 场景已完成并核验** | [README](docs/parts/part1a-stereo/README.md) |
-| Part 1-B · Depth Anything V2-Small | 单帧GPU通过；服务器双环境预检通过；按用户要求等待GPU空闲 | [README](docs/parts/part1b-framewise/README.md) |
+| Part 1-B · Depth Anything V2-Small | 正式70帧推理及双端审计PASS；与VDA比较待完成 | [README](docs/parts/part1b-framewise/README.md) |
 | Part 2-A · UniDepthV2 / NYU | **795 开发图 + 654 测试图全部核验** | [README](docs/parts/part2a-nyu/README.md) |
 | Part 2-B · Video Depth Anything-Small | Linux/CUDA smoke通过；正式70帧服务器预检通过；等待GPU空闲 | [README](docs/parts/part2b-video/README.md) |
 | Part 3 · 一个改进与消融 | 开发集诊断和方案尚待开展 | [README](docs/parts/part3-improvement/README.md) |
@@ -43,8 +43,8 @@ NYU 原始浮点预测在本地逐张重算，与服务器表格、汇总完全�
 
 ## 当前优先级
 
-1. **T02 已验收**：VDA 固定资产、独立Linux环境、CUDA FP16 / 518的1/23真实帧smoke及服务器/本地精确输入审计通过；参见 [本轮证据](results/part2b-video/README.md)。新正式入口已实现，两模型读取同一持久PNG清单；70帧输入与严格资产预检通过，GPU分支尚未实跑。
-2. **按老师澄清推进正式70帧对照**：2026-11-11用户转述“超过100用100，不足取全部”，即 `min(真实源帧数,100)`；指定视频正式使用全部70帧。[来源记录](assets/video/course_protocol_20261111.json)、[输入证据](results/video-inputs/README.md)、[运行命令](docs/parts/video-comparison.md)。2026-11-12认证已恢复，两个原环境对完整70PNG和资产预检PASS；其他计算进程占满GPU，按用户要求先准备、等待空闲。
+1. **T02 已验收**：VDA 固定资产、独立Linux环境、CUDA FP16 / 518的1/23真实帧smoke及服务器/本地精确输入审计通过；参见 [本轮证据](results/part2b-video/README.md)。新正式入口已实现，两模型读取同一持久PNG清单；70帧输入与严格资产预检通过；DAV2正式70帧已运行并双端审计，VDA等待GPU空闲。
+2. **按老师澄清推进正式70帧对照**：2026-11-11用户转述“超过100用100，不足取全部”，即 `min(真实源帧数,100)`；指定视频正式使用全部70帧。[来源记录](assets/video/course_protocol_20261111.json)、[输入证据](results/video-inputs/README.md)、[运行命令](docs/parts/video-comparison.md)。2026-11-12认证已恢复，两个原环境对完整70PNG和资产预检PASS；DAV2已在空闲门禁通过后完成70帧及双端审计；VDA启动前又有活动任务，继续按用户要求等待。
 3. 完成逐帧模型与视频模型的同片段对照，再开展 Part 3。开发集误差诊断可先准备，参数只用开发集选择。
 4. 实现一个应用，整理 CVPR 模板报告、视频、公开仓库和提交材料。
 

@@ -1,0 +1,13 @@
+{
+  "audit": "PASS",
+  "scope": "shared PNG/file/RGB hashes, raw float array shape/finite/order/range, fixed display and output video I/O; no independent model inference or quality metric",
+  "method": "dav2",
+  "real_source_frames": 70,
+  "selected_output_frames": 70,
+  "input_manifest_sha256": "7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300",
+  "predictions_sha256": "91e46698bebadd196ccc2a58082ad7b52a198ede0aca13756357ecd3c1fde1b0",
+  "summary_sha256": "8c53e7702a9f3ce7098066abc705c91899b4fabca42c5ba44ad3e10aa65091b6",
+  "encoded_frames": 70,
+  "encoded_fps": 24.0,
+  "visual_acceptance_completed": false
+}

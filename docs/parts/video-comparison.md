@@ -6,7 +6,7 @@
 
 完整扫描源MP4至EOF，核对源SHA/字节数及70帧后，一次性输出70张360×640 RGB无损PNG；原始960×540 RGB和缩放RGB均记录字节hash。两模型的新入口读取同一份PNG，不再分别解码MP4，因此可严格检查跨平台传输后的输入是否相同。
 
-已实际重新读回70张PNG并核对文件/像素hash；DAV2/VDA源码、权重和共享输入预检均PASS。完整输入在忽略的 `outputs/course_shared_rollercoaster70_20261111`，清单SHA为 `7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`；[小型证据](../../results/video-inputs/README.md)。**正式GPU入口尚未执行**：2026-11-12已恢复认证并通过服务器双环境预检，用户要求等待GPU空闲，见[本轮进度](#2026-11-12服务器准备与便携传输)。
+已实际重新读回70张PNG并核对文件/像素hash；DAV2/VDA源码、权重和共享输入预检均PASS。完整输入在忽略的 `outputs/course_shared_rollercoaster70_20261111`，清单SHA为 `7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`；[小型证据](../../results/video-inputs/README.md)。**DAV2正式70帧及双端审计已通过，VDA尚待运行**：2026-11-12恢复认证并通过服务器双环境预检后，按用户要求等到空闲完成DAV2；VDA前再次忙碌，见[本轮进度](#2026-11-12服务器准备与便携传输)。
 
 冻结 `framewise_baseline.py`、`run_stage1b_server.sh` 与 `vda_smoke.py` 保留。旧入口的 `--pilot-70` / `course_clip=false` 是历史语义，不用于本次正式运行，不把旧smoke事后改名当完成。
 
@@ -32,7 +32,7 @@ envs/video/bin/python scripts/check_shared_video_frames.py
 
 已有不匹配资产拒绝、不覆盖。DAV2新入口严格使用原固定commit/权重SHA，VDA使用已验证官方offline Small。CPU检查覆盖真实短片、70/100/101帧、选取min(N,100)、源hash/EOF计数、缺帧/多帧/改像素/重复源编号拒绝、固定色标视频及NaN预测拒绝；合成预测只存在临时测试目录，不是模型结果。
 
-## GPU运行与审计：准备好但尚未执行
+## GPU运行与审计：DAV2已执行，VDA等待资源
 
 当前已实际建立SSH认证，核查共享GPU/进程后按用户要求等待空闲。后续会话仍需重新核查访问和资源状态。保留所有原环境位置，使用已有解释器；可用 `--asset-root` 指向已有已核验资产目录，不复制或搬动venv。机器实际位置见忽略的LOCAL_CONTEXT。
 
@@ -68,7 +68,7 @@ export PROJECT3_SHARED_SHA=7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a49
 
 同步计时排除PNG读取、模型加载、预热与输出，包含高层官方推理的预处理/传输/网络/回原尺寸；DAV2循环还含逐帧检查/堆叠，VDA还含窗口拼接。不是纯网络forward计时；FP32/FP16及并发差异必须披露，VDA摊销耗时不是逐帧独立延迟。峰值allocated/reserved是本进程分配器值，不是整卡独占占用。
 
-原视频没有米制深度GT，不计算虚构RMSE；整段各自固定映射与极性，不逐帧归一化。后续仍需双方法同源结果审计、同步并排视频、具体正常/失败帧分析与人工视觉复核。当前没有新的正式预测、性能结果或稳定性结论。
+原视频没有米制深度GT，不计算虚构RMSE；整段各自固定映射与极性，不逐帧归一化。后续仍需双方法同源结果审计、同步并排视频、具体正常/失败帧分析与人工视觉复核。目前已有DAV2正式预测/性能记录，但VDA和双模型稳定性结论尚未完成。
 
 
 ## 2026-11-12服务器准备与便携传输

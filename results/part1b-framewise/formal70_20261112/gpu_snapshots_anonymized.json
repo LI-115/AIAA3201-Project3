@@ -1,0 +1,30 @@
+{
+  "nvidia_smi_before.txt": {
+    "original_sha256": "71fb6ca1eaedecefd66e188534e583425348d27573aa658044756db3737b57a0",
+    "timestamp_server_local": "Thu Nov 12 01:17:20 2026",
+    "total_used_mib": 741,
+    "device_capacity_mib": 49140,
+    "utilization_percent": 0,
+    "compute_process_count": 2,
+    "compute_process_memory_mib": [
+      260,
+      470
+    ],
+    "scope": "before/after snapshots only; no continuous timing-window monitoring; no exclusive access guaranteed"
+  },
+  "nvidia_smi_after.txt": {
+    "original_sha256": "571359c631f1b8fcd7d9bdc25833ba6527052580cfc46401a7612be3c4ad62b3",
+    "timestamp_server_local": "Thu Nov 12 01:17:34 2026",
+    "total_used_mib": 1892,
+    "device_capacity_mib": 49140,
+    "utilization_percent": 0,
+    "compute_process_count": 4,
+    "compute_process_memory_mib": [
+      260,
+      260,
+      470,
+      884
+    ],
+    "scope": "before/after snapshots only; no continuous timing-window monitoring; no exclusive access guaranteed"
+  }
+}

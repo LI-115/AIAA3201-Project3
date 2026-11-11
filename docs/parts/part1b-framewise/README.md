@@ -1,6 +1,6 @@
 # Part 1-B：Depth Anything V2 逐帧基线
 
-状态：固定代码/权重和历史服务器单帧验证通过；新共享70帧输入及严格入口CPU预检PASS，**正式GPU推理未执行**。本方法逐张独立预测相对深度，用于和视频模型比较时间一致性，不把输出当米制深度。
+状态：**正式70帧GPU推理及服务器/本地产物审计PASS**；VDA结果及同源质量比较尚待完成。[证据](../../../results/part1b-framewise/README.md)。本方法逐张独立预测相对深度，用于和视频模型比较时间一致性，不把输出当米制深度。
 
 ## 固定配置
 
@@ -19,7 +19,7 @@
 
 用户转述老师答复：超过100帧取前100，不足100帧取全部。因此指定过山车正式取全部70真实源帧；不补帧、不换视频。[规则/证据边界](../../../assets/video/course_protocol_20261111.json)明确为用户转述，未独立查看教师原文。
 
-新入口 `shared_video_frames.py` 已一次性完整扫描70帧并保存同一批RGB PNG；`course_video_infer.py --method dav2` 强制manifest SHA、PNG文件/像素hash、固定DAV2源码和权重hash。实际70帧输入/资产CPU预检通过，当前无正式模型输出。[统一命令](../video-comparison.md)、[输入证据](../../../results/video-inputs/README.md)。
+新入口 `shared_video_frames.py` 已一次性完整扫描70帧并保存同一批RGB PNG；`course_video_infer.py --method dav2` 强制manifest SHA、PNG文件/像素hash、固定DAV2源码和权重hash。2026-11-12正式输出70张有限float32及固定色标视频，原始浮点已下载，双端审计完全一致。[统一命令](../video-comparison.md)、[输入证据](../../../results/video-inputs/README.md)。
 
 两模型正式读取相同PNG及顺序/FPS，不各自在不同平台重新解码；DAV2将共享RGB转回官方API要求的BGR，再用原 `infer_image`，保持FP32。记录预热、同步高层推理时间、实际tensor、精度、峰值与GPU并发；不把双目CPU和单目GPU时间直接比较。
 
@@ -35,7 +35,7 @@
 
 - [x] CUDA 单帧推理通过；xFormers 缺失可使用官方 fallback。
 - [x] 正式70帧口径、完整扫描及共享PNG manifest，严格输入/权重/源码CPU预检。
-- [ ] 完整预测、固定色标视频、性能和环境记录。
+- [x] 完整预测、固定色标视频、性能和环境记录；非独占，详见正式结果限制。
 - [ ] 与 Part 2-B 同源帧对照及失败例。
 
-下一步：两个原环境服务器预检已PASS，按用户要求等待GPU空闲，再按 [统一入口](../video-comparison.md) 运行新正式70帧、审计并与VDA比较。原素材70帧事实不变，老师澄清后数量阻塞已解除。
+下一步：不重跑已审计DAV2；VDA因新活动任务再次等待GPU空闲，完成后按 [统一入口](../video-comparison.md) 审计并比较。原素材70帧事实不变，老师澄清后数量阻塞已解除。
