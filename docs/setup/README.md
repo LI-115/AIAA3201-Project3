@@ -77,4 +77,13 @@ VDA现有独立入口 `VIDEO_PYTHON=python3.12 bash scripts/setup_video_env.sh`�
 
 回到 [项目入口](../../README.md)。
 
-2026-11-11视频帧数已由用户转述老师澄清为min(N,100)。正式70帧共享PNG及新入口CPU预检通过，GPU分支未运行；按 [统一入口](../parts/video-comparison.md) 复用原位解释器和资产。当前SSH复用认证未成功，不依据旧会话推断当前GPU可用。
+2026-11-12两模型正式70帧及双端审计已通过；[统一入口](../parts/video-comparison.md)保留复现命令，不默认重跑。2026-11-15用户重新认证后实查home旧路径已链接到第二数据盘，原项目存在；保持该别名与framewise/UniDepth原位依赖。
+
+
+## 存储与备份（2026-11-15）
+
+[保全证据](../../results/preservation/20261115/README.md)记录已有本地大文件、补传小文件、环境清单和实际空间。只读工具 `audit_local_preservation.py` 生成全文件SHA清单并与冻结记录比对；传入本机实际原实验根、NYU数据和splits路径，输出须为新文件。完整清单/新备份目录见忽略LOCAL_CONTEXT。
+
+服务器共享课程数据根使用忽略LOCAL_CONTEXT中的 `PROJECT3_SHARED_ROOT`，只读。当前project3_depth的NYU/splits/指定视频和checkpoints下三模型均已SHA匹配。后续可以配置共享路径或明确链接，不能先删自己的文件再假定共享副本相同。本轮没有替换数据引用；完整70PNG仍用冻结清单，不在新平台重新解码替代。
+
+缓存/下载包可以重建，但依赖freeze不是完整环境备份，venv不能直接搬到Mac运行。清理前先确定活动安装/编辑会话与父环境依赖，保留可复核结果和原始预测。不执行全home、全tmp或其他用户目录的无差别删除。

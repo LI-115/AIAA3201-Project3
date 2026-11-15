@@ -1,0 +1,56 @@
+{
+  "audit": "PASS",
+  "scope": "554 selected remote scientific result/code/log/metadata files:150 copied with byte/hash verification,404 already-local copies rechecked; not a whole-home or environment-binary backup",
+  "selected_remote_files": 554,
+  "copied_files": 150,
+  "copied_bytes": 1169941,
+  "already_local_files": 404,
+  "all_selected_remote_payload_bytes_preserved": true,
+  "shared_assets_frozen_hash_matches": {
+    "nyu": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+    "splits": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "unidepth": "93705cb3295dd7476b44911b8a55f5215bf74e8d5eccd27cecdb1b338270a648",
+    "dav2": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+    "vda": "13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609",
+    "source_video": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8"
+  },
+  "environment_freeze_snapshots": [
+    "legacy/framewise",
+    "legacy/unidepth",
+    "vda/video"
+  ],
+  "base_environment_metadata_groups": [
+    "framewise",
+    "unidepth",
+    "video",
+    "video_python"
+  ],
+  "environment_binaries_copied": false,
+  "server_file_deletions": false,
+  "git_reference_commit": "74af1b376050f161ede330a53b286b5500927048",
+  "inventory_created_utc": "2026-11-15T05:57:27.430210+00:00",
+  "remote_inventory_sha256": "dfffec4f215389e6a0be0e3c3d220b5c807e3bbb90a4f1f38f603f5c6cfc6c59",
+  "private_backup_plan_sha256": "18cceae0fe994250d03797fd59a27461ff26fa7cba51cf4861643435cda475e1",
+  "home_symlink_to_second_data_disk_observed": true,
+  "home_allocated_bytes": 28938403840,
+  "separate_du_directory_bytes": {
+    "home": 28938403840,
+    "legacy_envs": 6118596608,
+    "vda_envs": 5775671296,
+    "vda_downloads": 2845868032,
+    "cache": 5301428224,
+    "pip_cache": 5301329920,
+    "vscode_server": 4931624960,
+    "legacy_data": 2973872128
+  },
+  "directory_size_caution": "separate du calls may count shared hardlinks; these sizes are not additive guaranteed reclaim amounts",
+  "filesystem_available_gib": {
+    "home_volume": 646.82,
+    "disk1": 440.61,
+    "system": 12.92
+  },
+  "new_files_backup_location": "private local backup directory recorded in ignored LOCAL_CONTEXT.md",
+  "full_inventory_and_plan": "private metadata copied alongside new files; source paths/access settings not exported to Git",
+  "remote_inventory_verified": true,
+  "new_remote_backup_created": true
+}

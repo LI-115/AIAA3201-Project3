@@ -1,0 +1,43 @@
+{
+  "audit": "PASS",
+  "created_utc": "2026-11-15T05:50:57.806439+00:00",
+  "scope": "existing local files, frozen-byte matches and stereo file count; no GT evaluation, remote inventory, copy or deletion",
+  "remote_inventory_verified": false,
+  "new_remote_backup_created": false,
+  "file_count": 376,
+  "bytes_by_logical_root": {
+    "legacy_outputs": 1830816703,
+    "course_outputs": 105941939,
+    "legacy_reports": 1134577,
+    "repository": 352436770,
+    "nyu_data": 2972037809,
+    "nyu_splits": 2626
+  },
+  "stereo_prediction_files": 15,
+  "frozen_hash_matches": 136,
+  "critical_raw_predictions": {
+    "legacy_outputs/server_results/unidepth_dev795_20261110T072104Z/pred_depths.npy": {
+      "bytes": 976896128,
+      "sha256": "f2eaf711dde9cedf3b48fdf2756fc7ae368a13ff9f3611acd3810b559b31dd83"
+    },
+    "legacy_outputs/server_results/unidepth_test654_20261110T072238Z/pred_depths.npy": {
+      "bytes": 803635328,
+      "sha256": "420d7b2852bf093ec400af2e604749b58a3a8696793992bd7d22e4e244eb0131"
+    },
+    "course_outputs/course_dav2_70_20261112/depths.npz": {
+      "bytes": 15804192,
+      "sha256": "91e46698bebadd196ccc2a58082ad7b52a198ede0aca13756357ecd3c1fde1b0"
+    },
+    "course_outputs/course_vda_70_20261112/depths.npz": {
+      "bytes": 15625932,
+      "sha256": "3901a74925e36bd52077c51251a57d0ca11a7c1bda338f9828201f58023365d6"
+    }
+  },
+  "full_inventory_sha256": "fccb136c1a4b173638bc29cdafe460c6fdff069517320c8ecda4db055eba04db",
+  "full_inventory_location": "ignored downloads/preservation_20261115/local_inventory.json",
+  "server_access_attempt": "SSH authentication failed; no current remote disk or home inventory obtained",
+  "server_disk_notice_provenance": "user-forwarded administrator message, not independently verified this session",
+  "deletions_performed": false,
+  "local_volume_available_gib_at_start": 18,
+  "limitation": "existing local preservation only; does not establish that all current remote files have matching local copies; local copies share one physical computer"
+}
