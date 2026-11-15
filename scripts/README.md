@@ -34,7 +34,7 @@
 
 - `shared_video_frames.py`：完整扫描并取min(N,100)，持久PNG及严格清单。
 - `course_video_infer.py`：DAV2/VDA共用同一PNG与manifest SHA，严格资产校验；CPU validate-only已执行，GPU新分支未执行。
-- `audit_course_video.py`：共享PNG、浮点、色标及视频审计；合成夹具通过，尚无正式运行可审计。
+- `audit_course_video.py`：共享PNG、浮点、色标及视频审计；合成夹具及两模型正式70帧双端产物审计通过。
 - `check_shared_video_frames.py`：短片/100/101、缺失/篡改/重复、非有限预测等CPU检查，已加入CI。
 
 正式命令见 [统一说明](../docs/parts/video-comparison.md)。
@@ -44,3 +44,5 @@
 - `package_shared_video.py`：白名单可重现USTAR传输包，防Mac AppleDouble混入PNG清单。
 - `watch_gpu_idle.py`：只读NVML采样门禁，无未知compute PID、0%利用率、显存阈值及稳定采样；不保证独占、不终止任务。
 - `compare_course_video.py`：先审计两方法同源结果，再输出同步三列视频/全帧联系表和描述性分布，非质量指标。
+
+- `audit_local_preservation.py`：只读清点既有本地输出/报告并与冻结SHA核对，记录读取期间变动、拒绝覆盖旧清单；不重新评价GT、不访问服务器、不复制或删除文件。实际远端补备份范围见[存储证据](../results/preservation/20261115/README.md)。

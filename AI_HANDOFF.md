@@ -1,6 +1,6 @@
 # AI 迁移与接手文档
 
-版本：2026-11-12。面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
+版本：2026-11-15。面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
 
 ## 1. 项目及协作目标
 
@@ -28,6 +28,8 @@ AIAA3201 Introduction to Computer Vision 的两人课程 Project 3，主题是 M
 数据、权重、third_party、envs、outputs、logs 均忽略。机器实际路径和连接方式仅见可选的本地 `LOCAL_CONTEXT.md`；干净 clone 不包含它。没有文件或已验证登录，不要声称能访问服务器。凭据手动/安全方式输入，不写入文档、命令历史或 Git。
 
 恢复资产用 `python3 scripts/prepare_unidepth_assets.py --local-project <已有原项目路径>`，或省略参数从固定官方来源下载。之后按 [setup](docs/setup/README.md) 连接正确数据、复用原解释器。原环境不移动、不重建：UniDepth 通过父 framewise 环境继承 Torch。
+
+2026-11-15存储更新：home旧路径现在经符号链接指向第二数据盘，原项目及解释器仍能读取；不要拆除原路径别名或据此搬动venv。用户重新认证后已核对554个选定科研文件，404已有本地副本、150个新增小文件补传并SHA核验。备份目录及完整映射见LOCAL_CONTEXT，[精简证据](results/preservation/20261115/README.md)。三套环境只保存freeze/pyvenv/基础Conda规格，**没有完整环境二进制备份**。未删任何服务器文件。shared数据/权重SHA匹配；如后续获指令清理，先核对活动会话/依赖，再处理明确的缓存和副本，不能把本轮备份范围扩为全home或可随意删除环境的许可。
 
 ## 4. 不得破坏的冻结项
 
