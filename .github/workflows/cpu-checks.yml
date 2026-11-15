@@ -18,6 +18,7 @@ jobs:
       - run: python -m pip install -r requirements-checks.txt
       - run: python scripts/check_stereo_protocol.py
       - run: python scripts/check_nyu_protocol.py
+      - run: python scripts/check_nyu_diagnostics.py
       - run: python scripts/check_framewise_io.py
       - run: python scripts/check_video_contract.py
       - run: python scripts/check_shared_video_frames.py

@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-15",
+  "diagnostic_plan_predeclared_commit": "baa9de6",
+  "files": {
+    "case_pos_272_nyu_0452.png": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/case_pos_272_nyu_0452.png",
+      "sha256": "3bbfe39ce00b3c4357ded0310d949f652ff4398c4d13e85217cc867c54eeecf1",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "case_pos_278_nyu_0458.png": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/case_pos_278_nyu_0458.png",
+      "sha256": "d5401ddfc32573eae0f1c65aede10b686c70deb2bd86c74a9b9fe06fd5954be3",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "case_pos_279_nyu_0459.png": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/case_pos_279_nyu_0459.png",
+      "sha256": "f8dc6447d7ad3a259f7f27d399d04a164c79977c39069787bdf51fa8596aa0af",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "case_pos_416_nyu_0722.png": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/case_pos_416_nyu_0722.png",
+      "sha256": "8b4e43b6278e188428720c253e731fa1f3d0cca2817c8bd5427c3a8e58b59b27",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "case_pos_666_nyu_1178.png": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/case_pos_666_nyu_1178.png",
+      "sha256": "bec6f8f054fe183706035ebc68e77a0473d06e8dcf8ed2e2db1da327aa46a13b",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "case_pos_784_nyu_1426.png": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/case_pos_784_nyu_1426.png",
+      "sha256": "1fe3ca3d0ec0ab924bee22975d46dd964157acd797906750335a4fbf43c5f006",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "cases.json": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/cases.json",
+      "sha256": "dd8c42a4b3c89351c3adf84fb8284407ab229ec255b26394cf1a4e1d0494b533",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "diagnostic_overview.png": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/diagnostic_overview.png",
+      "sha256": "4bd85563cde50d9a48da7b43d3d70d12f6e32a63cd1f6ee6e0cff22897cdc38f",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "diagnostic_overview.svg": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/diagnostic_overview.svg",
+      "sha256": "d8076c8ab8204baf783907b79516da5fe189955ce87e43d85e02bf60cb68438f",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "diagnostic_plan.json": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/diagnostic_plan.json",
+      "sha256": "b7e3183469287ac721a72c3c3730af582d730a786245772857c6e72bfa2af049",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "per_image.csv": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/per_image.csv",
+      "sha256": "f7a5defd207942d6d18971ff86ad765b27177726f7ba1a9c661373b4d35d5108",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "regional_per_image.csv": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/regional_per_image.csv",
+      "sha256": "eb180cdd6fbc3004460aebb536b2d6c40d3845c82e11299921a085119dee9a31",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "regions.csv": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/regions.csv",
+      "sha256": "e34c21e63423d528494b04b9773cbec23c4727878d0c7045d2377f69f565035f",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "status.json": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/status.json",
+      "sha256": "cb8719d29b72bccc5f60b429366b6a6787cfabf9da457a962dd59c9e6d47b54d",
+      "transformation": "none; byte-for-byte copy"
+    },
+    "summary.json": {
+      "source": "outputs/nyu_dev795_diagnosis_20261115/summary.json",
+      "sha256": "a5790c7ce4979a82f29001e3e7a8bda77ddb018dc71860b9aa3eb91045363685",
+      "transformation": "none; byte-for-byte copy"
+    }
+  },
+  "raw_predictions": "existing frozen dev795 file used read-only; no new predictions or pixel arrays committed",
+  "full_spatial_arrays": "ignored outputs/nyu_dev795_diagnosis_20261115/spatial_statistics.npz",
+  "manual_interpretation": "analysis_notes.json and README are derived diagnostic commentary; numerical rows/plots copied exactly",
+  "stop_after_diagnosis": true
+}

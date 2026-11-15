@@ -1,0 +1,193 @@
+{
+  "complete": true,
+  "stage": "T04_descriptive_diagnosis_only",
+  "split": "dev",
+  "sample_count": 795,
+  "input_sha256": {
+    "data": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+    "splits": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "predictions": "f2eaf711dde9cedf3b48fdf2756fc7ae368a13ff9f3611acd3810b559b31dd83",
+    "run_summary": "64c129f2b02b7228e11c1e889f2a0d112d0882dc8127442ae6a36c2b4c6d8623",
+    "run_csv": "92f2cf22c715f642cdbb9cff0cdf96420b4d24f854eb3945ccafe1a9b9fe3a5a",
+    "plan": "b7e3183469287ac721a72c3c3730af582d730a786245772857c6e72bfa2af049"
+  },
+  "script_sha256": "d6bd11a7ac2c1c431ad634a037c10d7cd252de2d7e6630ec186a11c917bb245f",
+  "protocol_script_sha256": "85d20c48168f62eda4c0496fb28e1bf3ebbac63f0bc84c190aff09777f3dc8cd",
+  "protocol_metrics_crosscheck": {
+    "abs_rel": 0.11794486779972206,
+    "rmse_m": 0.4303729397131201,
+    "delta1": 0.8841730783020977
+  },
+  "max_abs_difference_vs_saved_csv": 0.0,
+  "max_abs_difference_vs_saved_summary": 0.0,
+  "per_image_absrel_quantiles": {
+    "0": 0.017093408215615245,
+    "25": 0.06198293579323545,
+    "50": 0.09823352505364227,
+    "75": 0.15008421255698595,
+    "90": 0.21590365046874835,
+    "95": 0.25614370935244807,
+    "100": 0.9379623360727751
+  },
+  "regions": [
+    {
+      "group": "all",
+      "images_present": 795,
+      "total_valid_pixels": 189655200,
+      "abs_rel": 0.11794486779972206,
+      "rmse_m": 0.4303729397131201,
+      "delta1": 0.8841730783020977,
+      "mae_m": 0.32018426773768155,
+      "signed_relative_error": 0.05891622489768365,
+      "mean_gt_m": 2.8547652612948897,
+      "mean_prediction_m": 2.961626154353877
+    },
+    {
+      "group": "gt_boundary_band",
+      "images_present": 795,
+      "total_valid_pixels": 28344552,
+      "abs_rel": 0.14598837496589787,
+      "rmse_m": 0.6027352228538397,
+      "delta1": 0.8192726295172237,
+      "mae_m": 0.44316188269194423,
+      "signed_relative_error": 0.053994633157564545,
+      "mean_gt_m": 3.190826931985137,
+      "mean_prediction_m": 3.2489852725064967
+    },
+    {
+      "group": "gt_nonboundary",
+      "images_present": 795,
+      "total_valid_pixels": 161310648,
+      "abs_rel": 0.1130377284179984,
+      "rmse_m": 0.3728681929249526,
+      "delta1": 0.8951182951921106,
+      "mae_m": 0.290797219668752,
+      "signed_relative_error": 0.05983887706536622,
+      "mean_gt_m": 2.7550396502495293,
+      "mean_prediction_m": 2.8721205927518043
+    },
+    {
+      "group": "depth_0.001_2m",
+      "images_present": 771,
+      "total_valid_pixels": 57213065,
+      "abs_rel": 0.16774674461721995,
+      "rmse_m": 0.2991910545317326,
+      "delta1": 0.8005937789372909,
+      "mae_m": 0.24945781612413326,
+      "signed_relative_error": 0.13109002116622018,
+      "mean_gt_m": 1.5870365580172288,
+      "mean_prediction_m": 1.7758152752251215
+    },
+    {
+      "group": "depth_2_4m",
+      "images_present": 783,
+      "total_valid_pixels": 99314876,
+      "abs_rel": 0.10568638086294244,
+      "rmse_m": 0.3764696978577443,
+      "delta1": 0.9029215659078909,
+      "mae_m": 0.2956717736579023,
+      "signed_relative_error": 0.03418833787019889,
+      "mean_gt_m": 2.792508261350296,
+      "mean_prediction_m": 2.881995403942267
+    },
+    {
+      "group": "depth_4_6m",
+      "images_present": 538,
+      "total_valid_pixels": 25683934,
+      "abs_rel": 0.1235131273251313,
+      "rmse_m": 0.6893021436156807,
+      "delta1": 0.8514756276698392,
+      "mae_m": 0.5855161910456744,
+      "signed_relative_error": -0.025685750514337097,
+      "mean_gt_m": 4.626567897107712,
+      "mean_prediction_m": 4.504156935758322
+    },
+    {
+      "group": "depth_6_10m",
+      "images_present": 272,
+      "total_valid_pixels": 7443325,
+      "abs_rel": 0.18250591461912682,
+      "rmse_m": 1.4227943172621564,
+      "delta1": 0.6971502463046,
+      "mae_m": 1.298734966589592,
+      "signed_relative_error": -0.09884451096559153,
+      "mean_gt_m": 6.942343357712825,
+      "mean_prediction_m": 6.209797298596146
+    }
+  ],
+  "paired_boundary_gap": {
+    "image_count": 795,
+    "mean_absrel_difference": 0.032950646547899434,
+    "median_absrel_difference": 0.030441289620023904,
+    "fraction_boundary_greater": 0.8427672955974843
+  },
+  "cases": [
+    {
+      "position": 278,
+      "index_matlab_one_based": 458,
+      "selection_reasons": [
+        "worst_absrel"
+      ],
+      "abs_rel": 0.9379623360727751,
+      "figure": "case_pos_278_nyu_0458.png"
+    },
+    {
+      "position": 272,
+      "index_matlab_one_based": 452,
+      "selection_reasons": [
+        "worst_absrel"
+      ],
+      "abs_rel": 0.5850429521293282,
+      "figure": "case_pos_272_nyu_0452.png"
+    },
+    {
+      "position": 279,
+      "index_matlab_one_based": 459,
+      "selection_reasons": [
+        "worst_absrel"
+      ],
+      "abs_rel": 0.575366092986234,
+      "figure": "case_pos_279_nyu_0459.png"
+    },
+    {
+      "position": 784,
+      "index_matlab_one_based": 1426,
+      "selection_reasons": [
+        "nearest_median_absrel"
+      ],
+      "abs_rel": 0.09823352505364227,
+      "figure": "case_pos_784_nyu_1426.png"
+    },
+    {
+      "position": 666,
+      "index_matlab_one_based": 1178,
+      "selection_reasons": [
+        "best_absrel"
+      ],
+      "abs_rel": 0.017093408215615245,
+      "figure": "case_pos_666_nyu_1178.png"
+    },
+    {
+      "position": 416,
+      "index_matlab_one_based": 722,
+      "selection_reasons": [
+        "largest_boundary_gap"
+      ],
+      "abs_rel": 0.14440180170810563,
+      "figure": "case_pos_416_nyu_0722.png"
+    }
+  ],
+  "GT_RGB_access": "only dev indices; RGB only selected dev cases; full shared HDF5 bytes hashed for integrity, split metadata checked for disjointness",
+  "test_predictions_opened": false,
+  "test_GT_RGB_rows_read": false,
+  "model_inference_run": false,
+  "parameters_fitted_or_searched": false,
+  "improvement_or_ablation_run": false,
+  "stop_after_diagnosis": true,
+  "aggregation": "metric within each image/group, equal mean over images with at least one pixel; report image and pixel counts; not a new benchmark metric",
+  "diagnostic_limitations": "different depth-band image support; GT discontinuities are a filled-depth proxy, not semantic edges or thin/reflective-object labels; observational associations, no causal proof, no new benchmark claim",
+  "python": "3.12.6",
+  "numpy": "2.2.6",
+  "started_utc": "2026-11-15T07:04:29.618793+00:00",
+  "finished_utc": "2026-11-15T07:04:49.958921+00:00"
+}

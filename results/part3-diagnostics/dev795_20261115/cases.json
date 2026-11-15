@@ -1,0 +1,56 @@
+[
+  {
+    "position": 278,
+    "index_matlab_one_based": 458,
+    "selection_reasons": [
+      "worst_absrel"
+    ],
+    "abs_rel": 0.9379623360727751,
+    "figure": "case_pos_278_nyu_0458.png"
+  },
+  {
+    "position": 272,
+    "index_matlab_one_based": 452,
+    "selection_reasons": [
+      "worst_absrel"
+    ],
+    "abs_rel": 0.5850429521293282,
+    "figure": "case_pos_272_nyu_0452.png"
+  },
+  {
+    "position": 279,
+    "index_matlab_one_based": 459,
+    "selection_reasons": [
+      "worst_absrel"
+    ],
+    "abs_rel": 0.575366092986234,
+    "figure": "case_pos_279_nyu_0459.png"
+  },
+  {
+    "position": 784,
+    "index_matlab_one_based": 1426,
+    "selection_reasons": [
+      "nearest_median_absrel"
+    ],
+    "abs_rel": 0.09823352505364227,
+    "figure": "case_pos_784_nyu_1426.png"
+  },
+  {
+    "position": 666,
+    "index_matlab_one_based": 1178,
+    "selection_reasons": [
+      "best_absrel"
+    ],
+    "abs_rel": 0.017093408215615245,
+    "figure": "case_pos_666_nyu_1178.png"
+  },
+  {
+    "position": 416,
+    "index_matlab_one_based": 722,
+    "selection_reasons": [
+      "largest_boundary_gap"
+    ],
+    "abs_rel": 0.14440180170810563,
+    "figure": "case_pos_416_nyu_0722.png"
+  }
+]

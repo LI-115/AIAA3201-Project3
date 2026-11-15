@@ -1,0 +1,24 @@
+{
+  "scope": "descriptive dev795; stop at diagnosis for midterm",
+  "plan_declared_commit": "baa9de6",
+  "statistical_checks": {
+    "all795_depth_bin_counts_partition_valid_support": true,
+    "all795_boundary_nonboundary_counts_partition_valid_support": true,
+    "all795_weighted_absrel_reconstruction_max_error_below": 1e-12,
+    "regional_means_independently_recomputed_from_CSV": true
+  },
+  "boundary_greater_images": 670,
+  "boundary_pixel_share_image_equal": 0.1494530706250079,
+  "boundary_share_of_total_image_equal_absrel": 0.20168740240361635,
+  "boundary_interpretation": "higher conditional error, but band accounts for about20% of existing AbsRel mass, not most errors; association may be confounded by depth/content/filled GT",
+  "figures_visually_inspected_by": "Codex static image review, all6 selected cases and overview; no human review inferred",
+  "case_observations": {
+    "0458": "Bright indoor/outdoor entrance view; prediction is much deeper than filled GT across large background region, not just boundaries. Transparent/bright regions are a visual hypothesis; physical correctness of GT or prediction is not established.",
+    "0452": "High error includes large smooth regions; visible RGB/filled-depth structure differs in parts of foreground. No segmentation or sensor-confidence analysis was done, so cause is unresolved.",
+    "0459": "Similar entrance appearance to0458 with large background disagreement. Selected images are not claimed to be independent scenes.",
+    "1426": "Median-AbsRel dining-room case: localized large errors around furniture/table region despite moderate whole-image score.",
+    "1178": "Best-AbsRel bedroom case: broad surfaces agree closely with filled GT, some thin boundaries still differ.",
+    "0722": "Largest boundary-minus-nonboundary gap, bathroom/mirror/doorframe view; error concentrated near some boundaries. Reflective appearance is only a case-level visual observation, not a dataset-wide causal label."
+  },
+  "hypothesis_for_later": "Boundary-local information may offer a partial error-reduction opportunity. A later, separately authorized study should first account for distance/content/GT confounds and test boundary benefit without global/nonboundary harm; no method is selected, implemented, fitted or evaluated now."
+}
