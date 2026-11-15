@@ -1,0 +1,33 @@
+{
+  "source": "user-provided submission text in this chat, 2026-11-15; Canvas page not independently inspected",
+  "deadline_text": "Tuesday, November 17, at 12:00 PM (noon)",
+  "year_from_current_course_context": 2026,
+  "timezone_specified_in_original_text": false,
+  "submission": "one video per group through Canvas",
+  "maximum_duration_seconds": 300,
+  "planned_duration_seconds": 280,
+  "required_content": [
+    "Current Approach: selected method and overall plan",
+    "Baseline Implementation: implemented or deployed so far",
+    "Visualization and Preliminary Results: visualization emphasized",
+    "Future Improvements: limitations and plans for the next stage"
+  ],
+  "complete_or_novel_solution_required": false,
+  "current_project_scope": "implemented baselines and dev795 diagnosis; all improvements/ablations/new test evaluation deferred",
+  "language_requirement_in_provided_text": null,
+  "narration_language_proposal": "English, editable; Chinese content explanations in CONTENT_PLAN.md",
+  "narration_word_counts_by_segment": [
+    41,
+    54,
+    58,
+    73,
+    98,
+    86,
+    59,
+    55
+  ],
+  "narration_word_count_total": 524,
+  "actual_recorded_duration_verified": false,
+  "PPT_or_finished_video_created": false,
+  "Canvas_submitted": false
+}
