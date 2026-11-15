@@ -28,12 +28,12 @@
 | export_video_audit_frames.py | 在原解码环境导出匹配推理hash的无损源/缩放RGB | CPU；仅事后审计，不重跑模型，不是正式共享推理入口 |
 | check_video_contract.py | 严格hash/短片/RGB/填充/入库smoke证据检查 | CPU合成视频及小型归档，无Torch/下载 |
 
-完整命令和验收见 [各部分](../README.md)。CI只做CPU协议和归档一致性检查，不运行GPU模型或下载完整课程数据。VDA仅smoke入口已实现，正式70帧新入口已实现并CPU预检通过，GPU分支未执行；改进和应用runner尚未实现。
+完整命令和验收见 [各部分](../README.md)。CI只做CPU协议和归档一致性检查，不运行GPU模型或下载完整课程数据。VDA仅smoke入口已实现，正式70帧新入口已实现并CPU预检通过，正式70帧GPU及双端审计已完成；改进和应用runner尚未实现。
 
 新课程帧数规则入口（原冻结脚本保留）：
 
 - `shared_video_frames.py`：完整扫描并取min(N,100)，持久PNG及严格清单。
-- `course_video_infer.py`：DAV2/VDA共用同一PNG与manifest SHA，严格资产校验；CPU validate-only已执行，GPU新分支未执行。
+- `course_video_infer.py`：DAV2/VDA共用同一PNG与manifest SHA，严格资产校验；CPU validate-only与正式70帧GPU已执行并审计。
 - `audit_course_video.py`：共享PNG、浮点、色标及视频审计；合成夹具及两模型正式70帧双端产物审计通过。
 - `check_shared_video_frames.py`：短片/100/101、缺失/篡改/重复、非有限预测等CPU检查，已加入CI。
 
@@ -46,3 +46,10 @@
 - `compare_course_video.py`：先审计两方法同源结果，再输出同步三列视频/全帧联系表和描述性分布，非质量指标。
 
 - `audit_local_preservation.py`：只读清点既有本地输出/报告并与冻结SHA核对，记录读取期间变动、拒绝覆盖旧清单；不重新评价GT、不访问服务器、不复制或删除文件。实际远端补备份范围见[存储证据](../results/preservation/20261115/README.md)。
+
+2026-11-15中期诊断（完成后停止，不自动接续改进）：
+
+- `diagnose_nyu_dev.py`：只接受完整冻结dev795，CPU只读已有预测，按预声明规则生成深度/跳变带/符号偏差统计、固定案例和图表。无Torch/推理/拟合/搜索；依赖requirements-diagnostics.txt。
+- `check_nyu_diagnostics.py`：合成区域/端点/失败规则及精简诊断档案核验，已加入CI；不读取完整数据/预测。
+
+实际命令与范围见[诊断索引](../results/part3-diagnostics/README.md)。

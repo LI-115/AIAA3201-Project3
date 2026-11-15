@@ -12,5 +12,6 @@
 | [video-comparison70](video-comparison70/README.md) | 同源70帧比较I/O及AI静态检查完成 | 性能观察、固定色标并排预览、有限局部外观/细节案例；用户主观视频反馈已记录 |
 
 [2026-11-15存储保全](preservation/20261115/README.md)：已有本地大文件核验、服务器独有小文件补备份及环境规格；未执行删除，非全home/完整环境备份。
+| [part3-diagnostics](part3-diagnostics/README.md) | dev795诊断完成，中期停在此处 | 固定规则、距离/GT跳变带统计、6个开发案例和假设；无改进/消融/新测试 |
 
 完整视差、深度、RGB帧、视频、数据和模型均在本地/服务器忽略目录。获取方式见 [数据](../docs/data/README.md) 和本机LOCAL_CONTEXT。只运行仓库轻量核验不会重新计算GPU结果；完整NYU数值审计需要原始浮点预测及数据。

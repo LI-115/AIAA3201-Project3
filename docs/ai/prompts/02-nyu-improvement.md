@@ -1,3 +1,5 @@
+> 当前中期停点（2026-11-15用户）：T04诊断已完成，结果见[诊断索引](../../../results/part3-diagnostics/README.md)。本轮停止，以下改进流程仅为之后背景；不要自动实现、选参、消融或新评test654。
+
 # 方向 B：从开发集诊断开始
 
 你负责NYU开发诊断和后续一个受控改进。先读AGENTS.md、AI_HANDOFF.md、docs/parts/part2a-nyu/README.md、docs/parts/part3-improvement/README.md、冻结结果及最新日志。此轮首先做开发诊断；未明确授权整条后续路线时，不自动进行最终测试。
