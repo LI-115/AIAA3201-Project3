@@ -1,0 +1,26 @@
+{
+  "kind": "descriptive diagnostic plan; not an improvement or parameter search",
+  "declared_date": "2026-11-15 Asia/Shanghai",
+  "split": "dev",
+  "count": 795,
+  "protocol": "frozen nyu_protocol.py; filled depths meters, crop45:471,41:601, validGT0.001..10, clipped predictions, image-equal metrics, no GT alignment",
+  "depth_bin_edges_m": [
+    0.001,
+    2,
+    4,
+    6,
+    10
+  ],
+  "depth_bin_endpoint_rule": "left inclusive/right exclusive except final right10 inclusive",
+  "boundary_definition": "four-connected adjacent valid GT pixels differing by at least0.10m; mark both endpoints then dilate with7x7 square restricted to valid crop",
+  "boundary_jump_m": 0.1,
+  "boundary_band_radius_pixels": 3,
+  "within_group_aggregation": "metric within each image/group, equal mean over images with at least one pixel; report image and pixel counts; not a new benchmark metric",
+  "signed_relative_error": "mean((clipped_prediction-GT)/GT) within each image/group; positive=overprediction",
+  "case_rule": "three largest image AbsRel, one nearest median AbsRel, one smallest AbsRel, one largest paired boundary-minus-interior AbsRel with >=500 valid pixels in each group; stable ties by dev position; de-duplicate",
+  "case_edge_min_pixels_per_region": 500,
+  "case_visualization": "RGB with frozen crop; GT and clipped prediction fixed0..10m; per-pixel AbsRel fixed0..0.5 and saturated above0.5; outside valid crop grey",
+  "error_display_max_abs_rel": 0.5,
+  "quality_claim_scope": "descriptive development-only associations, no causal/semantic or generalization claim",
+  "stop_after": "T04 diagnosis and midterm artifacts; no improvement implementation, parameter search, ablation or new test evaluation in this milestone"
+}
