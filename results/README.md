@@ -8,8 +8,8 @@
 | [part1b-framewise](part1b-framewise/README.md) | 正式70帧推理/双端审计PASS | 预测/环境/资源小型证据及历史单帧日志 |
 | [part2a-nyu](part2a-nyu/README.md) | dev795/test654完成且独立重算 | summary、逐图CSV、审计、冻结、各3张预览 |
 | [video-inputs](video-inputs/README.md) | 正式70帧准备/CPU预检完成 | 老师澄清来源、共享PNG清单、模型资产预检；无正式模型结果 |
-| [part2b-video](part2b-video/README.md) | 正式70帧推理/双端审计PASS；历史smoke保留 | 固定资产、summary/输入hash/窗口、双端审计及解码差异、CPU/GPU预览；人工播放复核仍待 |
-| [video-comparison70](video-comparison70/README.md) | 同源70帧比较I/O及AI静态检查完成 | 性能观察、固定色标并排预览、有限局部外观/细节案例；人工播放待 |
+| [part2b-video](part2b-video/README.md) | 正式70帧推理/双端审计PASS；历史smoke保留 | 固定资产、summary/输入hash/窗口、双端审计及解码差异、CPU/GPU预览；用户主观视频反馈已记录，报告整理待 |
+| [video-comparison70](video-comparison70/README.md) | 同源70帧比较I/O及AI静态检查完成 | 性能观察、固定色标并排预览、有限局部外观/细节案例；用户主观视频反馈已记录 |
 
 [2026-11-15存储保全](preservation/20261115/README.md)：已有本地大文件核验、服务器独有小文件补备份及环境规格；未执行删除，非全home/完整环境备份。
 

@@ -1,0 +1,44 @@
+{
+  "feedback_recorded_date": "2026-11-15",
+  "timezone": "Asia/Shanghai",
+  "evidence_type": "direct user-reported subjective video observation in this chat",
+  "reviewer": "current user; no A/B assignment or second reviewer inferred",
+  "original_feedback_zh": "中间的闪烁频率比右边多，特别是物体重叠在一起时，我觉得右边变化更平稳，然后远处的树木识别到，但不算很清楚",
+  "referenced_artifact": {
+    "relative_path": "outputs/course_video_comparison_20261112/rgb_dav2_vda.mp4",
+    "sha256": "1887a5aa761da248bf9c9927949e09fa90a557d62ba988604ee1dec578be0caf",
+    "frame_count": 70,
+    "fps": 24,
+    "local_artifact_hash_checked": true
+  },
+  "panel_mapping": {
+    "left": "RGB",
+    "middle": "DAV2-S FP32",
+    "right": "VDA-S FP16 autocast / FP32 parameters"
+  },
+  "observations": [
+    {
+      "topic": "temporal appearance",
+      "reported_observation": "DAV2 in the middle flickers more frequently than VDA on the right; the difference is particularly noticeable where objects overlap.",
+      "evidence_scope": "subjective comparison of this clip; no counted flicker frequency"
+    },
+    {
+      "topic": "temporal appearance",
+      "reported_observation": "VDA on the right changes more smoothly in the user observation.",
+      "evidence_scope": "this user and this clip; not a general model ranking"
+    },
+    {
+      "topic": "distant detail",
+      "reported_observation": "Distant trees are recognizable but not very clear.",
+      "method_assignment": "not specified by user",
+      "evidence_scope": "visibility/detail in the displayed depth comparison; not an object-detection score or verified depth error"
+    }
+  ],
+  "reported_frame_indices": null,
+  "playback_speed_repetitions_and_full_clip_coverage": "not specified by user",
+  "independent_ai_dynamic_review_performed_this_session": false,
+  "second_human_review_recorded": false,
+  "quantitative_temporal_metric_computed": false,
+  "report_summary_zh": "在该过山车片段的人工主观观察中，DAV2的深度显示比VDA出现更频繁的闪烁，物体重叠区域尤为明显；VDA的变化相对平稳。远处树木可以辨认，但细节仍不清晰。该结论限于本片段的主观视觉比较，不代表量化的稳定性提升、米制深度精度或跨场景泛化结果。",
+  "provenance_limits": "Feedback date is the recording date; no exact playback time, specific frame indices, full-clip coverage, viewing settings or independent reviewer identity is invented. Original runtime summaries and 2026-11-12 AI static review remain unchanged."
+}

@@ -6,7 +6,7 @@
 
 完整扫描源MP4至EOF，核对源SHA/字节数及70帧后，一次性输出70张360×640 RGB无损PNG；原始960×540 RGB和缩放RGB均记录字节hash。两模型的新入口读取同一份PNG，不再分别解码MP4，因此可严格检查跨平台传输后的输入是否相同。
 
-已实际重新读回70张PNG并核对文件/像素hash；DAV2/VDA源码、权重和共享输入预检均PASS。完整输入在忽略的 `outputs/course_shared_rollercoaster70_20261111`，清单SHA为 `7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`；[小型证据](../../results/video-inputs/README.md)。**两模型正式70帧及双端审计已通过，并排/AI静态检查完成**：按用户要求分别等到稳定空闲后运行，人工播放与报告案例确认待，见[正式比较](../../results/video-comparison70/README.md)。
+已实际重新读回70张PNG并核对文件/像素hash；DAV2/VDA源码、权重和共享输入预检均PASS。完整输入在忽略的 `outputs/course_shared_rollercoaster70_20261111`，清单SHA为 `7d769f60ec0dd71d2dbae49fe8a2d22ce14508e2d98096e485a4993ba70b2300`；[小型证据](../../results/video-inputs/README.md)。**两模型正式70帧及双端审计已通过，并排/AI静态检查完成**：按用户要求分别等到稳定空闲后运行，用户主观视频反馈已于2026-11-15记录，报告整理待，见[正式比较](../../results/video-comparison70/README.md)。
 
 冻结 `framewise_baseline.py`、`run_stage1b_server.sh` 与 `vda_smoke.py` 保留。旧入口的 `--pilot-70` / `course_clip=false` 是历史语义，不用于本次正式运行，不把旧smoke事后改名当完成。
 
@@ -108,3 +108,7 @@ envs/video/bin/python scripts/compare_course_video.py \
 DAV2在01:17、VDA在02:30（Asia/Shanghai）分别通过资源门禁后启动；两个新目录输出均通过服务器与本地完整PNG/浮点/视频审计，控制器已成功退出，无待启动任务。两份NPZ已下载，不独立重新推理。[比较汇总与观察范围](../../results/video-comparison70/README.md)、[本轮完整日志](../../worklogs/2026-11-12-formal-video-comparison.md)。
 
 两模型均使用input_size518、warmup_calls1。DAV2 FP32、耗时5.108188s、峰值allocated0.403877GiB；VDA FP16 autocast/FP32参数、4窗口、耗时6.567882s、峰值allocated7.825791GiB。加载阶段新进程出现，前后快照不足以排除计时期间干扰；不做等精度、独占或架构排名。全部14张静态联系表及9张完整图已检查，人工视频播放尚未进行。下一步是人工复核与dev795诊断，不重跑模型。
+
+## 2026-11-15人工主观反馈更新
+
+用户已反馈中间DAV2闪烁较右侧VDA频繁，尤其物体重叠处；VDA变化更平稳，远处树木可辨但不够清楚。[原话与证据范围](../../results/video-comparison70/human_review_20261115.json)。用户未指定精确帧号或播放覆盖范围，不能推定为对先前20–22/45/69帧逐一确认。该新记录独立于11月12日原始summary及AI静态检查；不重跑模型、不改指标。下一步整理报告并接续仅dev795的T04诊断。

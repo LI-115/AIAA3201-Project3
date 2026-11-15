@@ -1,6 +1,6 @@
 # VDA 正式运行与历史smoke证据
 
-**2026-11-12正式70帧推理及双端审计PASS**，见[正式summary](formal70_20261112/summary.json)、[服务器审计](formal70_20261112/audit_server.json)、[本地审计](formal70_20261112/audit_local.json)、[归档SHA/转换](formal70_20261112/archive_provenance.json)和[同源比较/AI静态检查](../video-comparison70/README.md)。人工播放与报告案例确认待。以下保留T02历史CPU/CUDA 1/23帧smoke原标签，不重分类或覆盖旧证据。 输入均为指定官方过山车的开头真实源帧，源 SHA 为 `7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8`，未替换视频。原素材仍只有70帧。
+**2026-11-12正式70帧推理及双端审计PASS**，见[正式summary](formal70_20261112/summary.json)、[服务器审计](formal70_20261112/audit_server.json)、[本地审计](formal70_20261112/audit_local.json)、[归档SHA/转换](formal70_20261112/archive_provenance.json)和[同源比较/AI静态检查](../video-comparison70/README.md)。2026-11-15已记录[用户主观视频反馈](../video-comparison70/human_review_20261115.json)，报告整理待。以下保留T02历史CPU/CUDA 1/23帧smoke原标签，不重分类或覆盖旧证据。 输入均为指定官方过山车的开头真实源帧，源 SHA 为 `7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8`，未替换视频。原素材仍只有70帧。
 
 ## CUDA FP16 / 518（本轮新增）
 
