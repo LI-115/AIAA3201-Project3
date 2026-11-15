@@ -13,9 +13,9 @@ AIAA3201 Introduction to Computer Vision 的两人课程 Project 3，主题是 M
 | 部分 | 实际状态 | 证据及边界 |
 |---|---|---|
 | Part 1-A | 15 场景 StereoSGBM 全量 | 数值、逐场景配置/指标、环境和总览已归档 |
-| Part 1-B | 正式70帧推理与双端产物审计PASS | 完整浮点已下载；[证据](results/part1b-framewise/README.md)；同源并排与AI静态检查完成，人工播放待；非独占测速 |
+| Part 1-B | 正式70帧推理与双端产物审计PASS | 完整浮点已下载；[证据](results/part1b-framewise/README.md)；同源并排与AI静态检查完成，用户主观视频反馈已记录；非独占测速 |
 | Part 2-A | dev795/test654 全量完成 | 服务器输出已下载；完整浮点预测本地逐张重算，与 CSV/summary 一致；预览已检查 |
-| Part 2-B | 正式70帧/4窗口推理及双端产物审计PASS | 完整浮点已下载；[同源比较与检查范围](results/video-comparison70/README.md)；人工播放与最终案例确认待 |
+| Part 2-B | 正式70帧/4窗口推理及双端产物审计PASS | 完整浮点已下载；[同源比较与检查范围](results/video-comparison70/README.md)；用户主观视频反馈已记录；报告图注/成稿待 |
 | Part 3 / 应用 | 未开始 | 边缘细化/背景虚化只是候选 |
 | 最终报告与提交 | 未完成 | Canvas 最新版本和确切日期待核对 |
 
@@ -51,7 +51,7 @@ NYU 固定：dev795/test654；filled depths 米；RGB axes 转为480×640；crop
 
 2026-11-12再次认证成功，独立7cb6094快照和完整70PNG已传服务器，两原环境预检PASS。Mac tar附加AppleDouble曾被严格拒绝，改用可重现USTAR，未放宽校验。按用户要求等待空闲，在01:17和02:30两次独立稳定资源门禁后完成DAV2/VDA；加载阶段新进程出现，非独占。**两方法、服务器/本地审计和比较工具均完成，控制器已退出成功；不要重复启动。**
 
-完整NPZ已下载，70输出全部有限float32，服务器/本地审计完全一致。新[比较证据](results/video-comparison70/README.md)含高层API时间/显存、相同PNG/manifest SHA、并排视频I/O和AI静态观察。AI查看70帧联系表及9张完整图，未播放视频；原summary视觉验收false保留。需人工播放并确认报告正常/失败例，不能从无GT静态分布推导稳定性排名。审计中的summary SHA指原始未脱敏summary；入Git副本的机器路径转换和前后SHA有明确provenance。
+完整NPZ已下载，70输出全部有限float32，服务器/本地审计完全一致。新[比较证据](results/video-comparison70/README.md)含高层API时间/显存、相同PNG/manifest SHA、并排视频I/O和AI静态观察。AI查看70帧联系表及9张完整图，未播放视频；原summary视觉验收false保留。2026-11-15已收到当前用户视频观感：[独立反馈记录](results/video-comparison70/human_review_20261115.json)。DAV2闪烁更频繁，重叠物体时尤明显；VDA变化较平稳，远树可辨但不够清楚。限定为本片段一名用户的主观观察，未给帧号/播放设置/量化频率，不改写原summary/static_review.json或推导跨场景排名。审计中的summary SHA指原始未脱敏summary；入Git副本的机器路径转换和前后SHA有明确provenance。
 
 VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `256875362cff76724b920335dfb4b29dd611f66e`，权重 SHA `13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609`。`vda_assets.py` 严格验证47文件及权重；`setup_video_env.sh` 创建独立 `envs/video`，不继承冻结环境。CPU FP32、input_size98 / max_res224 的1/23帧真实输入已运行且审计通过。实际tensor为 `[1,32,3,98,168]`；23帧执行2窗口，内部填充不计源帧。官方相对预测重叠拟合/混合保持不变，不使用 GT。
 
@@ -59,7 +59,7 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 
 ## 6. 下一步怎么做
 
-**视频方向 A**：不重跑已完成的T02或正式DAV2/VDA。先按[比较索引](results/video-comparison70/README.md)播放完整三列视频，复核20–22局部外观变化、45细节和69远处显示局限，确认可用于报告的正常/失败例并署名。全视频、浮点和所有联系表在本地/服务器忽略outputs，实际路径见LOCAL_CONTEXT；无活动等待控制器。保留Mac/Linux输入差异、FP32/FP16、环境版本、计时范围与共享GPU限制。
+**视频方向 A**：不重跑T02或正式DAV2/VDA。按[比较索引](results/video-comparison70/README.md)将用户反馈和AI静态截图整理入报告；两种证据来源分开，不能将20–22/45/69标为用户明确确认的帧号，也不能把树木观感归于未说明的方法或当作检测评分。已有一名用户主观复核，另一成员未记录；可独立复核，不为此阻塞T04。完整视频/浮点/联系表仍留忽略outputs，存储保全记录与环境位置保持；无活动GPU等待。
 
 **NYU方向 B**：读 [Part 3](docs/parts/part3-improvement/README.md)，取得已有dev795浮点预测和对应RGB/GT，仅开发集做问题归类和固定案例；提出一个假设，再选一个改进。边缘细化若选中，至少原始/普通平滑/边缘引导机制对照，辅助边界评价在开发期预定义。冻结参数及代码后才评完整test654，测试负面结果也如实保留。
 

@@ -17,17 +17,17 @@ GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**
 
 ## 每部分进度与 README
 
-| 部分 | 当前状态（2026-11-12） | 详细说明 |
+| 部分 | 当前状态（2026-11-15） | 详细说明 |
 |---|---|---|
 | Part 1-A · StereoSGBM / Middlebury | **15 场景已完成并核验** | [README](docs/parts/part1a-stereo/README.md) |
-| Part 1-B · Depth Anything V2-Small | 正式70帧及双端审计PASS；同源并排与AI静态检查完成，人工播放待 | [README](docs/parts/part1b-framewise/README.md) |
+| Part 1-B · Depth Anything V2-Small | 正式70帧及双端审计PASS；同源并排/审计完成，已记录一名用户主观视频反馈 | [README](docs/parts/part1b-framewise/README.md) |
 | Part 2-A · UniDepthV2 / NYU | **795 开发图 + 654 测试图全部核验** | [README](docs/parts/part2a-nyu/README.md) |
-| Part 2-B · Video Depth Anything-Small | 正式70帧/4窗口及双端审计PASS；人工播放复核待 | [README](docs/parts/part2b-video/README.md) |
+| Part 2-B · Video Depth Anything-Small | 正式70帧/4窗口及双端审计PASS；已记录用户主观视频反馈 | [README](docs/parts/part2b-video/README.md) |
 | Part 3 · 一个改进与消融 | 开发集诊断和方案尚待开展 | [README](docs/parts/part3-improvement/README.md) |
 | 深度应用 | 暂定背景虚化，尚未实现 | [README](docs/parts/application/README.md) |
 | 报告、演示与提交 | 尚未完成 | [README](docs/parts/report-submission/README.md) |
 
-Part 1/2的四项基线计算和产物审计已完成，视频仍需人工播放与报告案例确认；Part 3、应用与最终提交尚未完成。
+Part 1/2的四项基线计算和产物审计已完成，视频已有一名用户主观复核，报告案例图注与成稿仍待；Part 3、应用与最终提交尚未完成。
 
 ## 已验证结果
 
@@ -44,7 +44,7 @@ NYU 原始浮点预测在本地逐张重算，与服务器表格、汇总完全�
 ## 当前优先级
 
 1. **T02已验收，T03推理/产物审计阶段完成**：两模型正式读取相同70PNG清单，全部浮点已下载、服务器/本地审计完全一致；并排视频和覆盖70帧的联系表已生成。[正式比较与有限定性观察](results/video-comparison70/README.md)。
-2. 两位成员播放完整三列视频，复核局部外观变化和细节/远处显示局限，确认报告案例。AI检查了全部静态联系表及9张完整图，未播放视频，不声称VDA整体优胜；非独占、FP32/FP16与环境差异已披露。
+2. 2026-11-15已记录[用户视频反馈](results/video-comparison70/human_review_20261115.json)：DAV2闪烁更频繁，物体重叠时尤明显，VDA变化更平稳；远树可辨但不够清楚。结论限于本片段的主观观察；据此整理报告，区分早先AI静态帧号与用户未指定帧号的观感。
 3. 下一实验为T04：只用已有dev795浮点预测做误差诊断；先选一个假设，再做一个改进/消融，冻结后才最终评test654。不默认重跑视频、NYU或双目已通过基线。
 4. 实现一个应用，整理CVPR报告、演示和提交材料；版本/截止日期及A/B具体成员分工仍需确认。
 

@@ -1,6 +1,6 @@
 # 正式同源70帧：DAV2-S / VDA-S
 
-2026-11-12完成**双模型推理、完整浮点下载、服务器与本地产物审计、固定色标并排视频及AI静态检查**。人工播放复核与最终报告尚待完成，未据此宣称整体稳定性或精度优胜。老师帧数说明的证据是[用户转述](../../assets/video/course_protocol_20261111.json)，正式取min(N,100)，指定70帧全部使用。
+2026-11-12完成**双模型推理、完整浮点下载、服务器与本地产物审计、固定色标并排视频及AI静态检查**。2026-11-15已收到一名用户的主观视频反馈，见下节；报告整理仍待，不据此宣称跨场景稳定性或精度优胜。老师帧数说明的证据是[用户转述](../../assets/video/course_protocol_20261111.json)，正式取min(N,100)，指定70帧全部使用。
 
 ## 相同输入与产物验收
 
@@ -8,7 +8,7 @@
 
 - [DAV2完整运行证据](../part1b-framewise/formal70_20261112/summary.json)、[服务器审计](../part1b-framewise/formal70_20261112/audit_server.json)、[本地审计](../part1b-framewise/formal70_20261112/audit_local.json)。
 - [VDA完整运行证据](../part2b-video/formal70_20261112/summary.json)、[服务器审计](../part2b-video/formal70_20261112/audit_server.json)、[本地审计](../part2b-video/formal70_20261112/audit_local.json)。
-- [比较I/O汇总](summary.json)与[控制器完成状态](controller_completed.json)：同步三列视频70帧/24FPS、14张联系表覆盖全部帧。工具的visual_review_completed=false表示生成器没有做视觉验收；另见[AI静态检查范围](static_review.json)，人工播放仍待进行。
+- [比较I/O汇总](summary.json)与[控制器完成状态](controller_completed.json)：同步三列视频70帧/24FPS、14张联系表覆盖全部帧。工具的visual_review_completed=false表示生成器没有做视觉验收；另见[AI静态检查范围](static_review.json)，2026-11-15的用户主观视频反馈另存[独立记录](human_review_20261115.json)，不改写当时静态审查状态。
 
 DAV2/VDA的NPZ SHA分别为 `91e46698bebadd196ccc2a58082ad7b52a198ede0aca13756357ecd3c1fde1b0` / `3901a74925e36bd52077c51251a57d0ca11a7c1bda338f9828201f58023365d6`。完整NPZ、两份模型视频、共享PNG及三列视频保留本地/服务器忽略目录；三列视频及全部联系表/额外静态图已回传服务器，31文件路径/SHA全部匹配，[传输审计](transfer_audit.json)。三列视频本地位置为 `outputs/course_video_comparison_20261112/rgb_dav2_vda.mp4`，下一位在LOCAL_CONTEXT查询实际机器位置。
 
@@ -34,10 +34,20 @@ Codex查看全部70帧的14张静态联系表，并放大0/15/20/21/22/30/35/45/
 
 静态检查包括官方真实重叠段24–31、46–53、68–69，未计算接缝误差或光流一致性。[frame_descriptors.csv](frame_descriptors.csv)只是每帧原始预测分布，受运动和相对尺度影响，不是质量/稳定性分数。当前结论是有局部变化更缓的例子，**尚不足以证明VDA整体优胜**。
 
+## 2026-11-15：用户主观视频复核
+
+[原始反馈与范围](human_review_20261115.json)来自当前用户，面板对应左RGB、中DAV2、右VDA。本轮仅核对所引用三列视频文件SHA与原归档一致，AI未独立重新进行动态评价。用户反馈：
+
+> 中间的闪烁频率比右边多，特别是物体重叠在一起时，我觉得右边变化更平稳，然后远处的树木识别到，但不算很清楚
+
+可用于报告的定性表述：**在该过山车片段的人工主观观察中，DAV2的深度显示比VDA出现更频繁的闪烁，物体重叠区域尤为明显；VDA的变化相对平稳。远处树木可以辨认，但细节仍不清晰。**
+
+这是本片段的一名用户主观观察，没有统计闪烁频率、光流一致性或GT误差。用户未指定帧号、播放设置、完整片段覆盖范围，也未将树木细节问题明确归于某一种方法；不补写这些信息，不把“可辨认”当作物体检测结果。上节20–22/45/69帧属于早先AI静态案例，不能标注为用户逐帧确认。原始运行summary和static_review.json保留2026-11-12状态，新的人工反馈独立追加，不改写旧证据。
+
 ## 复核和接续
 
 实际命令见[统一说明](../../docs/parts/video-comparison.md)和[本次日志](../../worklogs/2026-11-12-formal-video-comparison.md)。两个原环境与源码/权重未移动，冻结NYU/双目和旧smoke未重跑。新模型runner来自7cb6094快照，两个summary中的script SHA与当前文件匹配；比较工具记录自己的SHA。
 
 [比较归档来源](archive_provenance.json)中的文件按字节复制。模型summary只脱敏command中的资产绝对路径，pip本地URL改成原解释器pip list验证的版本pin；源/归档SHA见各模型archive_provenance。比较与审计中的run-summary SHA指原始未脱敏文件，不能与Git脱敏副本直接比较。
 
-下一位先播放完整三列视频，独立复核20–22、45及69帧，确认正常/失败例并署名；不重跑已通过两方法。之后T04只用已有dev795预测做误差诊断，参数/方案冻结前不读取test654选方案。本轮没有开展改进或应用。
+下一位可将上述用户观感与AI静态截图分别用于报告结果段落/图注，注明各自范围；无需为记录本次反馈重跑两模型。下一实验T04只用已有dev795预测做误差诊断，参数/方案冻结前不读取test654选方案。另一成员可独立复核；本次没有开展改进或应用。
