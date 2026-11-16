@@ -55,6 +55,10 @@ Codex在 `feat/vda-preparation` 固定官方离线Small源码/权重并实际下
 
 按既定8段/4:40内容生成英文PPT，含2表、2诊断图/内嵌Excel、8页旁白备注及第5页正常/0.25x自动回放。已有科研结果逐字节复用或作为显示舍入值；没有新推理/选参/测试评价。全页渲染、PowerPoint版式与最终视频正常/慢放已检查，交付v2；PPT含大媒体留忽略outputs，源码/精简资产与记录同步Git。[交付索引](reports/midterm_video/PPT_DRAFT.md)、[本轮日志](worklogs/2026-11-16-midterm-ppt-draft.md)。尚未录音/成片/提交；下一步审阅、补署名与试讲计时，科研仍停T04。
 
+## 2026-11-16 · 队友中文导读与PDF
+
+按用户要求，将已有解释整理为6页中文导读：四方法/三分支、双目公式、NYU指标、同源视频、dev诊断和讨论自查，复用4张已有图。Markdown为内容源，ReportLab导出嵌入中文字体PDF；14处显示数值与归档自动核对，6页渲染已逐页查看。[阅读入口](docs/team_guide/README.md)、[PDF](output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf)、[本轮日志](worklogs/2026-11-16-teammate-guide.md)。没有新科研实验，T04停点保持。
+
 ## 下一步
 
 1. 帧数规则已澄清，当前正式70帧；中期视频要求/截止由用户提供，最终Canvas版本/最终截止仍待核对。

@@ -8,3 +8,5 @@
 # Preserve archived csv.writer CRLF bytes and their recorded hashes.
 *.csv -text whitespace=cr-at-eol
 *.png binary
+# Preserve PDF bytes across platforms; generated streams must not get EOL conversion.
+*.pdf binary

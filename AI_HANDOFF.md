@@ -80,3 +80,8 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 5. 更新相关README、STATUS、WORKLOG和一个 [session log](worklogs/README.md)。交接写清改了什么、证据位置、没做什么及下一条可执行动作。
 
 可直接给新AI的提示词见 [docs/ai](docs/ai/README.md)。
+
+
+## 队友阅读入口（2026-11-16）
+
+已创建[中文导读源稿](docs/team_guide/README.md)和[6页PDF](output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf)，便于分享给队友。按知识点/四方法/指标/实图/诊断/误区阅读；不是新实验或正式报告。素材与14处数值核验、PDF SHA见[导出记录](docs/team_guide/guide_manifest.json)，复建方法见[构建说明](docs/team_guide/BUILD.md)。完整媒体仍按原规则留忽略outputs；原始预测、14冻结脚本、46份历史JSON未改变。
