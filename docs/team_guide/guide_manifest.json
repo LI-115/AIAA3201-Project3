@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-11-16T08:08:08.429637+00:00",
+  "evidence_base_commit": "0d1cd66755869d22e778608bf861e069c9429b27",
+  "markdown": "docs/team_guide/README.md",
+  "markdown_sha256": "db451bde2a0a19b3a207db3b47ae8ebc1053b5d0571f8dfeb43c286b9300e02e",
+  "builder_sha256": "ec466ec6044dfa853a43c3fec73a26b759bfc747687eade9f735642bc6883583",
+  "pdf": "output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf",
+  "pdf_sha256": "caef4f40596cfba6b01a833fa2417056903bf4eb9c32400211360a535a68aab4",
+  "page_count": 6,
+  "cjk_font_embedded": true,
+  "metric_tokens_checked_against_archives": [
+    "1.9743",
+    "75.98%",
+    "0.117945",
+    "0.430373",
+    "88.42%",
+    "0.114540",
+    "0.398839",
+    "89.23%",
+    "5.108",
+    "72.974",
+    "0.404",
+    "6.568",
+    "93.827",
+    "7.826"
+  ],
+  "source_images": [
+    {
+      "path": "reports/midterm_video/assets/stereo_adirondack.png",
+      "sha256": "ae65ace65556eacdd41e6ca59a1bb8b67030af85af4b1f5991b971e7bdce849e",
+      "transformation": "none; scaled proportionally for layout"
+    },
+    {
+      "path": "results/part2a-nyu/dev795/preview_000_nyu_0003.png",
+      "sha256": "103cffcf9b4ed1df1186f69b77c27272f4450a61201f931fce20e6e2b8e999be",
+      "transformation": "none; scaled proportionally for layout"
+    },
+    {
+      "path": "results/video-comparison70/comparison_035.png",
+      "sha256": "b8d59d1e45558f9a578edf20e85363a7282fea5452c04f2638053c5f8f1152c2",
+      "transformation": "none; scaled proportionally for layout"
+    },
+    {
+      "path": "results/part3-diagnostics/dev795_20261115/case_pos_416_nyu_0722.png",
+      "sha256": "8b4e43b6278e188428720c253e731fa1f3d0cca2817c8bd5427c3a8e58b59b27",
+      "transformation": "none; scaled proportionally for layout"
+    }
+  ],
+  "scope": "educational packaging of archived results; no new model/GT evaluation or improvement",
+  "visual_qa": "PASS: all six rasterized pages inspected; Chinese, tables, images, captions and footers legible; no clipping or overlap",
+  "font_qa": "pypdf FontDescriptor confirms three embedded ArialUnicodeMS subsets with ToUnicode; standard Latin core fonts need no external CJK font",
+  "page_raster_inspection_count": 6
+}

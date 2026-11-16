@@ -6,3 +6,5 @@
 - [midterm_video/CONTENT_PLAN.md](midterm_video/CONTENT_PLAN.md)：中期视频内容/4:40分镜，含素材入口与报告边界；[英文旁白草稿](midterm_video/NARRATION_EN.md)。[8页PPT初稿](midterm_video/PPT_DRAFT.md)已生成，含备注/图表/视频；尚无录音/成片或Canvas提交。
 
 最终报告、文献笔记及演示清单后续在此添加并索引。已有NYU数值审计集中在 [results/part2a-nyu](../results/part2a-nyu/README.md)，不维护两份不同主表。尚不存在的报告PDF或depth_results.zip不计为已完成。
+
+队友学习/讨论材料另见[中文导读](../docs/team_guide/README.md)及[6页PDF](../output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf)，不替代正式报告。

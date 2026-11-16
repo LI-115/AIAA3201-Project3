@@ -1,6 +1,6 @@
 # 项目状态与待办
 
-最后更新：2026-11-16，Asia/Shanghai。本轮PPT初稿分支 `docs/midterm-ppt-draft`，基于 `docs/midterm-video-content`，保留基线/诊断/视频反馈与存储保全工作；状态须由实际日志或产物支持，详细历史见 [WORKLOG](WORKLOG.md)。
+最后更新：2026-11-16，Asia/Shanghai。本轮队友导读分支 `docs/teammate-guide`，基于PPT分支 `docs/midterm-ppt-draft`，保留基线/诊断/视频反馈与存储保全工作；状态须由实际日志或产物支持，详细历史见 [WORKLOG](WORKLOG.md)。
 
 ## 已完成
 
@@ -72,6 +72,10 @@ T02的历史1/23帧smoke保留；Mac/Linux同MP4的RGB差异已留证。本轮20
 ## T07中期PPT初稿
 
 2026-11-16已按4:40分镜生成8页英文初稿，含2张可编辑表、2张可编辑诊断图/Excel快照、8页旁白备注和自动播放的正常/0.25x同源70帧展示。[交付、源码与检查范围](reports/midterm_video/PPT_DRAFT.md)。全页渲染和PowerPoint版式检查完成，最终第5页正常/慢放已实际观察；PPT留忽略outputs并由对话交付，代码/精简素材/交接同步Git。尚未补署名、录音、成片或Canvas提交；录制时长未验证。无新科研实验，T04停点不变。
+
+## 队友中文导读
+
+2026-11-16已将知识点、Part1/2任务和结果整理为[Markdown源稿](docs/team_guide/README.md)及[6页可转发PDF](output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf)。配实际双目/NYU/视频/诊断图、公式例子、14处自动核对数值与常见误区，全部页面已渲染检查，中文字体已嵌入。读物不替代正式报告或Canvas要求，未新增实验；T04停点不变。
 
 ## 仍未知
 

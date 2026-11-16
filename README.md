@@ -8,6 +8,7 @@ GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**
 
 | 读者 / 目的 | 入口 |
 |---|---|
+| 队友先理解项目 | [6页中文导读](docs/team_guide/README.md) · [可转发PDF](output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf) |
 | 第一次加入项目 | [环境与目录](docs/setup/README.md) → [数据准备](docs/data/README.md) |
 | 查看完成与待办 | [STATUS.md](STATUS.md) |
 | 两人分工、分支与合并 | [协作约定](docs/collaboration/README.md) → [CONTRIBUTING.md](CONTRIBUTING.md) |
