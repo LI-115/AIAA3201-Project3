@@ -85,3 +85,9 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 ## 队友阅读入口（2026-11-16）
 
 已创建[中文导读源稿](docs/team_guide/README.md)和[6页PDF](output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf)，便于分享给队友。按知识点/四方法/指标/实图/诊断/误区阅读；不是新实验或正式报告。素材与14处数值核验、PDF SHA见[导出记录](docs/team_guide/guide_manifest.json)，复建方法见[构建说明](docs/team_guide/BUILD.md)。完整媒体仍按原规则留忽略outputs；原始预测、14冻结脚本、46份历史JSON未改变。
+
+## 2026-11-16最新展示与数据范围
+
+当前优先使用[10页署名/多图PPT](reports/midterm_video/PPT_VISUAL_REVISION.md)，而不是8页v2。封面KamSeng LEI/50024680与Zixiang Zeng/50026535按用户顺序，不推断A/B分配。共18图片对象、两张新画廊、两表/两图和10页新讲稿；视频移第7页，正常/慢放已在PowerPoint观察。下一步试讲计时与录制，尚无成片/提交。
+
+[共享包核查](reports/midterm_video/DATASET_SCOPE_REVIEW.md)已完成：用户指Downloads中的project3_depth，对应教师共享目录公告；非专属Part3新训练集。BMX80/tennis70只有RGB和0/255前景mask，没有米制深度GT；核心Middlebury/NYU/视频已用于基线。只能作为后续可选定性/应用素材，不能把mask当深度或混进正式70帧。旧NYU不匹配已验证好文件；继续使用redownload匹配副本。本轮不登录GPU/不训练；若未来研究训练数据，先设计dev内固定训练/验证子集及预算，区分数据量对照与跨数据集对照，完整test654仍不参与选参。

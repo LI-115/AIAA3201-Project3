@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-16",
+  "file": "outputs/midterm_ppt_visual_20261116/deliverables/AIAA3201_Midterm_Illustrated_v4.pptx",
+  "bytes": 14022165,
+  "sha256": "2e1759ab7df8c66e364ac80081a8109622756eb6f68fb40086cd6a3b5863e493",
+  "slides": 10,
+  "picture_objects": 18,
+  "previous_picture_objects": 9,
+  "native_tables": 2,
+  "native_table_owner_slides": [
+    2,
+    5
+  ],
+  "native_charts": 2,
+  "native_chart_owner_slides": [
+    8
+  ],
+  "workbooks": 2,
+  "notes_slides": 10,
+  "movie_owner_slide": 7,
+  "embedded_movie_sha256": "baad0ce5db552b4b3bfade70bed46554c61e18a30c706cda103f0ec472c3bd80",
+  "team": [
+    {
+      "name": "KamSeng LEI",
+      "student_id": "50024680"
+    },
+    {
+      "name": "Zixiang Zeng",
+      "student_id": "50026535"
+    }
+  ],
+  "team_source": "user-supplied order; no contribution or A/B mapping inferred",
+  "planned_seconds": 280,
+  "recording_timed": false,
+  "validation": {
+    "package": "pass",
+    "layout_findings": 0,
+    "import_passed": true,
+    "all10_slide_PNGs_reviewed": true,
+    "powerpoint_changed_slides_reviewed": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "powerpoint_movie_normal_and_quarter_observed": true,
+    "powerpoint_native_check_version": "v3; final v4 only corrects preview aspect ratios on slide2, re-rendered and package-validated",
+    "final_v4_changed_slide_PNG_reviewed": [
+      2
+    ]
+  },
+  "new_experiments": false,
+  "notes_source": "reports/midterm_video/NARRATION_VISUAL_EN.md",
+  "dataset_review": "reports/midterm_video/DATASET_SCOPE_REVIEW.md"
+}

@@ -56,3 +56,7 @@ MAT 是 HDF5 格式，使用 h5py；splits 使用 scipy.io.loadmat。不能依�
 UniDepth 完整输出 `pred_depths.npy` 是未裁剪的 float32 米制深度。dev 文件 976,896,128 字节，test 文件 803,635,328 字节；本仓库只存汇总、逐图指标、审计和少量预览。后续诊断需要向项目成员取得完整开发预测和数据，保存在忽略目录；不能从彩色预览反推深度。
 
 模型版本、下载和哈希见 [assets README](../../assets/README.md)。来源和使用条件见 [第三方说明](../../THIRD_PARTY_NOTICES.md)。
+
+## 教师共享project3_depth包（2026-11-16核查）
+
+公告由用户转述，指按项目组织的共享材料，并非独立Part3训练集。已检查本地下载副本，核心6文件SHA、trainingQ/testQ、BMX80/tennis70 RGB及mask全部归档；额外mask为0/255前景掩码，无米制深度GT。根目录旧NYU与好文件不匹配，继续用redownload匹配副本。[完整用途判断及后续训练比较条件](../../reports/midterm_video/DATASET_SCOPE_REVIEW.md)。

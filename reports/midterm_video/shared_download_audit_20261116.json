@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-16",
+  "scope": "local copy inventory, file SHA and mask value audit; no server login, model inference, new full GT scan or training",
+  "announcement_provenance": "user-relayed shared course assets grouped by project; not an instruction dedicating a new dataset to Part3",
+  "course_pdf_sha256": "ea65076917e87febb0c3c67773b9fc6edf304e2821a74266a03f22ef33abc226",
+  "course_pdf_pages": {
+    "dataset_scope": 2,
+    "part3": 4,
+    "downloads": 4,
+    "protocol": 5
+  },
+  "files": {
+    "nyu_depth_v2_labeled.mat": {
+      "bytes": 2972037809,
+      "sha256": "e88605d9c18b0b107d375b34423fe37e71632ac1d312d30e009da702432e9c9f"
+    },
+    "redownload/nyu_depth_v2_labeled_redownload.mat": {
+      "bytes": 2972037809,
+      "sha256": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa"
+    },
+    "splits.mat": {
+      "bytes": 2626,
+      "sha256": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee"
+    },
+    "davis_rollercoaster.mp4": {
+      "bytes": 1809560,
+      "sha256": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8"
+    },
+    "MiddEval3-data-Q.zip": {
+      "bytes": 30937533,
+      "sha256": "a1411f283b523541e0d2e8b3a1dd6618974a0e539aea0122490791a041fffc09"
+    },
+    "MiddEval3-GT0-Q.zip": {
+      "bytes": 13555667,
+      "sha256": "489b6a4015951a3c865aa54c0f37dcb648b5d0efad8019264e22499cef35ca45"
+    }
+  },
+  "middlebury": {
+    "trainingQ": {
+      "scenes": 15,
+      "im0_files": 15,
+      "gt0_files": 15
+    },
+    "testQ": {
+      "scenes": 15,
+      "im0_files": 15,
+      "gt0_files": 0
+    }
+  },
+  "dynamic_sequences": [
+    {
+      "name": "bmx-trees",
+      "rgb_frames": 80,
+      "masks": 80,
+      "mask_unique_values": [
+        0,
+        255
+      ],
+      "has_metric_depth_files": false,
+      "rgb_file_list_sha256": "f6991edcad0c66b2f45740db9f06ec286169e28214cb12544faf2a526dea2135",
+      "matches_prior_20261105_rgb_hashes": true,
+      "matching_rgb_mask_stems": true
+    },
+    {
+      "name": "tennis",
+      "rgb_frames": 70,
+      "masks": 70,
+      "mask_unique_values": [
+        0,
+        255
+      ],
+      "has_metric_depth_files": false,
+      "rgb_file_list_sha256": "a8633e1ebae3a04fd9f06dfbc1325991fb3e26fc7ecce8ef9242fcbb183943de",
+      "matches_prior_20261105_rgb_hashes": true,
+      "matching_rgb_mask_stems": true
+    }
+  ],
+  "original_nyu_matches_verified_good": false,
+  "redownload_nyu_matches_verified_good": true,
+  "interpretation": "Shared project materials already supply the completed baselines. Additional RGB+binary-mask clips support optional qualitative/segmentation/application diagnostics, not a second supervised metric-depth training set. No extra data use or training activated."
+}
