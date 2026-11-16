@@ -63,11 +63,15 @@ Codex在 `feat/vda-preparation` 固定官方离线Small源码/权重并实际下
 
 按用户反馈生成10页署名修订版，图片对象9增至18，增加双目/NYU画廊、重排讲稿与第7页电影；逐页渲染及PowerPoint变动页/播放检查完成。核对用户指明的本地project3_depth：核心数据已用于Part1/2，额外BMX/tennis只有RGB和二值mask，非第二套监督深度训练集；记录旧NYU/redownload哈希差异和以后数据量对照条件。没有训练/新推理，T04停点不变。[PPT](reports/midterm_video/PPT_VISUAL_REVISION.md)、[数据判断](reports/midterm_video/DATASET_SCOPE_REVIEW.md)、[本轮日志](worklogs/2026-11-16-midterm-visual-revision.md)。
 
+## 2026-11-17 · 中期PPT逻辑、局限与未来方向
+
+按用户反馈将NYU结果/案例/诊断连贯呈现，视频作为并列问题，新增独立局限页和未来验证页；10页计划4:40，最后75秒专讲结尾。最终v5全页渲染与PowerPoint结尾/电影播放已检查；保留署名、真实图像和冻结实验，未启动任何改进。[交付](reports/midterm_video/PPT_NARRATIVE.md)、[本轮日志](worklogs/2026-11-17-midterm-narrative.md)。尚无录音/成片/Canvas提交，T04停点保持。
+
 ## 下一步
 
 1. 帧数规则已澄清，当前正式70帧；中期视频要求/截止由用户提供，最终Canvas版本/最终截止仍待核对。
 2. T03两模型正式70帧/双端审计/并排及AI静态检查完成，一名用户的主观视频反馈已记录；据此整理报告图注，保留原位环境，不重跑两方法。
 3. T04诊断已完成，中期停在这里；T05实际改进/消融/新最终评价及T06应用留待之后，当前不自动启动。
-4. 两人确认发言/成员信息，审阅已交付10页署名PPT、试讲计时、录音及制作≤5分钟成片，经Canvas提交；实验继续停在T04诊断。
+4. 两人确认发言/成员信息，审阅已交付10页逻辑修订v5 PPT、试讲计时、录音及制作≤5分钟成片，经Canvas提交；实验继续停在T04诊断。
 
 后续工作在此添加日期和session log链接，不重写历史证据。每项完成必须有实际产物或明确的运行日志。

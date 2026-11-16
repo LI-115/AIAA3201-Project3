@@ -1,6 +1,6 @@
 # AI 迁移与接手文档
 
-版本：2026-11-16。**当前中期停点已达到：T04诊断完成，本轮停止；实际改进、搜索、消融与新测试评价留待之后，不自动推进T05/T06。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
+版本：2026-11-17。**当前中期停点已达到：T04诊断完成，本轮停止；实际改进、搜索、消融与新测试评价留待之后，不自动推进T05/T06。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
 
 ## 1. 项目及协作目标
 
@@ -88,6 +88,12 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 
 ## 2026-11-16最新展示与数据范围
 
-当前优先使用[10页署名/多图PPT](reports/midterm_video/PPT_VISUAL_REVISION.md)，而不是8页v2。封面KamSeng LEI/50024680与Zixiang Zeng/50026535按用户顺序，不推断A/B分配。共18图片对象、两张新画廊、两表/两图和10页新讲稿；视频移第7页，正常/慢放已在PowerPoint观察。下一步试讲计时与录制，尚无成片/提交。
+此段为v4历史。当前改用下文2026-11-17的v5。原[10页署名/多图PPT](reports/midterm_video/PPT_VISUAL_REVISION.md)保留。封面KamSeng LEI/50024680与Zixiang Zeng/50026535按用户顺序，不推断A/B分配。共18图片对象、两张新画廊、两表/两图和10页新讲稿；视频移第7页，正常/慢放已在PowerPoint观察。下一步试讲计时与录制，尚无成片/提交。
 
 [共享包核查](reports/midterm_video/DATASET_SCOPE_REVIEW.md)已完成：用户指Downloads中的project3_depth，对应教师共享目录公告；非专属Part3新训练集。BMX80/tennis70只有RGB和0/255前景mask，没有米制深度GT；核心Middlebury/NYU/视频已用于基线。只能作为后续可选定性/应用素材，不能把mask当深度或混进正式70帧。旧NYU不匹配已验证好文件；继续使用redownload匹配副本。本轮不登录GPU/不训练；若未来研究训练数据，先设计dev内固定训练/验证子集及预算，区分数据量对照与跨数据集对照，完整test654仍不参与选参。
+
+## 2026-11-17当前展示接续
+
+优先使用[逻辑修订v5](reports/midterm_video/PPT_NARRATIVE.md)及[NARRATION_STORY_EN](reports/midterm_video/NARRATION_STORY_EN.md)。主线目标—方法—证据—诊断—局限—验证，NYU材料连贯后再转视频，第8页电影、9页局限、10页未来；共10页/计划280秒，最后75秒突出结尾。17图片对象、4表/2图/2工作簿、10页备注，最终v5原生检查第9/10页与正常/0.25x播放。路径/SHA与范围见[清单](reports/midterm_video/ppt_narrative_20261117.json)。姓名学号保持用户顺序，无A/B映射。
+
+下一步两人试讲计时和分段，再录制≤5分钟成片、核对Canvas回执。优化只是一项未测假设：RGB引导局部细化，dev对照/去引导消融并检查全局伤害，冻结后才full test654与固定虚化应用；BMX/tennis仅可选后续定性素材。没有开展这些实验，禁止因演示计划自动恢复T05/T06。旧PowerPoint窗口可能含用户未保存编辑，本轮未保存/关闭它；新文件是独立输出。
