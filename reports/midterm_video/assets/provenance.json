@@ -1,0 +1,7 @@
+{
+  "stereo_adirondack.png": {
+    "source": "preserved legacy stereo_baseline_v1/Adirondack/comparison.png",
+    "sha256": "ae65ace65556eacdd41e6ca59a1bb8b67030af85af4b1f5991b971e7bdce849e",
+    "transformation": "none; exact byte copy; slide crops expose selected panels without modifying pixels"
+  }
+}
