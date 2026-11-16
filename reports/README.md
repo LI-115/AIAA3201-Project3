@@ -13,3 +13,5 @@
 队友学习/讨论材料另见[中文导读](../docs/team_guide/README.md)及[6页PDF](../output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf)，不替代正式报告。
 
 - [当前中期PPT逻辑修订v5](midterm_video/PPT_NARRATIVE.md)：问题—证据—诊断主线，最后75秒突出局限与未来验证；[新版讲稿](midterm_video/NARRATION_STORY_EN.md)。
+
+- [当前中期PPT评论小修v6](midterm_video/PPT_REVIEW_FIXES.md)：方法原理/真实左右图、具体后处理目标/输入、指标与裁剪说明；[新讲稿](midterm_video/NARRATION_REVIEW_EN.md)。

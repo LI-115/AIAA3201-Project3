@@ -1,5 +1,7 @@
 # 中期PPT逻辑修订 · 2026-11-17
 
+最新推荐使用[评论小修v6](PPT_REVIEW_FIXES.md)，下文保留v5交付与复建记录。
+
 当前推荐交付：`outputs/midterm_ppt_narrative_20261117/deliverables/AIAA3201_Midterm_Story_v5.pptx`。共10页，13,375,603字节；SHA及核验范围见[清单](ppt_narrative_20261117.json)。含完整视频，依约留忽略outputs并通过对话交付；Git保留生成源码、讲稿、精简资产及交接记录。旧v2/v4及其生成入口保留。
 
 ## 叙事主线

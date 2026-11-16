@@ -1,0 +1,77 @@
+{
+  "file": "outputs/midterm_ppt_comments_20261117/deliverables/AIAA3201_Midterm_Reviewed_v6.pptx",
+  "bytes": 13162485,
+  "sha256": "fa293a9a46a1185765bd9696c1df0896fc7f7bffdda37112d7afee83728fed4b",
+  "source_deck_sha256": "a6295771d55ff312b05091b303c9214dcb8b23662e1acc33e54ccedbb621e37e",
+  "slides": 10,
+  "picture_objects": 17,
+  "native_tables": 4,
+  "native_table_owner_slides": [
+    2,
+    4,
+    9,
+    10
+  ],
+  "native_charts": 2,
+  "native_chart_owner_slides": [
+    6
+  ],
+  "workbooks": 2,
+  "notes_slides": 10,
+  "movie_owner_slide": 8,
+  "embedded_movie_sha256": "baad0ce5db552b4b3bfade70bed46554c61e18a30c706cda103f0ec472c3bd80",
+  "metric_table_data_unchanged": true,
+  "chart_cache_data_unchanged": true,
+  "stereo_input_assets": [
+    {
+      "side": "left",
+      "dataset_relative_path": "MiddEval3/trainingQ/Shelves/im0.png",
+      "bytes": 504818,
+      "sha256": "ec20b8b4f1334d5a7167fe214ca32207b3cf5a490e0a68c92ee4672225e521f5",
+      "transformation": "none; exact bytes embedded; native scaling preserves aspect ratio"
+    },
+    {
+      "side": "right",
+      "dataset_relative_path": "MiddEval3/trainingQ/Shelves/im1.png",
+      "bytes": 504464,
+      "sha256": "76095d15bb1173334d6cd4374cf54cf195033ae68a453392b0717d79b50cfd77",
+      "transformation": "none; exact bytes embedded; native scaling preserves aspect ratio"
+    }
+  ],
+  "package_content_audit": "pass",
+  "external_media_relationships": 0,
+  "local_path_in_package_xml": false,
+  "date": "2026-11-17",
+  "source_commit": "debcbf93b1dd451e49af78bed7359ba60214de50",
+  "notes_source": "reports/midterm_video/NARRATION_REVIEW_EN.md",
+  "narration_words": 573,
+  "planned_seconds": 280,
+  "methods_seconds": 40,
+  "case_gallery_seconds": [
+    12,
+    13
+  ],
+  "final_limitations_and_future_seconds": 75,
+  "recording_timed": false,
+  "validation": {
+    "package": "pass",
+    "layout_findings": 0,
+    "import_passed": true,
+    "all10_slide_PNGs_reviewed": true,
+    "powerpoint_native_check_version": "final v6",
+    "powerpoint_slides_reviewed": [
+      2,
+      4,
+      6,
+      7,
+      8,
+      10
+    ],
+    "powerpoint_movie_normal_and_quarter_observed": true,
+    "normal_source_seen": 9,
+    "quarter_source_seen": 69,
+    "playback_scope": "Fresh slide show, forward entry 7 to 8 auto-starts. After rapidly skipping past 8 then returning backwards, no auto-restart was observed. Restart slide show before recording/replaying."
+  },
+  "new_experiments": false,
+  "future_method_status": "untested proposal; post-process UniDepthV2 depth with RGB guidance; dev795 only for selection; freeze before full test654"
+}

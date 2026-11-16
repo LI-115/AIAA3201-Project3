@@ -97,3 +97,9 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 优先使用[逻辑修订v5](reports/midterm_video/PPT_NARRATIVE.md)及[NARRATION_STORY_EN](reports/midterm_video/NARRATION_STORY_EN.md)。主线目标—方法—证据—诊断—局限—验证，NYU材料连贯后再转视频，第8页电影、9页局限、10页未来；共10页/计划280秒，最后75秒突出结尾。17图片对象、4表/2图/2工作簿、10页备注，最终v5原生检查第9/10页与正常/0.25x播放。路径/SHA与范围见[清单](reports/midterm_video/ppt_narrative_20261117.json)。姓名学号保持用户顺序，无A/B映射。
 
 下一步两人试讲计时和分段，再录制≤5分钟成片、核对Canvas回执。优化只是一项未测假设：RGB引导局部细化，dev对照/去引导消融并检查全局伤害，冻结后才full test654与固定虚化应用；BMX/tennis仅可选后续定性素材。没有开展这些实验，禁止因演示计划自动恢复T05/T06。旧PowerPoint窗口可能含用户未保存编辑，本轮未保存/关闭它；新文件是独立输出。
+
+## 2026-11-17评论小修后的最新接续
+
+优先使用[小修v6](reports/midterm_video/PPT_REVIEW_FIXES.md)、[NARRATION_REVIEW_EN](reports/midterm_video/NARRATION_REVIEW_EN.md)及[清单](reports/midterm_video/ppt_review_fixes_20261117.json)。保留v5顺序/10页，补方法原理、Shelves真实左右输入、UniDepthV2后处理目标/对应RGB+冻结深度、诊断一句话、指标方向和黄色裁剪框说明。第2页40秒，第5/7页12/13秒，最后75秒不变，总计划280秒。旧版和数据/预测/脚本不改动，无新实验。
+
+下一步按新备注试讲计时后录制；第8页要在新放映中顺序进入，正常/慢放已实际观察。快速跳过8页再倒回没有自动重播，重播请结束再重新放映。其他播放器和最终录屏未验，暂无成片/Canvas回执。拟议方法是深度后处理，不是训练；只在dev795选方案，冻结后才full test654，当前仍不得恢复T05/T06。
