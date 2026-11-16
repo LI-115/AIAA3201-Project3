@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-16",
+  "status": "first reviewable midterm draft; not recorded or submitted",
+  "file": "outputs/midterm_ppt_20261116/deliverables/AIAA3201_Midterm_Draft_v2.pptx",
+  "bytes": 9686881,
+  "sha256": "2fae52275c88319efa70687bf3e8cd6373c7e26fe37250c38b11a41279dfcdf1",
+  "slides": 8,
+  "language": "English suggested, not a course requirement",
+  "planned_duration_seconds": 280,
+  "recorded_duration_verified": false,
+  "native_tables": 2,
+  "native_charts": 2,
+  "embedded_chart_workbooks": 2,
+  "chart_data_rounding_decimals": 6,
+  "full_precision_source": "results/part3-diagnostics/dev795_20261115/regions.csv",
+  "speaker_notes_slides": 8,
+  "embedded_movie": {
+    "source_video_sha256": "1887a5aa761da248bf9c9927949e09fa90a557d62ba988604ee1dec578be0caf",
+    "created_video_sha256": "baad0ce5db552b4b3bfade70bed46554c61e18a30c706cda103f0ec472c3bd80",
+    "scope": "presentation-only playback: original then explicit quarter-speed replay; no interpolation, new model prediction or added real source frames",
+    "unique_source_frames": 70,
+    "playback_repetitions": 2,
+    "slow_playback_speed": 0.25,
+    "fps": 24,
+    "source_experiment_unchanged": true
+  },
+  "visual_check": {
+    "artifact_session_all_slides": true,
+    "powerpoint_fullscreen_all_layouts": true,
+    "final_slide5_autoplay_normal_and_quarter_speed_observed": true,
+    "scope": "AI visual review on macOS PowerPoint; other apps/platforms and narrated recording unverified"
+  },
+  "checks": {
+    "package_integrity": "pass",
+    "layout_findings": 0,
+    "first_party_import": true
+  },
+  "group_names_added": false,
+  "experiments_run": false,
+  "source_files_sha256": {
+    "results/part3-diagnostics/dev795_20261115/regions.csv": "e34c21e63423d528494b04b9773cbec23c4727878d0c7045d2377f69f565035f",
+    "reports/midterm_video/assets/stereo_adirondack.png": "ae65ace65556eacdd41e6ca59a1bb8b67030af85af4b1f5991b971e7bdce849e",
+    "reports/midterm_video/NARRATION_EN.md": "b30c06cd3f56b116adc8ee126092b0e8528621e5b4e306c29de80a560cf9e94d"
+  }
+}
