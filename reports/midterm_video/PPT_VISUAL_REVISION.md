@@ -1,5 +1,7 @@
 # 中期PPT多图修订版
 
+当前推荐：[评论小修v6](PPT_REVIEW_FIXES.md)与[新讲稿](NARRATION_REVIEW_EN.md)。下文为较早版本记录。
+
 最新推荐使用[2026-11-17逻辑修订v5](PPT_NARRATIVE.md)，下文保留v4历史记录。
 
 2026-11-16按用户反馈，将首版8页扩为10页，仍计划4分40秒。封面按用户提供顺序加入KamSeng LEI（50024680）和Zixiang Zeng（50026535），不据此分配A/B任务或贡献。

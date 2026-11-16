@@ -1,6 +1,6 @@
 # 报告、演示与提交
 
-最新：已交付[10页逻辑修订v5](../../../reports/midterm_video/PPT_NARRATIVE.md)，将NYU结果/诊断连续呈现，最后75秒专讲局限及未来验证；同源视频在第8页。按新讲稿试讲计时，录音/成片/提交未完成。以下旧版本为历史记录。
+最新：已交付[10页评论小修v6](../../../reports/midterm_video/PPT_REVIEW_FIXES.md)，补方法原理、双目左右输入、UniDepthV2后处理对象/输入、指标和裁剪框说明；[新讲稿](../../../reports/midterm_video/NARRATION_REVIEW_EN.md)计划4:40，方法40秒，结尾75秒。最终顺序入页视频播放通过，试讲/录音/成片/提交待。以下为较早版本记录。
 
 状态：中期视频内容方案/分镜及英文旁白草稿已整理，[入口](../../../reports/midterm_video/CONTENT_PLAN.md)。[8页英文PPT初稿](../../../reports/midterm_video/PPT_DRAFT.md)已完成，含可编辑图表、旁白备注和嵌入视频；实际PowerPoint显示/正常及慢放已检查。录音、成片与提交尚未完成，成员署名待补。用户本轮提供中期要求：2026年11月17日（周二）中午12:00前，每组经Canvas交≤5分钟视频；原文未标语言/时区，未独立访问Canvas。最终项目的版本/截止日期/AI披露等仍待核对。
 
