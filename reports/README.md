@@ -11,3 +11,5 @@
 最终报告、文献笔记及演示清单后续在此添加并索引。已有NYU数值审计集中在 [results/part2a-nyu](../results/part2a-nyu/README.md)，不维护两份不同主表。尚不存在的报告PDF或depth_results.zip不计为已完成。
 
 队友学习/讨论材料另见[中文导读](../docs/team_guide/README.md)及[6页PDF](../output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf)，不替代正式报告。
+
+- [当前中期PPT逻辑修订v5](midterm_video/PPT_NARRATIVE.md)：问题—证据—诊断主线，最后75秒突出局限与未来验证；[新版讲稿](midterm_video/NARRATION_STORY_EN.md)。
