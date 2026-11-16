@@ -3,5 +3,17 @@
     "source": "preserved legacy stereo_baseline_v1/Adirondack/comparison.png",
     "sha256": "ae65ace65556eacdd41e6ca59a1bb8b67030af85af4b1f5991b971e7bdce849e",
     "transformation": "none; exact byte copy; slide crops expose selected panels without modifying pixels"
+  },
+  "stereo_motorcyclee.png": {
+    "source": "preserved legacy stereo_baseline_v1/MotorcycleE/comparison.png",
+    "sha256": "a45a27aa0ff664a8347911e0d8be9319605118791f1efb1d711d6758d9a0c3c0",
+    "transformation": "none; exact byte copy; native slide crops only",
+    "selection": "presentation examples chosen for visible geometry/invalid regions; not random or representative aggregate samples"
+  },
+  "stereo_shelves.png": {
+    "source": "preserved legacy stereo_baseline_v1/Shelves/comparison.png",
+    "sha256": "0ee7473bb1041a843cdb3baa779e581049aab6b00f833e9befa735a7e143bd17",
+    "transformation": "none; exact byte copy; native slide crops only",
+    "selection": "presentation examples chosen for visible geometry/invalid regions; not random or representative aggregate samples"
   }
 }
