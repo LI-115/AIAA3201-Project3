@@ -1,6 +1,6 @@
 # 项目状态与待办
 
-最后更新：2026-11-17，Asia/Shanghai。本轮评论小修分支 `docs/midterm-comments`，基于 `docs/midterm-narrative`（源commit debcbf9）；保留既有实验与他人工作，状态按实际产物核验，历史见 [WORKLOG](WORKLOG.md)。
+最后更新：2026-11-17，Asia/Shanghai。本轮答辩准备分支 `docs/midterm-qa`，基于 `docs/midterm-comments`（源commit 4eef5e9）；保留既有实验与他人工作，状态按实际产物核验，历史见 [WORKLOG](WORKLOG.md)。
 
 ## 已完成
 
@@ -94,3 +94,7 @@ Canvas最新PDF及最终项目确切截止日期、最终署名和具体分工�
 ## 2026-11-17评论小修v6
 
 当前推荐[评论小修v6](reports/midterm_video/PPT_REVIEW_FIXES.md)：补方法原理/真实左右输入、UniDepthV2后处理对象/RGB与深度输入/全图及区域误差和额外耗时；强化诊断发现、指标方向/解释和黄框说明，播放提示移备注。10页/计划280秒，方法页40秒，案例页12/13秒，结尾75秒。全页PNG、最终原生2/4/6/7/8/10页与顺序入页正常/慢放已检查；快速跳过再倒回不会自动重播，需重新放映。没有新科研实验或录制/提交，T04停点不变。
+
+## 2026-11-17答辩准备
+
+按第6版和已有证据整理[16个中英问答](reports/midterm_video/MIDTERM_QA.md)，含可练习英文回答、局限及证据入口；重点是贡献、边界20%误差占比、改进输入/对照、视频定性范围、dev/test隔离及跨组校准比较。属于准备材料，不是已发生现场问答；没有改PPT、重新分析完整预测或新增实验，T04停点保持。

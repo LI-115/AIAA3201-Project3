@@ -15,3 +15,5 @@
 - [当前中期PPT逻辑修订v5](midterm_video/PPT_NARRATIVE.md)：问题—证据—诊断主线，最后75秒突出局限与未来验证；[新版讲稿](midterm_video/NARRATION_STORY_EN.md)。
 
 - [当前中期PPT评论小修v6](midterm_video/PPT_REVIEW_FIXES.md)：方法原理/真实左右图、具体后处理目标/输入、指标与裁剪说明；[新讲稿](midterm_video/NARRATION_REVIEW_EN.md)。
+
+- [中期答辩问答准备](midterm_video/MIDTERM_QA.md)：16个中英问题、可练习英文回答与证据入口；覆盖贡献、边界20%、视频结论、测试泄漏和跨组校准比较。
