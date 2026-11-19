@@ -1,0 +1,74 @@
+{
+  "split": "dev",
+  "sample_count": 795,
+  "scope": "fixed-config pilot; no inference or test evaluation",
+  "input_hashes": {
+    "data": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+    "splits": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "config": "78c01d67dd2c47113473d0752f1e4baf6b319df1a2df5a3a69050cb569c24e2a",
+    "region_plan": "b7e3183469287ac721a72c3c3730af582d730a786245772857c6e72bfa2af049",
+    "protocol": "85d20c48168f62eda4c0496fb28e1bf3ebbac63f0bc84c190aff09777f3dc8cd",
+    "runner": "fac05fa6526f5d2eebb99a44391a28aa21600b964de7d011bfdbad3e4d116b8f",
+    "pred_depths.npy": "f2eaf711dde9cedf3b48fdf2756fc7ae368a13ff9f3611acd3810b559b31dd83",
+    "summary.json": "64c129f2b02b7228e11c1e889f2a0d112d0882dc8127442ae6a36c2b4c6d8623",
+    "per_image_metrics.csv": "92f2cf22c715f642cdbb9cff0cdf96420b4d24f854eb3945ccafe1a9b9fe3a5a"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "platform": "Darwin",
+    "cpu_arch": "arm64",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "h5py": "3.12.1"
+  },
+  "timing_scope": "CPU filter and guide construction; excludes reads, prediction conversion and evaluation",
+  "baseline_per_image_max_delta": 0.0,
+  "variants": {
+    "original": {
+      "abs_rel": 0.11794486779972206,
+      "rmse_m": 0.4303729397131201,
+      "delta1": 0.8841730783020977,
+      "gt_boundary_band_abs_rel": 0.14598837496589787,
+      "gt_nonboundary_abs_rel": 0.1130377284179984,
+      "abs_rel_change_mean": 0.0,
+      "abs_rel_change_median": 0.0,
+      "images_improved_abs_rel": 0,
+      "images_worsened_abs_rel": 0,
+      "images_tied_abs_rel": 795,
+      "postprocess_cpu_ms_median": 0.0
+    },
+    "unguided": {
+      "abs_rel": 0.11794501984313667,
+      "rmse_m": 0.42793105533041553,
+      "delta1": 0.8839564746972399,
+      "gt_boundary_band_abs_rel": 0.14605423341600382,
+      "gt_nonboundary_abs_rel": 0.1130440073341848,
+      "abs_rel_change_mean": 1.5204341460812074e-07,
+      "abs_rel_change_median": 3.2592618863888645e-05,
+      "images_improved_abs_rel": 316,
+      "images_worsened_abs_rel": 479,
+      "images_tied_abs_rel": 0,
+      "postprocess_cpu_ms_median": 3.918292000889778
+    },
+    "luminance_guided": {
+      "abs_rel": 0.11783533594906573,
+      "rmse_m": 0.4282133749218494,
+      "delta1": 0.8842324439298263,
+      "gt_boundary_band_abs_rel": 0.14530643652052766,
+      "gt_nonboundary_abs_rel": 0.11304135379552534,
+      "abs_rel_change_mean": -0.00010953185065632612,
+      "abs_rel_change_median": -3.4429777472679e-05,
+      "images_improved_abs_rel": 504,
+      "images_worsened_abs_rel": 291,
+      "images_tied_abs_rel": 0,
+      "postprocess_cpu_ms_median": 13.86395818553865
+    }
+  },
+  "hypothesis_checks": {
+    "boundary_better_than_original": true,
+    "boundary_better_than_unguided": true,
+    "whole_image_not_worse_than_original": true,
+    "nonboundary_not_worse_than_original": false
+  },
+  "passes_pilot_gate": false
+}
