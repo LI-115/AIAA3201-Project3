@@ -1,6 +1,6 @@
 # AI 迁移与接手文档
 
-版本：2026-11-17。**当前中期停点已达到：T04诊断完成，本轮停止；实际改进、搜索、消融与新测试评价留待之后，不自动推进T05/T06。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
+版本：2026-11-19。**用户已在中期后恢复 Part 3；完成了 Direction C 的固定配置 dev795 初试，带外条件未通过，尚未冻结或测试。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
 
 ## 1. 项目及协作目标
 
@@ -16,8 +16,8 @@ AIAA3201 Introduction to Computer Vision 的两人课程 Project 3，主题是 M
 | Part 1-B | 正式70帧推理与双端产物审计PASS | 完整浮点已下载；[证据](results/part1b-framewise/README.md)；同源并排与AI静态检查完成，用户主观视频反馈已记录；非独占测速 |
 | Part 2-A | dev795/test654 全量完成 | 服务器输出已下载；完整浮点预测本地逐张重算，与 CSV/summary 一致；预览已检查 |
 | Part 2-B | 正式70帧/4窗口推理及双端产物审计PASS | 完整浮点已下载；[同源比较与检查范围](results/video-comparison70/README.md)；用户主观视频反馈已记录；报告图注/成稿待 |
-| Part 3 | T04诊断完成；本轮停止，实际改进/消融未做 | [固定分组、区域统计、6案例与假设](results/part3-diagnostics/README.md) |
-| 应用 | 未开始，当前中期范围之外 | 背景虚化只是候选 |
+| Part 3 | T04 完成；T05 固定配置开发初试完成，未冻结 | [诊断](results/part3-diagnostics/README.md)、[初试与消融](results/part3-improvement/dev795_edge_pilot_20261119/README.md) |
+| 应用 | 未开始 | 背景虚化只是候选 |
 | 中期视频内容 | 8页英文PPT初稿完成；含可编辑图表/备注/内嵌视频，无录音/成片/提交 | [内容方案](reports/midterm_video/CONTENT_PLAN.md)，用户给定11月17日周二中午12:00经Canvas交≤5分钟 |
 | 最终报告与提交 | 未完成 | Canvas最终版本和最终截止仍待核对 |
 
@@ -63,9 +63,9 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 
 **视频方向 A**：不重跑T02或正式DAV2/VDA。按[比较索引](results/video-comparison70/README.md)将用户反馈和AI静态截图整理入报告；两种证据来源分开，不能将20–22/45/69标为用户明确确认的帧号，也不能把树木观感归于未说明的方法或当作检测评分。已有一名用户主观复核，另一成员未记录；可独立复核，不为此阻塞T04。完整视频/浮点/联系表仍留忽略outputs，存储保全记录与环境位置保持；无活动GPU等待。
 
-**NYU方向 B / 当前停点**：T04已完成，见[诊断索引](results/part3-diagnostics/README.md)及[本次记录](worklogs/2026-11-15-dev795-diagnosis.md)。计划先提交baa9de6，再按固定距离区间/0.10m GT跳变与半径3规则分析全部dev795；全图指标与冻结结果差异0，6个确定规则案例已查看。条件边界误差较高，但只贡献约20%现有AbsRel，远近分组和filled-GT局限也需解释，不能宣布某方法必然有效。
+**NYU任务（建议人 B）**：T04 已完成，见[诊断索引](results/part3-diagnostics/README.md)。2026-11-19 [T05 初试](results/part3-improvement/dev795_edge_pilot_20261119/README.md)固定半径 3、epsilon 0.0025、混合 0.5，比较原预测、常量导向平滑、RGB 亮度引导。全图与边界 AbsRel 微降，带外微增，因此未通过本次判据；未做测试、参数搜索或应用。
 
-**用户要求中期做到诊断即停止，实际改进与实验以后进行；不要自动运行T05/T06或新test654评价。** 后续接续先读诊断图表/限制及固定计划，不重跑已完成基线。当前没有改善后的预测、选参或消融；仅留下一个待验证的局部边界研究假设。
+**接续动作**：读[工作记录与复现命令](worklogs/2026-11-19-part3-edge-pilot.md)，用现有 dev795 预测设计仅在预测跳变邻域启用的细化，同时保留同门控的无引导对照。GT 只供评价；不重跑基线，不以本初试配置直接进入 test654。应用仍待。
 
 不要为了开始任务重跑15场景/795/654已完成基线。不要同时实现多条研究路线、添加从头训练/额外大模型/复杂UI。应用暂定深度背景虚化，固定输入/焦点/参数对照改进前后。
 
@@ -103,3 +103,8 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 优先使用[小修v6](reports/midterm_video/PPT_REVIEW_FIXES.md)、[NARRATION_REVIEW_EN](reports/midterm_video/NARRATION_REVIEW_EN.md)及[清单](reports/midterm_video/ppt_review_fixes_20261117.json)。保留v5顺序/10页，补方法原理、Shelves真实左右输入、UniDepthV2后处理目标/对应RGB+冻结深度、诊断一句话、指标方向和黄色裁剪框说明。第2页40秒，第5/7页12/13秒，最后75秒不变，总计划280秒。旧版和数据/预测/脚本不改动，无新实验。
 
 下一步按新备注试讲计时后录制；第8页要在新放映中顺序进入，正常/慢放已实际观察。快速跳过8页再倒回没有自动重播，重播请结束再重新放映。其他播放器和最终录屏未验，暂无成片/Canvas回执。拟议方法是深度后处理，不是训练；只在dev795选方案，冻结后才full test654，当前仍不得恢复T05/T06。
+
+
+## 2026-11-19 GitHub同步
+
+现有Part3初试代码、配置、2,385行精简结果和日志统一保存于 `feat/nyu-edge-pilot`，基于 `docs/midterm-qa` 的4d29c89。同步时已核对远端基线一致，复核归档/配置/runner/协议SHA及逐图均值；未重跑初试或启动后续局部门控实验。当前配置带外条件失败的结论保留，不能把本次提交当作方法冻结或测试验收。
