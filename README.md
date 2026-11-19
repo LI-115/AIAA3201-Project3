@@ -4,11 +4,15 @@
 
 GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**私有**。队友账号 `zzeng748`；协作访问与邀请状态见 [工作日志](WORKLOG.md)，A/B分工仍为建议。
 
+## 主分支入口（2026-11-19）
+
+`main`汇总当前可复核的代码、结果和文档：Part 1/2四项基线、视频反馈、dev795诊断、队友导读、中期PPT生成/答辩材料及Part 3固定配置初试。初试带外条件失败，**未冻结、未测试，不作为正式改进结论**。完整数据、权重、环境、预测及大媒体仍留本地/服务器忽略目录；下方入口链接到可共享材料。[本次汇总记录](worklogs/2026-11-19-main-sync.md)。
+
 ## 从这里开始
 
 | 读者 / 目的 | 入口 |
 |---|---|
-| 队友先理解项目 | [6页中文导读](docs/team_guide/README.md) · [可转发PDF](output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf) |
+| 队友先理解项目 | [6页中文导读](docs/team_guide/README.md) · [可转发PDF](output/pdf/AIAA3201_Project3_Teammate_Guide_zh.pdf)（11月16日知识点快照；最新进度见STATUS） |
 | 第一次加入项目 | [环境与目录](docs/setup/README.md) → [数据准备](docs/data/README.md) |
 | 查看完成与待办 | [STATUS.md](STATUS.md) |
 | 两人分工、分支与合并 | [协作约定](docs/collaboration/README.md) → [CONTRIBUTING.md](CONTRIBUTING.md) |

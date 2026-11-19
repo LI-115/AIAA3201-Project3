@@ -2,6 +2,8 @@
 
 版本：2026-11-19。**用户已在中期后恢复 Part 3；完成了 Direction C 的固定配置 dev795 初试，带外条件未通过，尚未冻结或测试。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
 
+当前接手入口为 `main`，已汇总截至2026-11-19的各阶段材料；最近开发初试仍是未通过带外条件的探索记录，不因合入main成为冻结方法。此次从远端4451bce保留PR #12及全部祖先历史，核验范围见[主分支汇总日志](worklogs/2026-11-19-main-sync.md)。后续新任务从最新main建任务分支，避免每次文档修订再叠一层分支；不自动重跑实验或删除旧分支。
+
 ## 1. 项目及协作目标
 
 AIAA3201 Introduction to Computer Vision 的两人课程 Project 3，主题是 Monocular Metric Depth Estimation & Video Consistency。当前路线是 StereoSGBM → DAV2-S 逐帧 → UniDepthV2 ViT-S / NYU → VDA-S 视频对照 → 一个改进及消融 → 简单深度应用 → CVPR 报告。使用冻结预训练模型，不从头训练。
