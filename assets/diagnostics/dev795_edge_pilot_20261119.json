@@ -1,0 +1,15 @@
+{
+  "declared_date": "2026-11-19 Asia/Shanghai",
+  "split": "dev",
+  "sample_count": 795,
+  "direction": "C: edge-aware refinement of frozen UniDepthV2 predictions",
+  "hypothesis": "RGB luminance guidance reduces the fixed GT boundary-band AbsRel relative to both unchanged predictions and matched unguided smoothing, without increasing whole-image or nonboundary AbsRel relative to unchanged predictions.",
+  "radius_pixels": 3,
+  "epsilon_on_unit_luminance_squared": 0.0025,
+  "blend_weight": 0.5,
+  "luminance_weights_rgb": [0.299, 0.587, 0.114],
+  "padding": "scipy.ndimage.uniform_filter reflect",
+  "variants": ["original", "unguided", "luminance_guided"],
+  "control": "Use constant guidance, equivalent to applying the same box average twice, with the same radius and blend.",
+  "interpretation": "A fixed exploratory configuration, not parameter selection or a frozen final method. Compare unrounded image-equal metrics on identical valid support. Record RMSE, delta1, per-image differences and CPU postprocessing time as supporting evidence. No test evaluation."
+}
