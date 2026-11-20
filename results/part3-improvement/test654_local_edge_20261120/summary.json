@@ -1,0 +1,69 @@
+{
+  "split": "test",
+  "sample_count": 654,
+  "start_utc": "2026-11-19T16:24:58.801865+00:00",
+  "end_utc": "2026-11-19T16:25:35.408187+00:00",
+  "freeze_sha256": "732b44af6b6586166bd2fee03afb8cf6be131037cc1cc2f6823a62c4f78e7443",
+  "input_hashes": {
+    "nyu_data": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+    "nyu_splits": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "baseline": {
+      "summary.json": "edd20624c94a7e065195a5ad6f59a3aa536bb47185ca18035832c34448652cc8",
+      "per_image_metrics.csv": "350c95a8ab330f4f06242dd4c1350f6ffacfed06f592f0a2c068b08ba5f61c77",
+      "pred_depths.npy": "420d7b2852bf093ec400af2e604749b58a3a8696793992bd7d22e4e244eb0131"
+    },
+    "baseline_audit": "4ddfe98c7c00d8952671d51af4dbc64f465fe27757ed20f6ccf8c83361fd5331"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "cpu_arch": "arm64",
+    "platform": "Darwin",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "h5py": "3.12.1"
+  },
+  "timing_scope": "CPU mask + full-frame filter/guide + output blend; excludes reads and evaluation",
+  "baseline_per_image_max_delta": 0.0,
+  "variants": {
+    "original": {
+      "abs_rel": 0.11453956481531853,
+      "rmse_m": 0.39883948509610856,
+      "delta1": 0.8922925037482797,
+      "gt_boundary_band_abs_rel": 0.14537045398050616,
+      "gt_nonboundary_abs_rel": 0.10942393954230488,
+      "abs_rel_change_mean": 0.0,
+      "abs_rel_change_median": 0.0,
+      "images_improved_abs_rel": 0,
+      "images_worsened_abs_rel": 0,
+      "images_tied_abs_rel": 654,
+      "postprocess_cpu_ms_median": 0.0
+    },
+    "local_unguided": {
+      "abs_rel": 0.11456105235669463,
+      "rmse_m": 0.3968749135366399,
+      "delta1": 0.8920871175062607,
+      "gt_boundary_band_abs_rel": 0.14546512712123572,
+      "gt_nonboundary_abs_rel": 0.10944814489002584,
+      "abs_rel_change_mean": 2.148754137608247e-05,
+      "abs_rel_change_median": 1.7438689601322055e-05,
+      "images_improved_abs_rel": 290,
+      "images_worsened_abs_rel": 364,
+      "images_tied_abs_rel": 0,
+      "postprocess_cpu_ms_median": 10.07947907783091
+    },
+    "local_guided": {
+      "abs_rel": 0.11445405775257589,
+      "rmse_m": 0.3970727151231805,
+      "delta1": 0.8923850185721873,
+      "gt_boundary_band_abs_rel": 0.14475273974311756,
+      "gt_nonboundary_abs_rel": 0.10943471851828555,
+      "abs_rel_change_mean": -8.550706274268604e-05,
+      "abs_rel_change_median": -2.585339952476673e-05,
+      "images_improved_abs_rel": 414,
+      "images_worsened_abs_rel": 240,
+      "images_tied_abs_rel": 0,
+      "postprocess_cpu_ms_median": 19.833708996884525
+    }
+  },
+  "mask_valid_fraction_image_equal": 0.10208159635693877
+}

@@ -25,8 +25,8 @@
 | 双目基线 | [Part 1-A](../part1a-stereo/README.md) | 遮挡/低纹理案例分析 |
 | 米制单目基线 | [Part 2-A](../part2a-nyu/README.md) | 协议说明、表格、误差解释 |
 | 视频比较 | [Part 1-B](../part1b-framewise/README.md)、[Part 2-B](../part2b-video/README.md) | 正式同源70帧与用户主观反馈已完成；中期按方案展示 |
-| 一个改进 | [Part 3](../part3-improvement/README.md) | 假设、消融、最终测试、失败例 |
-| 应用 | [应用 README](../application/README.md) | 固定设置的演示 |
+| 一个改进 | [Part 3](../part3-improvement/README.md) | 用已冻结的测试表、消融和带外退化结果写评价段 |
+| 应用 | [同焦点演示](../../../results/application/background_blur_20261120/README.md) | 加入餐厅放大、入口困难例及设置；PNG 已生成，待打包 |
 | 复现与贡献 | [WORKLOG](../../../WORKLOG.md)、[协作](../../collaboration/README.md) | 最终人员署名、实际贡献和 AI 披露 |
 
 Related Work 按既有课程工作线覆盖 SGM、KITTI、DPT、Depth Anything、Depth Anything V2、UniDepth、Depth Pro、UniDepthV2、RAFT、Video Depth Anything；实现只选 UniDepthV2 不意味着可忽略课程阅读清单。引用数据集、官方代码、权重以及实际使用的额外组件，逐项核对最新课程文档。

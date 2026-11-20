@@ -22,17 +22,17 @@ GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**
 
 ## 每部分进度与 README
 
-| 部分 | 当前状态（2026-11-19） | 详细说明 |
+| 部分 | 当前状态（2026-11-20） | 详细说明 |
 |---|---|---|
 | Part 1-A · StereoSGBM / Middlebury | **15 场景已完成并核验** | [README](docs/parts/part1a-stereo/README.md) |
 | Part 1-B · Depth Anything V2-Small | 正式70帧及双端审计PASS；同源并排/审计完成，已记录一名用户主观视频反馈 | [README](docs/parts/part1b-framewise/README.md) |
 | Part 2-A · UniDepthV2 / NYU | **795 开发图 + 654 测试图全部核验** | [README](docs/parts/part2a-nyu/README.md) |
 | Part 2-B · Video Depth Anything-Small | 正式70帧/4窗口及双端审计PASS；已记录用户主观视频反馈 | [README](docs/parts/part2b-video/README.md) |
-| Part 3 · 一个改进与消融 | dev795 诊断与引导滤波初试完成；局部收益小且带外微增，未冻结、未测试 | [README](docs/parts/part3-improvement/README.md) |
-| 深度应用 | 暂定背景虚化，尚未实现 | [README](docs/parts/application/README.md) |
+| Part 3 · 一个改进与消融 | Direction C 已完成开发、消融、冻结和 test654；全图和边界误差微降，带外微增 | [README](docs/parts/part3-improvement/README.md) |
+| 深度应用 | 同焦点背景虚化已对照 3 个开发案例，差异主要在局部轮廓 | [README](docs/parts/application/README.md) |
 | 报告、演示与提交 | 中期10页评论小修v6完成（原理/诊断/未来对象已明确）；录制/成片/提交未做 | [README](docs/parts/report-submission/README.md) |
 
-Part 1/2的四项基线计算和产物审计已完成，视频已有一名用户主观复核，报告案例图注与成稿仍待；Part 3、应用与最终提交尚未完成。
+Part 1/2 基线、Part 3 方法评价和背景虚化对照已完成，视频已有一名用户主观复核；报告成稿及最终提交待完成。
 
 ## 已验证结果
 
@@ -50,7 +50,7 @@ NYU 原始浮点预测在本地逐张重算，与服务器表格、汇总完全�
 
 1. **T02已验收，T03推理/产物审计阶段完成**：两模型正式读取相同70PNG清单，全部浮点已下载、服务器/本地审计完全一致；并排视频和覆盖70帧的联系表已生成。[正式比较与有限定性观察](results/video-comparison70/README.md)。
 2. 2026-11-15已记录[用户视频反馈](results/video-comparison70/human_review_20261115.json)：DAV2闪烁更频繁，物体重叠时尤明显，VDA变化更平稳；远树可辨但不够清楚。结论限于本片段的主观观察；据此整理报告，区分早先AI静态帧号与用户未指定帧号的观感。
-3. **Part 3 已恢复开发**：中期停在 [T04 诊断](results/part3-diagnostics/README.md)；2026-11-19 完成 [T05 的 Direction C 固定配置初试](results/part3-improvement/dev795_edge_pilot_20261119/README.md)。下一步检验只细化原预测边缘邻域能否保住带内收益并降低带外影响；冻结前不读取 test654。
+3. **Part 3 已完成方法评价及应用对照**：[dev795 局部细化](results/part3-improvement/dev795_local_edge_20261120/README.md) → [冻结后 test654](results/part3-improvement/test654_local_edge_20261120/README.md) → [同焦点背景虚化](results/application/background_blur_20261120/README.md)。保留测试的正负结果与应用困难例。
 4. 已完成[中期视频内容方案](reports/midterm_video/CONTENT_PLAN.md)、[10页评论小修PPT v6](reports/midterm_video/PPT_REVIEW_FIXES.md)和[中期答辩问答](reports/midterm_video/MIDTERM_QA.md)。演示材料保留当时的 T04 状态；最终项目版本、截止及成员分工仍待确认。
 
 共享`project3_depth`包已核查：核心数据已用于基线，额外BMX/tennis只有RGB和二值mask，可选展示不构成第二套深度监督训练集。[用途与后续比较条件](reports/midterm_video/DATASET_SCOPE_REVIEW.md)。

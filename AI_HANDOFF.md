@@ -1,8 +1,8 @@
 # AI 迁移与接手文档
 
-版本：2026-11-19。**用户已在中期后恢复 Part 3；完成了 Direction C 的固定配置 dev795 初试，带外条件未通过，尚未冻结或测试。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
+版本：2026-11-20。**Direction C 已冻结并完成 test654；全图和边界误差微降，带外微增。背景虚化已完成三个同焦点案例，待整合最终报告和提交材料。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
 
-当前接手入口为 `main`，已汇总截至2026-11-19的各阶段材料；最近开发初试仍是未通过带外条件的探索记录，不因合入main成为冻结方法。此次从远端4451bce保留PR #12及全部祖先历史，核验范围见[主分支汇总日志](worklogs/2026-11-19-main-sync.md)。后续新任务从最新main建任务分支，避免每次文档修订再叠一层分支；不自动重跑实验或删除旧分支。
+`main` 的 11 月 19 日历史汇总见[记录](worklogs/2026-11-19-main-sync.md)。次日 Direction C 接续于 `feat/nyu-edge-pilot`，以 [11 月 20 日工作记录](worklogs/2026-11-20-part3-local-edge.md)为准。
 
 ## 1. 项目及协作目标
 
@@ -18,8 +18,8 @@ AIAA3201 Introduction to Computer Vision 的两人课程 Project 3，主题是 M
 | Part 1-B | 正式70帧推理与双端产物审计PASS | 完整浮点已下载；[证据](results/part1b-framewise/README.md)；同源并排与AI静态检查完成，用户主观视频反馈已记录；非独占测速 |
 | Part 2-A | dev795/test654 全量完成 | 服务器输出已下载；完整浮点预测本地逐张重算，与 CSV/summary 一致；预览已检查 |
 | Part 2-B | 正式70帧/4窗口推理及双端产物审计PASS | 完整浮点已下载；[同源比较与检查范围](results/video-comparison70/README.md)；用户主观视频反馈已记录；报告图注/成稿待 |
-| Part 3 | T04 完成；T05 固定配置开发初试完成，未冻结 | [诊断](results/part3-diagnostics/README.md)、[初试与消融](results/part3-improvement/dev795_edge_pilot_20261119/README.md) |
-| 应用 | 未开始 | 背景虚化只是候选 |
+| Part 3 | T04、T05 完成；冻结前 dev795 对照、冻结后一次 test654 | [开发](results/part3-improvement/dev795_local_edge_20261120/README.md)、[测试及局限](results/part3-improvement/test654_local_edge_20261120/README.md) |
+| 应用 | 三个开发案例同焦点渲染，均已静态检查 | [应用证据](results/application/background_blur_20261120/README.md)，完整对比 PNG 留忽略 outputs，最终打包待做 |
 | 中期视频内容 | 8页英文PPT初稿完成；含可编辑图表/备注/内嵌视频，无录音/成片/提交 | [内容方案](reports/midterm_video/CONTENT_PLAN.md)，用户给定11月17日周二中午12:00经Canvas交≤5分钟 |
 | 最终报告与提交 | 未完成 | Canvas最终版本和最终截止仍待核对 |
 
@@ -65,9 +65,9 @@ VDA 已固定 commit `4f5ae23172ba60fd7bc11ef671cca678842c7072`、HF revision `2
 
 **视频方向 A**：不重跑T02或正式DAV2/VDA。按[比较索引](results/video-comparison70/README.md)将用户反馈和AI静态截图整理入报告；两种证据来源分开，不能将20–22/45/69标为用户明确确认的帧号，也不能把树木观感归于未说明的方法或当作检测评分。已有一名用户主观复核，另一成员未记录；可独立复核，不为此阻塞T04。完整视频/浮点/联系表仍留忽略outputs，存储保全记录与环境位置保持；无活动GPU等待。
 
-**NYU任务（建议人 B）**：T04 已完成，见[诊断索引](results/part3-diagnostics/README.md)。2026-11-19 [T05 初试](results/part3-improvement/dev795_edge_pilot_20261119/README.md)固定半径 3、epsilon 0.0025、混合 0.5，比较原预测、常量导向平滑、RGB 亮度引导。全图与边界 AbsRel 微降，带外微增，因此未通过本次判据；未做测试、参数搜索或应用。
+**NYU任务（建议人 B）**：保留 11 月 19 日[全图滤波初试](results/part3-improvement/dev795_edge_pilot_20261119/README.md)的负面结果。11 月 20 日用原预测的水平/垂直深度差 ≥0.05 m、两端点和半径 3 方窗确定修改范围，滤波半径 3、epsilon 0.0025、混合 0.5。只在 dev795 选阈值；[冻结文件](assets/diagnostics/nyu_local_edge_freeze_20261120.json)锁定代码/配置和开发证据后才读取 test654。本次测试全图 AbsRel 0.114539565 → 0.114454058，带内下降 0.425%，带外微增，不能声称无退化。
 
-**接续动作**：读[工作记录与复现命令](worklogs/2026-11-19-part3-edge-pilot.md)，用现有 dev795 预测设计仅在预测跳变邻域启用的细化，同时保留同门控的无引导对照。GT 只供评价；不重跑基线，不以本初试配置直接进入 test654。应用仍待。
+**接续动作**：读取[应用记录](worklogs/2026-11-20-background-blur.md)，将 #1426 椅背与 #0458 玻璃入口困难例纳入最终报告。完整 PNG 在 `outputs/nyu_dev_background_blur_20261120/`；若只拿到干净 clone，按日志用已核验 dev795 本地数据复现。保留冻结测试中带外微增和应用中轮廓混色的限制；不重跑基线、不回调参数。
 
 不要为了开始任务重跑15场景/795/654已完成基线。不要同时实现多条研究路线、添加从头训练/额外大模型/复杂UI。应用暂定深度背景虚化，固定输入/焦点/参数对照改进前后。
 

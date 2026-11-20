@@ -1,6 +1,6 @@
 # 项目状态与待办
 
-最后更新：2026-11-19，Asia/Shanghai。`main`为当前已核验材料的汇总入口；本轮保留远端 `docs/midterm-qa` 的4451bce及全部祖先历史，包含 `feat/nyu-edge-pilot` 的开发初试。实验状态不因合入main而升级，历史见 [WORKLOG](WORKLOG.md)。
+最后更新：2026-11-20，Asia/Shanghai。Direction C 和同焦点背景虚化在 `feat/nyu-edge-pilot` 上完成，基于 `main` 的 065eae4。历史见 [WORKLOG](WORKLOG.md)。
 
 ## 已完成
 
@@ -20,7 +20,7 @@
 
 ## Part 3 当前范围
 
-中期按要求停在[T04 诊断](results/part3-diagnostics/README.md)。2026-11-19 用户恢复 Part 3；本轮在本地 CPU 用完整 dev795 做了一个固定配置的 RGB 亮度引导滤波及无引导对照。[初试](results/part3-improvement/dev795_edge_pilot_20261119/README.md)带内 AbsRel 下降 0.47%，全图下降 0.09%，带外 AbsRel 微增，未通过配置的带外不退化条件。未搜索参数、冻结方法、读取测试样本或实施应用。
+中期按要求停在[T04 诊断](results/part3-diagnostics/README.md)，11 月 19 日完成[全图引导初试](results/part3-improvement/dev795_edge_pilot_20261119/README.md)。11 月 20 日用户确认 Direction C，完成[局部细化 dev795 对照](results/part3-improvement/dev795_local_edge_20261120/README.md)，选定预测跳变阈值 0.05 m，锁定后一次性完成[完整 test654](results/part3-improvement/test654_local_edge_20261120/README.md)。全图和边界带 AbsRel 分别下降约 0.075% 和 0.425%，带外增加 0.00001078。随后完成[同焦点背景虚化](results/application/background_blur_20261120/README.md)：三个开发案例，整图差异小，玻璃入口细边缘混色仍在。未据测试改方法。
 
 ## 当前任务
 
@@ -30,8 +30,8 @@
 | T02 | 固定并准备 Video Depth Anything-Small | 已验收：Linux独立环境、CUDA FP16 / 518的1/23帧及双端审计 | A；本轮 AI 完成准备与验证 | 固定 commit/权重哈希，服务器最小输入验证 |
 | T03 | 正式同源70帧 DAV2 与 VDA 对照 | 两模型/审计/并排及AI静态检查完成；11月15日一名用户主观视频反馈已记录，报告整理待 | A，B 复核 | 同一帧清单、原始深度、固定色图、视频、性能记录 |
 | T04 | NYU 开发集误差诊断 | 已完成；固定统计/6案例/研究假设，用户中期停点已达到 | B | 仅开发数据的问题记录、代表案例、明确研究假设 |
-| T05 | 一个改进、消融与最终评价 | Direction C 的 dev795 固定初试完成，暂不采用该配置；后续局部门控、冻结与测试待做 | B，A 复核 | 基线、机制对照、冻结参数、完整最终评价 |
-| T06 | 背景虚化应用 | 未开始 | B，A 复核展示 | 固定焦点/设置、原始与改进输出、失败例 |
+| T05 | 一个改进、消融与最终评价 | Direction C 开发对照、冻结、完整测试完成；带外轻微退化已记录 | B，A 复核 | 基线、机制对照、冻结参数、完整最终评价 |
+| T06 | 背景虚化应用 | 3 个固定案例、12 张 PNG 和设置已核验；最终打包待做 | B，A 复核展示 | 固定焦点/设置、原始与改进输出、失败例 |
 | T07 | 报告、文献、演示与复现 | 中期10页评论小修v6完成，方法原理/改进对象已明确，最后75秒专讲局限/未来验证；含备注/可编辑图表/内嵌视频，录制/提交未做 | 两人共同 | 课程格式和提交清单逐项核对 |
 | T08 | 协作配置 | 私有仓库已推送；zzeng748的write邀请已发送待接受，分工待确认 | 两人共同 | 接受邀请、确认分工、建立首个任务分支 |
 
