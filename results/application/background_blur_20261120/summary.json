@@ -1,0 +1,170 @@
+{
+  "split": "dev",
+  "scene_count": 3,
+  "start_utc": "2026-11-19T18:13:10.304162+00:00",
+  "end_utc": "2026-11-19T18:13:11.650458+00:00",
+  "input_hashes": {
+    "config": "3f98fab9abbc1df190ca0515bef8b2b6eb9de796720110efdf586b9bd8b57ff7",
+    "runner": "09e3b8315350dea5b4d4dc5fc3be3995d6f9a13437fb3374ea8fe01d2e522059",
+    "freeze": "732b44af6b6586166bd2fee03afb8cf6be131037cc1cc2f6823a62c4f78e7443",
+    "data": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+    "splits": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "development_audit": "bb470ecd4376c3f1a75d349385f935c2ce4f595a88382de7aa98979de0a6820b",
+    "baseline_summary": "64c129f2b02b7228e11c1e889f2a0d112d0882dc8127442ae6a36c2b4c6d8623",
+    "predictions": "f2eaf711dde9cedf3b48fdf2756fc7ae368a13ff9f3611acd3810b559b31dd83"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "h5py": "3.12.1"
+  },
+  "shared_settings": {
+    "date": "2026-11-20 Asia/Shanghai",
+    "split": "dev",
+    "focus_rule": "Median raw baseline depth in a 9 by 9 patch centered at the fixed (x,y) pixel. Use this one metric focus distance for both depth versions of the same image.",
+    "focus_patch_radius_px": 4,
+    "sharp_margin_m": 0.1,
+    "blur_ramp_width_m": 1.2,
+    "max_blur_sigma_px": 8.0,
+    "difference_color_max_dn": 16,
+    "display_change_threshold_dn": 2,
+    "cases": [
+      {
+        "index_matlab_one_based": 1426,
+        "label": "Dining room",
+        "focus_xy": [
+          140,
+          300
+        ],
+        "roi_xyxy": [
+          48,
+          209,
+          275,
+          375
+        ]
+      },
+      {
+        "index_matlab_one_based": 722,
+        "label": "Bathroom",
+        "focus_xy": [
+          414,
+          364
+        ],
+        "roi_xyxy": [
+          378,
+          186,
+          555,
+          367
+        ]
+      },
+      {
+        "index_matlab_one_based": 458,
+        "label": "Glass entrance",
+        "focus_xy": [
+          351,
+          382
+        ],
+        "roi_xyxy": [
+          270,
+          196,
+          477,
+          392
+        ]
+      }
+    ]
+  },
+  "scope": "Paired RGB rendering, qualitative; no GT depth read, no test data, no model inference",
+  "cases": [
+    {
+      "index_matlab_one_based": 1426,
+      "label": "Dining room",
+      "focus_xy": [
+        140,
+        300
+      ],
+      "roi_xyxy": [
+        48,
+        209,
+        275,
+        375
+      ],
+      "position_in_dev795": 784,
+      "shared_focus_m": 1.8655465841293335,
+      "rgb_array_sha256": "a2a70779cb84ab234d36b76d7bc9808c2371773cb256043352fba523f0fb3dd5",
+      "prediction_mask_fraction": 0.14574544270833334,
+      "depth_changed_fraction": 0.14574544270833334,
+      "render_changed_fraction": 0.026982421875,
+      "render_change_at_least_threshold_fraction": 0.009248046875,
+      "crop_change_at_least_threshold_fraction": 0.027572846451886842,
+      "render_mean_absolute_rgb_dn": 0.043514539930555554,
+      "render_max_absolute_rgb_dn": 42,
+      "files_sha256": {
+        "nyu_1426_rgb.png": "907db3ae79cb8d324dc24b2a39cca9a141b0b7975b8d2c9caa7b8688a1d840d4",
+        "nyu_1426_original_blur.png": "0155a803c186047d8d4907718febfb5b85d1e40004c6ffa956f39f514418dd29",
+        "nyu_1426_refined_blur.png": "b0af9a39e3e8e4fa3b791b09e1c575c30b3fa91a49f7eba6b4d0695b2c9d8dd2",
+        "nyu_1426_comparison.png": "e2470c57e2d60418453f869f67910299073aab0a237bc1cb6633feff57729c5d"
+      }
+    },
+    {
+      "index_matlab_one_based": 722,
+      "label": "Bathroom",
+      "focus_xy": [
+        414,
+        364
+      ],
+      "roi_xyxy": [
+        378,
+        186,
+        555,
+        367
+      ],
+      "position_in_dev795": 416,
+      "shared_focus_m": 2.3336877822875977,
+      "rgb_array_sha256": "799d74b486aaa157e7748e1e2795afd7334efed07ba18bfe51b560ffb25c3cd7",
+      "prediction_mask_fraction": 0.06560872395833334,
+      "depth_changed_fraction": 0.06560872395833334,
+      "render_changed_fraction": 0.012392578125,
+      "render_change_at_least_threshold_fraction": 0.003961588541666667,
+      "crop_change_at_least_threshold_fraction": 0.007085557324343727,
+      "render_mean_absolute_rgb_dn": 0.01714518229166667,
+      "render_max_absolute_rgb_dn": 33,
+      "files_sha256": {
+        "nyu_0722_rgb.png": "79c35a52f32e6557b8a587b1e950bfd378ddfb3f6ff0608d5650c807f5779397",
+        "nyu_0722_original_blur.png": "b58a00413e967a505a07370b4d538d082a1c5413ca37546f3dedf79cda9b39c1",
+        "nyu_0722_refined_blur.png": "04d684308188eeb0ed2e71dc44cf58c9da8697ba222a4868f86a4f746c0f417a",
+        "nyu_0722_comparison.png": "d81bc56b30745efffae836967baa7fa15f9538a1162e7eba8e78dd07e6661cfc"
+      }
+    },
+    {
+      "index_matlab_one_based": 458,
+      "label": "Glass entrance",
+      "focus_xy": [
+        351,
+        382
+      ],
+      "roi_xyxy": [
+        270,
+        196,
+        477,
+        392
+      ],
+      "position_in_dev795": 278,
+      "shared_focus_m": 1.8499537706375122,
+      "rgb_array_sha256": "d5967745b5a3a91bb5f8c8f992c30472a9bd93b0a0341262e9c24d9388871cf2",
+      "prediction_mask_fraction": 0.3040494791666667,
+      "depth_changed_fraction": 0.3040494791666667,
+      "render_changed_fraction": 0.042958984375,
+      "render_change_at_least_threshold_fraction": 0.020419921875,
+      "crop_change_at_least_threshold_fraction": 0.05272108843537415,
+      "render_mean_absolute_rgb_dn": 0.10537760416666667,
+      "render_max_absolute_rgb_dn": 69,
+      "files_sha256": {
+        "nyu_0458_rgb.png": "a0d7658d4d36ef1bba0112477e2b85cec87a3d2b98d97dcf040057c9c0143baa",
+        "nyu_0458_original_blur.png": "d2d9630547ce4d2e32a103e469e1ccde47f23cedde83d4695af767c1bcca5a96",
+        "nyu_0458_refined_blur.png": "f761e50411c2c1273dae27563d1d180f622c6acd1a9a23e24ab3259b158b6901",
+        "nyu_0458_comparison.png": "b8921fbc1d3eebcff114b1c9c2694029a6752b7b69fa551d48150a909c29ce36"
+      }
+    }
+  ]
+}

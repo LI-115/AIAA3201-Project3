@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-20 Asia/Shanghai",
+  "split": "dev",
+  "sample_count": 795,
+  "prediction_jump_thresholds_m": [0.05, 0.10, 0.20],
+  "prediction_mask_radius_px": 3,
+  "filter_reference": "dev795_edge_pilot_20261119.json",
+  "design": "Detect horizontal and vertical jumps in the unmodified metric prediction, mark both endpoints, and dilate with a square. Apply the unchanged pilot filter blend inside this mask only. Both guided and unguided variants use exactly the same mask for each threshold.",
+  "primary_metrics": "Use unrounded, image-equally averaged dev795 AbsRel; the evaluation band is the separate frozen GT diagnostic band.",
+  "acceptance": "Guided must lower whole-image AbsRel relative to original, lower GT boundary-band AbsRel relative to both original and matching unguided, and not increase GT nonboundary AbsRel relative to original.",
+  "selection": "Among passing variants select lowest guided whole-image AbsRel, breaking equal ties by the larger threshold; if none pass, label the lowest-AbsRel guided variant as exploratory only. Always report all variants and RMSE/delta1. No test access or automatic freeze.",
+  "preview_cases_matlab_one_based": [722, 1426]
+}

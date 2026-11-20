@@ -1,0 +1,27 @@
+{
+  "freeze_date": "2026-11-20 Asia/Shanghai",
+  "base_revision": "065eae4",
+  "method": "Direction C: prediction-gated luminance-guided filtering of frozen UniDepthV2 depths",
+  "selection_split": "dev795 only",
+  "selected_variant": "guided_0.05m",
+  "selection_reason": "All three thresholds passed the declared dev acceptance criteria; 0.05 m had the lowest image-equal whole-image AbsRel. The absolute gain was small.",
+  "prediction_jump_threshold_m": 0.05,
+  "prediction_mask_radius_px": 3,
+  "filter": "Same hashed pilot parameters: radius 3 px, luminance epsilon 0.0025, 50% blend, reflect padding.",
+  "rules": "Frozen before reading test sample data or predictions for the new evaluation. Run the raw baseline, matched unguided control and guided method on all 654 test images. No test-driven selection or adjustment.",
+  "bound_files_sha256": {
+    "scripts/evaluate_nyu_frozen_local_edges.py": "34268c4f34bfe6f102d4213c613885f7c86e52aad8511ba2229d26e9eb549b57",
+    "scripts/evaluate_nyu_local_edges.py": "22b2b83968717f52bbca6673f0b809290fa836b95540a8a6e649707f399f5540",
+    "scripts/pilot_nyu_edge_refinement.py": "fac05fa6526f5d2eebb99a44391a28aa21600b964de7d011bfdbad3e4d116b8f",
+    "scripts/diagnose_nyu_dev.py": "d6bd11a7ac2c1c431ad634a037c10d7cd252de2d7e6630ec186a11c917bb245f",
+    "scripts/nyu_protocol.py": "85d20c48168f62eda4c0496fb28e1bf3ebbac63f0bc84c190aff09777f3dc8cd",
+    "scripts/unidepth_assets.py": "9a7390af3a64451fb4e0fa9998e725a468f09038d31017a209238706505d147c",
+    "assets/diagnostics/dev795_20261115.json": "b7e3183469287ac721a72c3c3730af582d730a786245772857c6e72bfa2af049",
+    "assets/diagnostics/dev795_edge_pilot_20261119.json": "78c01d67dd2c47113473d0752f1e4baf6b319df1a2df5a3a69050cb569c24e2a",
+    "assets/diagnostics/dev795_local_edge_20261120.json": "dbe1b43196ea77aaffa70fce1030458ec26d1cf8954e074a450c10e68dfef380",
+    "results/part3-improvement/dev795_local_edge_20261120/summary.json": "f9226f372b3e6c511e4672ccad217cf7174f57028a3e5d91407b6b63fb6c438d",
+    "results/part3-improvement/dev795_local_edge_20261120/per_image.csv": "22a156adbd050ecaa6450c2020fa237c0e4c17000560aad91c2ebaf1a7bd13eb",
+    "results/part3-improvement/dev795_local_edge_20261120/mask_coverage.csv": "f1c0b0c28baa3e47eed6cab22ce41089d78c9c92ee9dcb4cd3aec6f1efead80d",
+    "results/part2a-nyu/test_numeric_audit.json": "4ddfe98c7c00d8952671d51af4dbc64f465fe27757ed20f6ccf8c83361fd5331"
+  }
+}
