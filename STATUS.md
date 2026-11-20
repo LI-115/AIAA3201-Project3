@@ -1,5 +1,7 @@
 # 项目状态与待办
 
+[最终报告英文初稿](reports/final/README.md)已编译为 6 页正文和 1 页文献。Part 3 结果 4a81d89 已推送，[PR 13](https://github.com/LI-115/AIAA3201-Project3/pull/13) 待审。下一步为作者校阅、演示包和最终提交。
+
 最后更新：2026-11-20，Asia/Shanghai。Direction C 和同焦点背景虚化在 `feat/nyu-edge-pilot` 上完成，基于 `main` 的 065eae4。历史见 [WORKLOG](WORKLOG.md)。
 
 ## 已完成

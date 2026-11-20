@@ -1,5 +1,7 @@
 # 报告、演示与提交
 
+[英文最终报告初稿、PDF 和编译说明](../../../reports/final/README.md)已完成，6 页正文和 1 页文献。待作者复核与最终打包。
+
 答辩准备：[16个中英问题与参考回答](../../../reports/midterm_video/MIDTERM_QA.md)，对应第6版，区分已完成实验、局限和未实施计划。
 
 最新：已交付[10页评论小修v6](../../../reports/midterm_video/PPT_REVIEW_FIXES.md)，补方法原理、双目左右输入、UniDepthV2后处理对象/输入、指标和裁剪框说明；[新讲稿](../../../reports/midterm_video/NARRATION_REVIEW_EN.md)计划4:40，方法40秒，结尾75秒。最终顺序入页视频播放通过，试讲/录音/成片/提交待。以下为较早版本记录。

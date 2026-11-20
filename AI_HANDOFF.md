@@ -1,5 +1,7 @@
 # AI 迁移与接手文档
 
+最新接续（2026-11-20）：先看[最终报告初稿和复现入口](reports/final/README.md)。Part 3 在 [PR 13](https://github.com/LI-115/AIAA3201-Project3/pull/13) 供审阅。后续从双人校阅与打包继续。请保留冻结结果和带外略退化的结论。
+
 版本：2026-11-20。**Direction C 已冻结并完成 test654；全图和边界误差微降，带外微增。背景虚化已完成三个同焦点案例，待整合最终报告和提交材料。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。
 
 `main` 的 11 月 19 日历史汇总见[记录](worklogs/2026-11-19-main-sync.md)。次日 Direction C 接续于 `feat/nyu-edge-pilot`，以 [11 月 20 日工作记录](worklogs/2026-11-20-part3-local-edge.md)为准。

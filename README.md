@@ -1,5 +1,7 @@
 # AIAA3201 Project 3 · Metric Depth & Video Consistency
 
+[最终报告初稿与 PDF](reports/final/README.md) · [Part 3 实验审阅 PR](https://github.com/LI-115/AIAA3201-Project3/pull/13)。
+
 两人合作的计算机视觉课程项目：双目几何 → 逐帧相对深度 → 单图米制深度 → 视频一致性 → 一个受控改进 → 深度应用。当前使用冻结预训练模型，没有从头训练。
 
 GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**私有**。队友账号 `zzeng748`；协作访问与邀请状态见 [工作日志](WORKLOG.md)，A/B分工仍为建议。
