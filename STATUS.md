@@ -1,5 +1,7 @@
 # 项目状态与待办
 
+2026-12-11 按 Canvas 的单包要求与 Project 3 专项指引，已生成并解压核验 [单个提交 ZIP](worklogs/2026-12-11-canvas-final-submission-zip.md)。截止 2026-12-11 23:59，以 Canvas 显示时区为准。GitHub 已公开，摘要链接已在未登录浏览器验证；Canvas 上传待办。
+
 2026-12-11 完成[提交版报告与复现材料](reports/final/README.md)的最后一轮修改，分支为 `submission/project3-final`。公开可见性由仓库所有者确认，Canvas 提交待办。见[本轮记录](worklogs/2026-12-11-final-report-submission-review.md)。
 
 2026-12-11 完成 [H+ 正无穷映射到 10 m 的补充评估](results/part3-improvement/depthpro2h_posinf10_20261211/README.md)。复用 654 张预测，三组成绩和配对区间已核验。原协议失败记录保留。

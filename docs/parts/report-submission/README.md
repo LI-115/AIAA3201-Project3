@@ -1,5 +1,7 @@
 # 报告、演示与提交
 
+用户提供的通用 Canvas 通知要求上传一个 ZIP。按 Project 3 专项指引，外层包包含 CVPR 报告 PDF 和 `depth_results.zip`，内层包含视频比较及深度应用。摘要末尾提供公开 GitHub 链接，ZIP 内无代码。截止为 2026-12-11 23:59。已生成 [Canvas 提交 ZIP 与验收记录](../../../worklogs/2026-12-11-canvas-final-submission-zip.md)。下文保留较早课程说明及历史记录。
+
 [英文最终报告初稿、PDF 和编译说明](../../../reports/final/README.md)已完成，6 页正文和 1 页文献。待作者复核。
 
 [深度结果提交包及验收记录](../../../worklogs/2026-12-11-depth-results-submission-package.md)已完成。取包路径为 `outputs/submission/depth_results.zip`，Canvas 提交待办。
@@ -17,7 +19,7 @@
 ## 最终项目已知材料要求
 
 - CVPR 模板 6–8 页正文，参考文献不计页数；[官方模板](https://github.com/cvpr-org/author-kit)。
-- 最终公开 GitHub 仓库，摘要末尾提供仓库链接；当前按用户要求设私有，最终公开是待办，不自动更改可见性。
+- 最终公开 GitHub 仓库，摘要末尾提供仓库链接；仓库已公开，报告摘要中的提交分支链接已在未登录浏览器验证。
 - README 说明数据获取、环境、运行、评价和结果。
 - `depth_results.zip` 包含视频比较、应用展示等；精确文件名/体积/提交位置以最新 Canvas 为准。
 

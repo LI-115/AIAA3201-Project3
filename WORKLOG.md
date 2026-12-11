@@ -1,5 +1,7 @@
 # 项目工作记录
 
+[2026-12-11 · Canvas 最终提交 ZIP](worklogs/2026-12-11-canvas-final-submission-zip.md)。
+
 [2026-12-11 · 最终提交版报告与仓库整理](worklogs/2026-12-11-final-report-submission-review.md)。
 
 [2026-12-11 · Depth Pro 2 H+ 正无穷截断敏感性分析](worklogs/2026-12-11-depthpro2h-posinf10.md)。

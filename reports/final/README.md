@@ -29,4 +29,4 @@ The verified local archive `outputs/submission/depth_results.zip` contains the 7
 
 ## Remaining checks
 
-Before submission, the two authors should review the interpretations, confirm course-specific disclosure and final submission instructions in Canvas, and coordinate the required public repository link. The abstract links to the `submission/project3-final` branch. The repository owner can confirm the required public access before Canvas submission.
+The abstract links to the public `submission/project3-final` branch. Access was verified in a signed-out browser. The local Canvas upload is `outputs/submission/AIAA3201_Project3_Final_Submission.zip`, containing the report and the Project 3 demo archive. Canvas upload is pending.
