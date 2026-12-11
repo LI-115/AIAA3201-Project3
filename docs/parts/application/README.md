@@ -1,5 +1,7 @@
 # 深度应用：同焦点背景虚化
 
+[MoGe-3 固定一步与冻结单倍率的同焦点虚化](../../../results/application/moge3_calibration_blur_20261210/README.md)已完成，沿用原案例及渲染参数，已更新最终报告。
+
 **已实现并渲染三个 NYU 开发案例。** [设置、结果与失败例](../../../results/application/background_blur_20261120/README.md)。复用同一 RGB 和固定的虚化设置，比对原始 UniDepthV2 深度与冻结的局部 RGB 引导细化深度。
 
 ## 渲染方法

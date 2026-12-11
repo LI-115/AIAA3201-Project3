@@ -1,0 +1,1551 @@
+{
+  "image_id": 497,
+  "source": "74fbce054ebed49800de42d0ad0e83495065719a",
+  "checkpoint_sha256": "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA RTX A6000",
+  "full_passes": [
+    {
+      "stages": [
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918184,
+            "max_abs": 2.9921531677246094e-05,
+            "mean_abs": 6.788316628239777e-07
+          }
+        },
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 893626,
+            "max_abs": 2.9921531677246094e-05,
+            "mean_abs": 6.78859504439031e-07
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 164,
+            "max_abs": 1.0,
+            "mean_abs": 4.463663600891862e-05
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918478,
+            "max_abs": 0.005841655191034079,
+            "mean_abs": 3.867696898535804e-06
+          }
+        },
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 911807,
+            "max_abs": 0.0058393776416778564,
+            "mean_abs": 3.995424391573888e-06
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 889,
+            "max_abs": 2.0,
+            "mean_abs": 0.00024223540273132663
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918515,
+            "max_abs": 0.0065736823016777635,
+            "mean_abs": 1.1976319872624365e-05
+          }
+        }
+      ],
+      "depth": [
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 280874,
+          "max_abs": 1.9669532775878906e-05,
+          "mean_abs": 7.603435854737958e-07
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 301700,
+          "max_abs": 0.0027080774307250977,
+          "mean_abs": 5.6013696788189315e-06
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 305135,
+          "max_abs": 0.0051691532135009766,
+          "mean_abs": 1.7817832801180582e-05
+        }
+      ]
+    },
+    {
+      "stages": [
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918186,
+            "max_abs": 4.1604042053222656e-05,
+            "mean_abs": 6.795099165333365e-07
+          }
+        },
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 893350,
+            "max_abs": 4.1604042053222656e-05,
+            "mean_abs": 6.795025097154549e-07
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 143,
+            "max_abs": 1.0,
+            "mean_abs": 3.892096920289855e-05
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918481,
+            "max_abs": 0.0048170387744903564,
+            "mean_abs": 3.827885315031898e-06
+          }
+        },
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 910694,
+            "max_abs": 0.004817366600036621,
+            "mean_abs": 3.971845769250114e-06
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 946,
+            "max_abs": 1.0,
+            "mean_abs": 0.0002574771808807135
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918518,
+            "max_abs": 0.008828679099678993,
+            "mean_abs": 1.346313789413505e-05
+          }
+        }
+      ],
+      "depth": [
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 282805,
+          "max_abs": 2.3603439331054688e-05,
+          "mean_abs": 7.642359317590793e-07
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 300213,
+          "max_abs": 0.0035915374755859375,
+          "mean_abs": 5.9832953653919204e-06
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 305572,
+          "max_abs": 0.011193275451660156,
+          "mean_abs": 2.1896360364432137e-05
+        }
+      ]
+    },
+    {
+      "stages": [
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918203,
+            "max_abs": 3.653764724731445e-05,
+            "mean_abs": 6.772931492418677e-07
+          }
+        },
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 893492,
+            "max_abs": 3.653764724731445e-05,
+            "mean_abs": 6.772775896075238e-07
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 154,
+            "max_abs": 1.0,
+            "mean_abs": 4.191488991081382e-05
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918485,
+            "max_abs": 0.0051059722900390625,
+            "mean_abs": 4.479764833031733e-06
+          }
+        },
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 911886,
+            "max_abs": 0.005098849534988403,
+            "mean_abs": 4.6149592184466125e-06
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 1092,
+            "max_abs": 1.0,
+            "mean_abs": 0.0002972146739130435
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918516,
+            "max_abs": 0.009246309287846088,
+            "mean_abs": 1.431964405056901e-05
+          }
+        }
+      ],
+      "depth": [
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 280740,
+          "max_abs": 2.6464462280273438e-05,
+          "mean_abs": 7.588884909637273e-07
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 300565,
+          "max_abs": 0.0028829574584960938,
+          "mean_abs": 6.969327805563808e-06
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 305309,
+          "max_abs": 0.011396408081054688,
+          "mean_abs": 2.1477923049436264e-05
+        }
+      ]
+    },
+    {
+      "stages": [
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918228,
+            "max_abs": 3.836303949356079e-05,
+            "mean_abs": 6.733733066073163e-07
+          }
+        },
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 893335,
+            "max_abs": 3.838539123535156e-05,
+            "mean_abs": 6.733392960554783e-07
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 140,
+            "max_abs": 1.0,
+            "mean_abs": 3.810444537346711e-05
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918497,
+            "max_abs": 0.005696762353181839,
+            "mean_abs": 3.4811331650121777e-06
+          }
+        },
+        {
+          "input_logz": {
+            "shape": [
+              1,
+              832,
+              1104
+            ],
+            "different": 910808,
+            "max_abs": 0.0056871771812438965,
+            "mean_abs": 3.627458507100219e-06
+          },
+          "coords": {
+            "shape": [
+              918528,
+              4
+            ],
+            "different": 860,
+            "max_abs": 1.0,
+            "mean_abs": 0.00023407016443701225
+          },
+          "encoder": {
+            "shape": [
+              1,
+              1026,
+              52,
+              69
+            ],
+            "different": 0,
+            "max_abs": 0.0,
+            "mean_abs": 0.0
+          },
+          "refiner_output": {
+            "shape": [
+              918528,
+              1
+            ],
+            "different": 918521,
+            "max_abs": 0.00533487752545625,
+            "mean_abs": 1.1649616624317492e-05
+          }
+        }
+      ],
+      "depth": [
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 282559,
+          "max_abs": 2.0503997802734375e-05,
+          "mean_abs": 7.580526289530099e-07
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 300559,
+          "max_abs": 0.0028862953186035156,
+          "mean_abs": 5.142975714989007e-06
+        },
+        {
+          "shape": [
+            480,
+            640
+          ],
+          "different": 305413,
+          "max_abs": 0.01139521598815918,
+          "mean_abs": 1.734943905224403e-05
+        }
+      ]
+    }
+  ],
+  "frozen_refiner_inputs": [
+    [
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918184,
+          "max_abs": 3.78340482711792e-05,
+          "mean_abs": 6.757856767291382e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                300493,
+                64
+              ],
+              "different": 17993037,
+              "max_abs": 1.1584115326404572,
+              "mean_abs": 0.08513801304683914
+            },
+            {
+              "shape": [
+                300493,
+                4
+              ],
+              "different": 522768,
+              "max_abs": 551.0,
+              "mean_abs": 23.910954664501336
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                300493,
+                64
+              ],
+              "different": 18057749,
+              "max_abs": 3.9594550728797913,
+              "mean_abs": 0.3019516938017942
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                90817,
+                128
+              ],
+              "different": 11435699,
+              "max_abs": 2.9836565256118774,
+              "mean_abs": 0.23643461327410148
+            },
+            {
+              "shape": [
+                90817,
+                4
+              ],
+              "different": 169750,
+              "max_abs": 275.0,
+              "mean_abs": 24.435579241771915
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918184,
+              "max_abs": 3.78340482711792e-05,
+              "mean_abs": 6.757856767291382e-07
+            }
+          ]
+        }
+      },
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918186,
+          "max_abs": 4.2319297790527344e-05,
+          "mean_abs": 6.787175880315066e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                300493,
+                64
+              ],
+              "different": 17726352,
+              "max_abs": 1.159086525440216,
+              "mean_abs": 0.08320860058673603
+            },
+            {
+              "shape": [
+                300493,
+                4
+              ],
+              "different": 512511,
+              "max_abs": 551.0,
+              "mean_abs": 23.09857134775186
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                300493,
+                64
+              ],
+              "different": 17786105,
+              "max_abs": 4.375471591949463,
+              "mean_abs": 0.29663285040078086
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                90817,
+                128
+              ],
+              "different": 11414889,
+              "max_abs": 3.1167900562286377,
+              "mean_abs": 0.23531409757971336
+            },
+            {
+              "shape": [
+                90817,
+                4
+              ],
+              "different": 169386,
+              "max_abs": 275.0,
+              "mean_abs": 24.844924408425737
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918186,
+              "max_abs": 4.2319297790527344e-05,
+              "mean_abs": 6.787175880315066e-07
+            }
+          ]
+        }
+      },
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918231,
+          "max_abs": 2.9355287551879883e-05,
+          "mean_abs": 6.773241031766875e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                300493,
+                64
+              ],
+              "different": 17805613,
+              "max_abs": 1.3333929777145386,
+              "mean_abs": 0.08332319725233764
+            },
+            {
+              "shape": [
+                300493,
+                4
+              ],
+              "different": 516218,
+              "max_abs": 550.0,
+              "mean_abs": 23.20950904014403
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                300493,
+                64
+              ],
+              "different": 17866442,
+              "max_abs": 4.151656627655029,
+              "mean_abs": 0.2968470063118047
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                90817,
+                128
+              ],
+              "different": 11436045,
+              "max_abs": 2.9489935636520386,
+              "mean_abs": 0.23698146300382072
+            },
+            {
+              "shape": [
+                90817,
+                4
+              ],
+              "different": 169845,
+              "max_abs": 275.0,
+              "mean_abs": 24.998860345530023
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918231,
+              "max_abs": 2.9355287551879883e-05,
+              "mean_abs": 6.773241031766875e-07
+            }
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918275,
+          "max_abs": 1.6026198863983154e-05,
+          "mean_abs": 6.321793397619574e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                295641,
+                64
+              ],
+              "different": 17556308,
+              "max_abs": 1.078279435634613,
+              "mean_abs": 0.08099143210259305
+            },
+            {
+              "shape": [
+                295641,
+                4
+              ],
+              "different": 507234,
+              "max_abs": 551.0,
+              "mean_abs": 22.74093410589194
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                295641,
+                64
+              ],
+              "different": 17611459,
+              "max_abs": 3.2909889221191406,
+              "mean_abs": 0.29138960189338453
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                88552,
+                128
+              ],
+              "different": 11143254,
+              "max_abs": 2.8528465628623962,
+              "mean_abs": 0.2311134832736725
+            },
+            {
+              "shape": [
+                88552,
+                4
+              ],
+              "different": 165486,
+              "max_abs": 274.0,
+              "mean_abs": 24.485505691571053
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918275,
+              "max_abs": 1.6026198863983154e-05,
+              "mean_abs": 6.321793397619575e-07
+            }
+          ]
+        }
+      },
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918277,
+          "max_abs": 1.0989606380462646e-05,
+          "mean_abs": 6.317444509161009e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                295641,
+                64
+              ],
+              "different": 17582397,
+              "max_abs": 1.0605080425739288,
+              "mean_abs": 0.0821323728726869
+            },
+            {
+              "shape": [
+                295641,
+                4
+              ],
+              "different": 510445,
+              "max_abs": 551.0,
+              "mean_abs": 24.102303131162458
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                295641,
+                64
+              ],
+              "different": 17634562,
+              "max_abs": 3.5984209775924683,
+              "mean_abs": 0.29372179862980397
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                88552,
+                128
+              ],
+              "different": 11175834,
+              "max_abs": 2.7538222074508667,
+              "mean_abs": 0.23098550350669608
+            },
+            {
+              "shape": [
+                88552,
+                4
+              ],
+              "different": 166026,
+              "max_abs": 275.0,
+              "mean_abs": 24.13484732134791
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918277,
+              "max_abs": 1.0989606380462646e-05,
+              "mean_abs": 6.317444509161009e-07
+            }
+          ]
+        }
+      },
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918279,
+          "max_abs": 1.5817582607269287e-05,
+          "mean_abs": 6.32962595179623e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                295641,
+                64
+              ],
+              "different": 17659557,
+              "max_abs": 1.0783265233039856,
+              "mean_abs": 0.08230359985106506
+            },
+            {
+              "shape": [
+                295641,
+                4
+              ],
+              "different": 513058,
+              "max_abs": 551.0,
+              "mean_abs": 23.915542837427825
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                295641,
+                64
+              ],
+              "different": 17703203,
+              "max_abs": 3.5050570964813232,
+              "mean_abs": 0.29462026908225264
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                88552,
+                128
+              ],
+              "different": 11141666,
+              "max_abs": 2.656816601753235,
+              "mean_abs": 0.23177355069524844
+            },
+            {
+              "shape": [
+                88552,
+                4
+              ],
+              "different": 165801,
+              "max_abs": 275.0,
+              "mean_abs": 24.6248983648026
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918279,
+              "max_abs": 1.5817582607269287e-05,
+              "mean_abs": 6.32962595179623e-07
+            }
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918262,
+          "max_abs": 1.0326504707336426e-05,
+          "mean_abs": 6.198952649715147e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                294642,
+                64
+              ],
+              "different": 17430468,
+              "max_abs": 1.0473063588142395,
+              "mean_abs": 0.08061945013875046
+            },
+            {
+              "shape": [
+                294642,
+                4
+              ],
+              "different": 504014,
+              "max_abs": 551.0,
+              "mean_abs": 23.982303948520578
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                294642,
+                64
+              ],
+              "different": 17497324,
+              "max_abs": 3.2490460872650146,
+              "mean_abs": 0.2905561509087322
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                87597,
+                128
+              ],
+              "different": 11036693,
+              "max_abs": 2.9175041913986206,
+              "mean_abs": 0.22981031769062235
+            },
+            {
+              "shape": [
+                87597,
+                4
+              ],
+              "different": 163822,
+              "max_abs": 274.0,
+              "mean_abs": 24.806426019155907
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918262,
+              "max_abs": 1.0326504707336426e-05,
+              "mean_abs": 6.198952649715147e-07
+            }
+          ]
+        }
+      },
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918294,
+          "max_abs": 8.456408977508545e-06,
+          "mean_abs": 6.237736050662739e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                294642,
+                64
+              ],
+              "different": 17535198,
+              "max_abs": 1.0731487572193146,
+              "mean_abs": 0.08048931145294738
+            },
+            {
+              "shape": [
+                294642,
+                4
+              ],
+              "different": 506380,
+              "max_abs": 551.0,
+              "mean_abs": 23.927075909069313
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                294642,
+                64
+              ],
+              "different": 17602330,
+              "max_abs": 3.852591872215271,
+              "mean_abs": 0.29083031745928867
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                87597,
+                128
+              ],
+              "different": 11015777,
+              "max_abs": 2.822908878326416,
+              "mean_abs": 0.22952006695883867
+            },
+            {
+              "shape": [
+                87597,
+                4
+              ],
+              "different": 163441,
+              "max_abs": 275.0,
+              "mean_abs": 24.761978149936642
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918294,
+              "max_abs": 8.456408977508545e-06,
+              "mean_abs": 6.237736050662739e-07
+            }
+          ]
+        }
+      },
+      {
+        "output": {
+          "shape": [
+            918528,
+            1
+          ],
+          "different": 918295,
+          "max_abs": 7.290393114089966e-06,
+          "mean_abs": 6.221544740182838e-07
+        },
+        "layers": {
+          "input_proj": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "down_stages.0.0": [
+            {
+              "shape": [
+                918528,
+                32
+              ],
+              "different": 0,
+              "max_abs": 0.0,
+              "mean_abs": 0.0
+            }
+          ],
+          "downsample_blocks.0": [
+            {
+              "shape": [
+                294642,
+                64
+              ],
+              "different": 17667294,
+              "max_abs": 1.0217285752296448,
+              "mean_abs": 0.08066206541139603
+            },
+            {
+              "shape": [
+                294642,
+                4
+              ],
+              "different": 509804,
+              "max_abs": 551.0,
+              "mean_abs": 23.52078624228725
+            }
+          ],
+          "down_stages.1.0": [
+            {
+              "shape": [
+                294642,
+                64
+              ],
+              "different": 17738415,
+              "max_abs": 3.4136595726013184,
+              "mean_abs": 0.2924653178564806
+            }
+          ],
+          "downsample_blocks.1": [
+            {
+              "shape": [
+                87597,
+                128
+              ],
+              "different": 11023324,
+              "max_abs": 2.6382845640182495,
+              "mean_abs": 0.22907039313507802
+            },
+            {
+              "shape": [
+                87597,
+                4
+              ],
+              "different": 163268,
+              "max_abs": 274.0,
+              "mean_abs": 24.744968434992067
+            }
+          ],
+          "out_proj": [
+            {
+              "shape": [
+                918528,
+                1
+              ],
+              "different": 918295,
+              "max_abs": 7.290393114089966e-06,
+              "mean_abs": 6.221544740182838e-07
+            }
+          ]
+        }
+      }
+    ]
+  ]
+}
