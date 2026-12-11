@@ -1,6 +1,6 @@
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage[pagenumbers]{cvpr}
-\usepackage{graphicx,amsmath,booktabs,tabularx,tikz}
+\usepackage{graphicx,amsmath,booktabs,tabularx,tikz,capt-of}
 \usetikzlibrary{arrows.meta}
 \usepackage[colorlinks,allcolors=blue!45!black,breaklinks]{hyperref}
 \def\confName{AIAA3201}\def\confYear{2026}
@@ -8,6 +8,57 @@
 \newcommand{\viddir}{../../results/video-comparison70}
 \title{Metric Depth Calibration with a Frozen Monocular Model\\A Controlled Study with Stereo and Video Baselines}
 \author{KamSeng LEI\\50024680\and Zixiang Zeng\\50026535}
+\newcommand{\projectworkflow}{%
+\vspace{-12pt}\noindent\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[
+    x=1cm,y=1cm,
+    box/.style={draw=blue!22!black!40,rounded corners=3pt,fill=blue!4,
+        align=center,minimum width=3.50cm,minimum height=.64cm,inner sep=3pt},
+    project/.style={fill=orange!13,draw=orange!60!black},
+    header/.style={font=\bfseries,text=black!76,inner sep=0pt},
+    flow/.style={-{Stealth[length=1.85mm]},draw=black!62,line width=.55pt},
+    partflow/.style={flow,draw=orange!60!black}]
+\node[header] at (0,.70) {Input};
+\node[header] at (4.36,.70) {Model};
+\node[header] at (8.72,.70) {Depth output};
+\node[header] at (13.08,.70) {Evaluation / demo};
+\node[box] (stereo) at (0,0) {Middlebury\\15 stereo pairs};
+\node[box] (sgbm) at (4.36,0) {StereoSGBM};
+\node[box] (disparity) at (8.72,0) {Disparity and\\metric conversion};
+\node[box] (stereoresult) at (13.08,0) {1.974 px disparity MAE\\75.98\% valid coverage};
+\node[box] (clip) at (0,-.98) {Roller coaster\\70 RGB frames};
+\node[box] (video) at (4.36,-.98) {DAV2-S vs.\ VDA-S};
+\node[box] (relative) at (8.72,-.98) {Frame-wise vs.\ video\\relative depth};
+\node[box] (temporal) at (13.08,-.98) {Synchronized\\visual comparison};
+\node[box] (nyu) at (0,-1.96) {NYU Depth V2\\single RGB image};
+\node[box] (unidepth) at (4.36,-1.96) {UniDepthV2 ViT-S};
+\node[box] (metric) at (8.72,-1.96) {Single-image\\metric depth};
+\node[box] (baseline) at (13.08,-1.96) {Course baseline\\0.11454 test AbsRel};
+\foreach \first/\second/\third/\fourth in {
+    stereo/sgbm/disparity/stereoresult,clip/video/relative/temporal,nyu/unidepth/metric/baseline}{
+    \draw[flow] (\first.east) -- (\second.west);
+    \draw[flow] (\second.east) -- (\third.west);
+    \draw[flow] (\third.east) -- (\fourth.west);
+}
+\node[header,text=orange!55!black] at (6.54,-2.62) {Part 3: metric scale calibration};
+\node[box,project] (dev) at (0,-3.28) {Same NYU RGB\\official data split};
+\node[box,project] (moge) at (4.36,-3.28) {MoGe-3 ViT-L\\one refinement step};
+\node[box,project] (scale) at (8.72,-3.28) {Frozen multiplier\\$\times 1.0558$};
+\node[box,project] (paired) at (13.08,-3.28) {Paired 654-image test\\and fixed-focus blur};
+\draw[partflow] (dev.east) -- (moge.west);
+\draw[partflow] (moge.east) -- (scale.west);
+\draw[partflow] (scale.east) -- (paired.west);
+\draw[partflow,dashed] (moge.south) -- (4.36,-4.00) --
+    node[midway,fill=white,font=\small,inner sep=2pt] {Same prediction without calibration}
+    (13.08,-4.00) -- (paired.south);
+\end{tikzpicture}
+\captionof{figure}{Project workflow. NYU development scenes guide model selection and scale fitting. The paired scores use the official test split. The blur demo uses three development images.}\label{fig:flow}
+\end{minipage}\par\vspace{5pt}%
+}
+\makeatletter
+\g@addto@macro\@maketitle{\projectworkflow}
+\makeatother
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -18,19 +69,9 @@ We study stereo geometry, monocular metric depth and relative video depth, then 
 \section{Introduction}
 A background-blur effect makes a depth error easy to interpret. If a chair back in front of a distant wall is assigned the wall's depth, the blur spreads onto the chair. Conversely, a depth estimate can be wrong across a flat wall while producing plausible blur everywhere behind the chair. An evaluation of the depth estimator and an evaluation of its downstream effect therefore answer different questions.
 
-We study this distinction using three sources of evidence (Fig.~\ref{fig:flow}). A rectified stereo pair gives a geometric depth estimate where correspondence succeeds. An RGB-only metric model supplies a dense estimate of distance on indoor images. Finally, a short roller-coaster clip exposes temporal changes that are invisible in a single image. Only the indoor data supply both metric supervision and the monocular predictions used to develop and select the calibration.
+Figure~\ref{fig:flow} shows three experiments. Rectified stereo measures geometric correspondence, a monocular model predicts distances in meters on NYU, and the roller-coaster clip reveals visible temporal instability.
 
-Our Part 3 experiment asks whether a fixed global scale can correct the residual metric bias of a strong monocular model. A scene-disjoint development split separates fitting and method selection. We run the official test set after the deployment rule is locked and report region-specific effects with the same support for both methods. A separate matched-focus blur demonstration illustrates how depth affects rendered transitions.
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[x=1cm,y=.82cm,font=\small,box/.style={rounded corners=2pt,draw=black!45,align=center,minimum width=2.23cm,minimum height=.68cm,fill=blue!4},arr/.style={-{Stealth[length=1.5mm]},draw=black!70}]
-\foreach \y/\a/\b in {2/{Stereo pair}/{Disparity},1/{NYU RGB}/{Metric depth},0/{Video frames}/{Relative depth}}{\node[box] (a\y) at (0,\y){\a};\node[box] (b\y) at (3,\y){\b};\draw[arr](a\y)--(b\y);}
-\node[box,fill=orange!10] (c) at (1.5,-1.3){Frozen calibration and blur demo};
-\draw[arr] (b1.east) -- ++(.25,0) |- (c.east);
-\end{tikzpicture}
-\caption{Three depth experiments. The NYU branch supplies the calibration experiment and the separate application demonstration. Stereo measures correspondence accuracy and coverage. Video compares temporal appearance.}\label{fig:flow}
-\end{figure}
+Part 3 tests whether one fixed multiplier reduces the metric bias of a strong monocular model. We separate fitting and selection by capture scene, freeze the scale before testing, and use a matched-focus blur demonstration to show its effect on rendering.
 
 \section{Related work}
 Hirschm\"uller aggregates stereo matching costs along paths, imposing a penalty for disparity changes while allowing discontinuities~\cite{sgm}. KITTI demonstrates the importance of evaluating stereo on a specified data domain~\cite{kitti}. We use Middlebury's higher-resolution indoor stereo benchmark at quarter resolution~\cite{middlebury}. A calibrated baseline and focal length convert a measured disparity into meters, but areas with rejected matches require a separate coverage statistic.
@@ -181,7 +222,7 @@ MoGe-3, one step & $480\times640$, level 9 & 443.00 & 2.485\\
 One step + scale & $480\times640$, level 9 & 440.05 & 2.485\\\bottomrule
 \end{tabular}
 \end{table}
-UniDepthV2 uses FP32 weights with official FP16 autocast. DAV2 uses FP32 and VDA uses FP16 autocast with FP32 weights. Video timing covers synchronized high-level inference including preprocessing, transfer and output resizing after one warmup, excluding file I/O and saving. VDA time includes window assembly and is amortized over real frames. Precision and timing scope differ across models, and the GPU is shared. StereoSGBM matching alone averages 25.85 ms per scene on an arm64 Mac CPU.
+UniDepthV2-S and VDA-S use FP16 autocast on FP32 weights. DAV2-S runs in FP32. Synchronized video times include preprocessing, transfers, inference, resizing and VDA window assembly after warmup. We exclude file I/O and amortize VDA time over real frames. Precision and timing scope vary across models on the shared GPU. CPU StereoSGBM matching alone averages 25.85 ms per scene on an arm64 Mac.
 
 {\interlinepenalty=10000 We paired both MoGe-3 variants on 20 development images in FP32, with one warmup per variant and six timed pairs per image in alternating order. Synchronized time includes preprocessing, transfers and inference. Median times were 437.53 and 438.04 ms. The paired mean change was $-2.96$ ms (95\% image-resampled interval $[-9.75,+0.57]$ ms). This measurement does not resolve an end-to-end increase. Both modes peaked at 2.485 GiB allocated. A separate CUDA-event test with GPU-resident depth measured 34.49 $\mu$s median and 1.25 MiB for the calibration operation.\par}
 

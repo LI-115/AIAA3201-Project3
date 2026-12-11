@@ -1,5 +1,7 @@
 # 每次工作的记录
 
+[2026-12-11 · 报告首页跨栏实验架构图](2026-12-11-final-report-wide-workflow.md)。
+
 [2026-12-11 · Canvas 最终提交 ZIP](2026-12-11-canvas-final-submission-zip.md)。
 
 [2026-12-11 · 最终提交版报告与仓库整理](2026-12-11-final-report-submission-review.md)。

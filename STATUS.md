@@ -1,5 +1,7 @@
 # 项目状态与待办
 
+2026-12-11 [报告首页恢复初版跨栏横向架构图](worklogs/2026-12-11-final-report-wide-workflow.md)，最终提交 ZIP 已更新并核验。报告和复现材料从公开提交分支提供。
+
 2026-12-11 按 Canvas 的单包要求与 Project 3 专项指引，已生成并解压核验 [单个提交 ZIP](worklogs/2026-12-11-canvas-final-submission-zip.md)。截止 2026-12-11 23:59，以 Canvas 显示时区为准。GitHub 已公开，摘要链接已在未登录浏览器验证；Canvas 上传待办。
 
 2026-12-11 完成[提交版报告与复现材料](reports/final/README.md)的最后一轮修改，分支为 `submission/project3-final`。公开可见性由仓库所有者确认，Canvas 提交待办。见[本轮记录](worklogs/2026-12-11-final-report-submission-review.md)。

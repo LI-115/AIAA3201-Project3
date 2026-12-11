@@ -14,6 +14,8 @@
 
 ## 证据与核验
 
+以下是初次专项打包的证据。首页更新后，同路径 ZIP 的最新校验值见[跨栏架构图记录](2026-12-11-final-report-wide-workflow.md)。
+
 输出 `outputs/submission/AIAA3201_Project3_Final_Submission.zip`，12,840,218 字节，SHA-256 为 `571b5bfc1ec46172b3448feed4b1f7c0c4e888653a4d159d7243f6f25a558a57`。包含 `AIAA3201_Project3_Final_Report.pdf` 和 `depth_results.zip`。解压内容与源文件一致；内层视频成功解码 70 帧，10 张 PNG 均可打开。打包时仓库为 PRIVATE。之后按用户明确授权执行 `gh repo edit --visibility public`，用 GitHub 状态回读及无凭据 HTTP 200 核验，再在未登录浏览器打开摘要链接，确认显示 Public、正确的提交分支与 README。没有重跑模型或上传到 Canvas。
 
 ## 结论、限制与下一步

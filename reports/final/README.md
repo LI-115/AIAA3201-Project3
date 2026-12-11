@@ -1,6 +1,6 @@
 # Final report
 
-[Compiled English paper](../../output/pdf/AIAA3201_Project3_Final_Report_Draft.pdf) · [Editable LaTeX](main.tex). Six pages of main text and one page of references. The authors follow the two names and student IDs supplied for this project.
+[Compiled English paper](../../output/pdf/AIAA3201_Project3_Final_Report_Draft.pdf) · [Editable LaTeX](main.tex). Seven pages in total. The conclusion and references share the last page. The authors follow the two names and student IDs supplied for this project.
 
 ## Build from a clone
 
@@ -13,6 +13,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../../outputs/final
 ```
 
 ## Evidence behind the figures and tables
+
+Figure 1 spans both columns on the first page and shows the three baseline experiments plus the paired Part 3 evaluation and demo. See the [layout and package verification](../../worklogs/2026-12-11-final-report-wide-workflow.md).
 
 Part 3 explains the choice of one-step MoGe-3 within the three-model NYU comparison, the development-fitted post-processing applied to the frozen model, and the paired test654 comparison that isolates the 14.19% relative reduction in whole-image AbsRel. See the [report revision and verification record](../../worklogs/2026-12-11-final-report-part3-claims.md).
 

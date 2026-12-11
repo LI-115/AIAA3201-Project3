@@ -1,5 +1,7 @@
 # AI 迁移与接手文档
 
+2026-12-11 使用[首页跨栏架构图版报告和 Canvas ZIP](worklogs/2026-12-11-final-report-wide-workflow.md)。报告 PDF 与源稿通过公开提交分支提供，最终 Canvas ZIP 保留本机。
+
 2026-12-11 最终 Canvas 只上传一个 ZIP，外层包含报告 PDF 与 Project 3 必交的 `depth_results.zip`。使用本地 `outputs/submission/AIAA3201_Project3_Final_Submission.zip`，详见[打包记录](worklogs/2026-12-11-canvas-final-submission-zip.md)。提交分支已同步并公开，摘要链接已在未登录浏览器验证。Canvas 上传待办。
 
 2026-12-11 提交版入口为 `submission/project3-final` 的 [报告说明](reports/final/README.md)。按[本轮记录](worklogs/2026-12-11-final-report-submission-review.md)核对已编译报告、冻结测试和本地演示包。公开可见性和 Canvas 仍待。
