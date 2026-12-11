@@ -1,14 +1,14 @@
 # AIAA3201 Project 3 · Metric Depth & Video Consistency
 
-[最终报告初稿与 PDF](reports/final/README.md) · [Part 3 实验审阅 PR](https://github.com/LI-115/AIAA3201-Project3/pull/13)。
+[最终报告与 PDF](reports/final/README.md) · [最终测试与复现](results/part3-improvement/moge3_single_scale_test654_20261210/README.md)。
 
 两人合作的计算机视觉课程项目：双目几何 → 逐帧相对深度 → 单图米制深度 → 视频一致性 → 一个受控改进 → 深度应用。当前使用冻结预训练模型，没有从头训练。
 
 GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**私有**。队友账号 `zzeng748`；协作访问与邀请状态见 [工作日志](WORKLOG.md)，A/B分工仍为建议。
 
-## 主分支入口（2026-11-19）
+## 提交版入口
 
-`main`汇总当前可复核的代码、结果和文档：Part 1/2四项基线、视频反馈、dev795诊断、队友导读、中期PPT生成/答辩材料及Part 3固定配置初试。初试带外条件失败，**未冻结、未测试，不作为正式改进结论**。完整数据、权重、环境、预测及大媒体仍留本地/服务器忽略目录；下方入口链接到可共享材料。[本次汇总记录](worklogs/2026-11-19-main-sync.md)。
+提交版分支为 `submission/project3-final`。最终报告以冻结的 MoGe-3 ViT-L 固定一步和开发集单倍率校准为 Part 3，保留课程 UniDepthV2 ViT-S 基线。用相同的 654 张原始 MoGe-3 预测做配对对照，全图 AbsRel 相对下降 14.19%。[选型与确认](results/part3-improvement/moge3_calibration_confirm172_20261210/README.md) · [冻结与最终评价](results/part3-improvement/moge3_single_scale_test654_20261210/README.md) · [演示包说明](reports/final/README.md#demo-package)
 
 ## 从这里开始
 
@@ -24,17 +24,17 @@ GitHub：<https://github.com/LI-115/AIAA3201-Project3>，按当前要求设为**
 
 ## 每部分进度与 README
 
-| 部分 | 当前状态（2026-11-20） | 详细说明 |
+| 部分 | 当前状态（2026-12-11） | 详细说明 |
 |---|---|---|
 | Part 1-A · StereoSGBM / Middlebury | **15 场景已完成并核验** | [README](docs/parts/part1a-stereo/README.md) |
 | Part 1-B · Depth Anything V2-Small | 正式70帧及双端审计PASS；同源并排/审计完成，已记录一名用户主观视频反馈 | [README](docs/parts/part1b-framewise/README.md) |
 | Part 2-A · UniDepthV2 / NYU | **795 开发图 + 654 测试图全部核验** | [README](docs/parts/part2a-nyu/README.md) |
 | Part 2-B · Video Depth Anything-Small | 正式70帧/4窗口及双端审计PASS；已记录用户主观视频反馈 | [README](docs/parts/part2b-video/README.md) |
-| Part 3 · 一个改进与消融 | Direction C 已完成开发、消融、冻结和 test654；全图和边界误差微降，带外微增 | [README](docs/parts/part3-improvement/README.md) |
-| 深度应用 | 同焦点背景虚化已对照 3 个开发案例，差异主要在局部轮廓 | [README](docs/parts/application/README.md) |
-| 报告、演示与提交 | 中期10页评论小修v6完成（原理/诊断/未来对象已明确）；录制/成片/提交未做 | [README](docs/parts/report-submission/README.md) |
+| Part 3 · 一个改进与消融 | 冻结的 MoGe-3 单倍率通过独立确认和完整 test654；全图 AbsRel 降 14.19% | [README](docs/parts/part3-improvement/README.md) |
+| 深度应用 | 原始与校准 MoGe-3 已对照 3 个同焦点开发案例 | [README](docs/parts/application/README.md) |
+| 报告、演示与提交 | 最终报告已编译，本地深度演示包已解压验收，Canvas 提交待办 | [README](docs/parts/report-submission/README.md) |
 
-Part 1/2 基线、Part 3 方法评价和背景虚化对照已完成，视频已有一名用户主观复核；报告成稿及最终提交待完成。
+最终报告中的视频结论以同源 70 帧定性比较及一次人工播放观察为依据。
 
 ## 已验证结果
 
@@ -43,17 +43,18 @@ Part 1/2 基线、Part 3 方法评价和背景虚化对照已完成，视频已�
 | StereoSGBM / Middlebury trainingQ | 15 场景 | 场景等权 MAE **1.9743 px**，有效覆盖率 **75.98%** |
 | UniDepthV2 ViT-S / NYU 开发集 | 795 图 | AbsRel **0.117945**，RMSE **0.430373 m**，δ1 **88.42%** |
 | UniDepthV2 ViT-S / NYU 测试集 | 654 图 | AbsRel **0.114540**，RMSE **0.398839 m**，δ1 **89.23%** |
+| MoGe-3 固定一步 / NYU 测试集 | 654 图 | AbsRel **0.091172**，RMSE **0.352079 m**，δ1 **93.79%** |
+| MoGe-3 固定一步 + 冻结单倍率 / NYU 测试集 | 654 图 | AbsRel **0.078231**，RMSE **0.321332 m**，δ1 **95.06%** |
 
 NYU 测试集记录平均 `infer()` 耗时 **33.73 ms/图**、PyTorch 峰值 allocated **0.4753 GiB**，RTX A6000、官方 FP16 autocast / FP32 参数、网络输入 `1×3×490×644`。计时不含读取、加载、指标和保存，未独立核实同期 GPU 占用。双目 CPU 和单目 GPU 的速度不能直接比较。
 
 NYU 原始浮点预测在本地逐张重算，与服务器表格、汇总完全一致；模型、代码和协议已冻结。参见 [NYU 证据](results/part2a-nyu/README.md)。这是课程协议结果，未声称复现论文原分数。
 
-## 当前优先级
+## Part 3 与应用复现
 
-1. **T02已验收，T03推理/产物审计阶段完成**：两模型正式读取相同70PNG清单，全部浮点已下载、服务器/本地审计完全一致；并排视频和覆盖70帧的联系表已生成。[正式比较与有限定性观察](results/video-comparison70/README.md)。
-2. 2026-11-15已记录[用户视频反馈](results/video-comparison70/human_review_20261115.json)：DAV2闪烁更频繁，物体重叠时尤明显，VDA变化更平稳；远树可辨但不够清楚。结论限于本片段的主观观察；据此整理报告，区分早先AI静态帧号与用户未指定帧号的观感。
-3. **Part 3 已完成方法评价及应用对照**：[dev795 局部细化](results/part3-improvement/dev795_local_edge_20261120/README.md) → [冻结后 test654](results/part3-improvement/test654_local_edge_20261120/README.md) → [同焦点背景虚化](results/application/background_blur_20261120/README.md)。保留测试的正负结果与应用困难例。
-4. 已完成[中期视频内容方案](reports/midterm_video/CONTENT_PLAN.md)、[10页评论小修PPT v6](reports/midterm_video/PPT_REVIEW_FIXES.md)和[中期答辩问答](reports/midterm_video/MIDTERM_QA.md)。演示材料保留当时的 T04 状态；最终项目版本、截止及成员分工仍待确认。
+1. 按[实验入口](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md)准备固定 MoGe-3 源码、权重与独立 CUDA 环境。课程数据的获取与校验见[数据准备](docs/data/README.md)。
+2. 复用[拟合集交叉验证](results/part3-improvement/moge3_fit623_calibration_20261210/README.md)和[场景独立确认](results/part3-improvement/moge3_calibration_confirm172_20261210/README.md)的冻结产物。完整测试命令及证据见[最终评价](results/part3-improvement/moge3_single_scale_test654_20261210/README.md)。
+3. 应用与成本见[同焦点虚化](results/application/moge3_calibration_blur_20261210/README.md)及[配对效率](results/part3-improvement/moge3_calibration_efficiency_20261211/README.md)。此前的[局部边缘细化](results/part3-improvement/test654_local_edge_20261120/README.md)保留为探索记录。
 
 共享`project3_depth`包已核查：核心数据已用于基线，额外BMX/tennis只有RGB和二值mask，可选展示不构成第二套深度监督训练集。[用途与后续比较条件](reports/midterm_video/DATASET_SCOPE_REVIEW.md)。
 

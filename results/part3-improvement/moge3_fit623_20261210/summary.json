@@ -1,0 +1,184 @@
+{
+  "image_count": 623,
+  "fixed_1": {
+    "abs_rel": 0.09537814220646164,
+    "boundary_abs_rel": 0.1243957223849894,
+    "nonboundary_abs_rel": 0.09028566641476045,
+    "rmse_m": 0.38550746272300224,
+    "delta1": 0.9326030083658724
+  },
+  "fixed_3": {
+    "abs_rel": 0.09573800349857318,
+    "boundary_abs_rel": 0.12474809341676257,
+    "nonboundary_abs_rel": 0.09064991709372244,
+    "rmse_m": 0.3863225613003775,
+    "delta1": 0.9321670458814955
+  },
+  "signal": {
+    "abs_rel": {
+      "spearman": -0.16329851369050763,
+      "auc": 0.5643926695720192,
+      "images_helped_by_three": 152,
+      "images_tied": 0
+    },
+    "boundary_abs_rel": {
+      "spearman": -0.07761254515562838,
+      "auc": 0.5242438627424386,
+      "images_helped_by_three": 219,
+      "images_tied": 0
+    },
+    "nonboundary_abs_rel": {
+      "spearman": -0.18415908398837696,
+      "auc": 0.5578361841190377,
+      "images_helped_by_three": 153,
+      "images_tied": 0
+    }
+  },
+  "candidates": [
+    {
+      "quantile": 0.25,
+      "threshold": 0.0042204163037240505,
+      "continued": 467,
+      "fraction": 0.7495987158908507,
+      "mean_steps": 2.4991974317817016,
+      "selected": {
+        "abs_rel": 0.09568805218780121,
+        "boundary_abs_rel": 0.12470703753693663,
+        "nonboundary_abs_rel": 0.09059907466355019,
+        "rmse_m": 0.38622234198887523,
+        "delta1": 0.9321662250119228
+      },
+      "matched_random": {
+        "abs_rel": 0.09564789376892728,
+        "boundary_abs_rel": 0.12465985925792371,
+        "nonboundary_abs_rel": 0.09055870825597273,
+        "rmse_m": 0.3861184595699272,
+        "delta1": 0.9322762114474068
+      },
+      "boundary_oracle": {
+        "abs_rel": 0.09547484779545701,
+        "boundary_abs_rel": 0.12436075092192897,
+        "nonboundary_abs_rel": 0.09040269576755079,
+        "rmse_m": 0.38534261390389973,
+        "delta1": 0.9325959435047958
+      },
+      "selected_minus_random": {
+        "abs_rel": 4.015841887393401e-05,
+        "boundary_abs_rel": 4.717827901291882e-05,
+        "nonboundary_abs_rel": 4.036640757745791e-05,
+        "rmse_m": 0.00010388241894804251,
+        "delta1": -0.00010998643548398856
+      },
+      "relative_abs_rel_change_vs_fixed_3": -0.0005217500777809156,
+      "relative_boundary_change_vs_fixed_3": -0.0003291102789746496,
+      "meets_fit_rule": false,
+      "fixed_1_dominates_both_errors": true
+    },
+    {
+      "quantile": 0.5,
+      "threshold": 0.005604837089776993,
+      "continued": 311,
+      "fraction": 0.49919743178170145,
+      "mean_steps": 1.9983948635634028,
+      "selected": {
+        "abs_rel": 0.09560204081013644,
+        "boundary_abs_rel": 0.12462407728057721,
+        "nonboundary_abs_rel": 0.09051223877982592,
+        "rmse_m": 0.3860620085199094,
+        "delta1": 0.9322471344923475
+      },
+      "matched_random": {
+        "abs_rel": 0.09555778403928136,
+        "boundary_abs_rel": 0.12457162509908484,
+        "nonboundary_abs_rel": 0.09046749941822302,
+        "rmse_m": 0.3859143578394769,
+        "delta1": 0.9323853770133184
+      },
+      "boundary_oracle": {
+        "abs_rel": 0.0953519109128578,
+        "boundary_abs_rel": 0.12424919188606433,
+        "nonboundary_abs_rel": 0.09027497409065138,
+        "rmse_m": 0.38512099235400565,
+        "delta1": 0.932705018231379
+      },
+      "selected_minus_random": {
+        "abs_rel": 4.425677085508062e-05,
+        "boundary_abs_rel": 5.2452181492371186e-05,
+        "nonboundary_abs_rel": 4.473936160290237e-05,
+        "rmse_m": 0.0001476506804324873,
+        "delta1": -0.00013824252097083267
+      },
+      "relative_abs_rel_change_vs_fixed_3": -0.0014201537891770203,
+      "relative_boundary_change_vs_fixed_3": -0.0009941325176894046,
+      "meets_fit_rule": false,
+      "fixed_1_dominates_both_errors": true
+    },
+    {
+      "quantile": 0.75,
+      "threshold": 0.007357444614171982,
+      "continued": 156,
+      "fraction": 0.2504012841091493,
+      "mean_steps": 1.5008025682182986,
+      "selected": {
+        "abs_rel": 0.09548998435888095,
+        "boundary_abs_rel": 0.1245173139572798,
+        "nonboundary_abs_rel": 0.0903969825187039,
+        "rmse_m": 0.38582694288043795,
+        "delta1": 0.9323165787125103
+      },
+      "matched_random": {
+        "abs_rel": 0.09546825193610756,
+        "boundary_abs_rel": 0.12448395654382827,
+        "nonboundary_abs_rel": 0.09037687525251016,
+        "rmse_m": 0.38571156445345256,
+        "delta1": 0.9324938427999611
+      },
+      "boundary_oracle": {
+        "abs_rel": 0.09530134319469902,
+        "boundary_abs_rel": 0.12423969959001753,
+        "nonboundary_abs_rel": 0.09021923940039603,
+        "rmse_m": 0.38508152644374904,
+        "delta1": 0.93270791818864
+      },
+      "selected_minus_random": {
+        "abs_rel": 2.1732422773396154e-05,
+        "boundary_abs_rel": 3.3357413451534645e-05,
+        "nonboundary_abs_rel": 2.0107266193739037e-05,
+        "rmse_m": 0.0001153784269853908,
+        "delta1": -0.00017726408745077915
+      },
+      "relative_abs_rel_change_vs_fixed_3": -0.0025906027975184215,
+      "relative_boundary_change_vs_fixed_3": -0.0018499638203830179,
+      "meets_fit_rule": false,
+      "fixed_1_dominates_both_errors": true
+    }
+  ],
+  "selected_on_fit": null,
+  "provenance": {
+    "data": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+    "split": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "manifest": "63c26cb9a647eca9b0615cb32876d540624c4b78bbe0878a36095802b262abb4",
+    "source": "74fbce054ebed49800de42d0ad0e83495065719a",
+    "checkpoint": "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925",
+    "runner": "85567a67c291b961c2b94f8219af981a88bb0fa4b5be55d17eb811c869c86954",
+    "smoke_helpers": "1b6c9572771b6a4142b6ffa8ca0d1513af882c0b856b5e6219e9d698e7215ff5",
+    "device": "NVIDIA RTX A6000",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "triton": "3.5.1",
+    "flex_gemm": "1.0.0",
+    "inference": {
+      "resolution_level": 9,
+      "apply_mask": false,
+      "fov_x": null,
+      "use_fp16": false
+    },
+    "flex_env": {
+      "FLEX_GEMM_AUTOTUNE_MODE": "never",
+      "FLEX_GEMM_USE_AUTOTUNE_CACHE": "0",
+      "FLEX_GEMM_AUTOSAVE_AUTOTUNE_CACHE": "0"
+    },
+    "count": 623
+  },
+  "analysis_sha256": "75e0d2bddedb418685ecd4c444bf8576b55d51b25ce0d045df5aedf1760137a7"
+}

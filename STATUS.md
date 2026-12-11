@@ -1,5 +1,47 @@
 # 项目状态与待办
 
+2026-12-11 完成[提交版报告与复现材料](reports/final/README.md)的最后一轮修改，分支为 `submission/project3-final`。公开可见性由仓库所有者确认，Canvas 提交待办。见[本轮记录](worklogs/2026-12-11-final-report-submission-review.md)。
+
+2026-12-11 完成 [H+ 正无穷映射到 10 m 的补充评估](results/part3-improvement/depthpro2h_posinf10_20261211/README.md)。复用 654 张预测，三组成绩和配对区间已核验。原协议失败记录保留。
+
+2026-12-11 [Depth Pro 2 H+ 外部对照](results/part3-improvement/depthpro2h_test654_20261211/README.md)已导出完整 test654。开发图 497 通过；测试 5 图包含正无穷，按冻结协议无法报告 H+ 分数。MoGe-3 复用归档并复核配对区间。
+
+2026-12-11 已更新 [最终报告 Part 3](reports/final/README.md)，说明 MoGe-3 的同协议选型依据、冻结模型后的校准贡献，以及在相同 654 张原始预测上验证 14.19% 降幅的办法。PDF 已重编译和检查。见 [记录](worklogs/2026-12-11-final-report-part3-claims.md)。
+
+2026-12-11 已生成并解压核验 [深度结果提交包](worklogs/2026-12-11-depth-results-submission-package.md)。本地 `outputs/submission/depth_results.zip` 包含同源 70 帧三列视频和三组 MoGe-3 同焦点虚化。Canvas 提交待办。
+
+2026-12-11 已完成 [MoGe-3 加单倍率效率对照](results/part3-improvement/moge3_calibration_efficiency_20261211/README.md)并更新最终报告。开发图端到端未测出明确增加，峰值显存相同；单独校准耗时 0.0345 ms。
+
+2026-12-10 已完成 [MoGe-3 单倍率同焦点背景虚化](results/application/moge3_calibration_blur_20261210/README.md)并更新最终报告图 6。配对效率实测和演示打包仍待。
+
+2026-12-10 已更新 [最终报告 Part 3](reports/final/README.md)并重新编译、核验 PDF。正式改进为冻结单倍率。后续可补同焦点 MoGe-3 应用与配对效率实测，另需演示打包及作者校阅。
+
+2026-12-10 已完成 [冻结单倍率的最终 test654 评价](results/part3-improvement/moge3_single_scale_test654_20261210/README.md)。相对原始一步，全图、带外和边界带 AbsRel 分别下降 14.19%、15.85%、7.14%。参数保持冻结。
+
+2026-12-10 已冻结 623 张拟合参数并完成 [172 张场景留出确认](results/part3-improvement/moge3_calibration_confirm172_20261210/README.md)。两种校准的全图、带外和边界带 AbsRel 均值都低于原始，单倍率全图与带外点估计更低。test654 留出。
+
+2026-12-10 已完成 [623 张浮点导出及五折校准](results/part3-improvement/moge3_fit623_calibration_20261210/README.md)。两参数相对原始一步全图、带外、边界带 AbsRel 分别下降 16.47%、17.96%、9.17%。只完成拟合集阶段，尚无最终参数，确认集和测试集留出。
+
+2026-12-10 已实现 [固定一步浮点导出与五折校准入口](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md#单调米制校准的拟合集实验)。合成验证通过，服务器已就绪。A6000 仅余 435 MiB，待释放显存启动真实 623 图导出和折外比较。
+
+2026-12-10 完成 [MoGe-3 固定一步剩余误差诊断](results/part3-improvement/moge3_fixed1_residuals_20261210/README.md)。623 张带外贡献 80.11%，现有 20 张原始深度提示尺度低估与远距压缩。下一阶段候选为单调深度校准，尚无方法实测。
+
+2026-12-10 已完成 [三模型 623 张同图对照](results/part3-improvement/nyu_fit623_model_comparison_20261210/README.md)及 MoGe-2 原始预测独立复算。在相同 NYU 协议下，MoGe-3 固定一步的全图和边界带 AbsRel 最低，继续用作改进基线。留出集保持未运行。
+
+2026-12-10 已完成 [三步受益图分析](results/part3-improvement/moge3_fit623_characteristics_20261210/README.md)。RGB 排名在拟合集比第一步变化量更能挑到受益图，但误差仍未低于固定一步。固定一步为基线，留出集未使用。
+
+2026-12-10 已完成 [MoGe-3 623 张拟合集实验](results/part3-improvement/moge3_fit623_20261210/README.md)。三个预定分数门槛的边界带误差均高于等预算随机期望，保留固定一步，未选阈值。留出确认集和 test654 未运行。
+
+2026-12-10 已编写并上传 [623 张拟合集收集与分析入口](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md#623-张拟合集执行入口)，本地数据预检通过。服务器可访问，GPU 显存不足时暂停启动。
+
+2026-12-10 已定位 MoGe-3 三步重复波动，并完成 20 张固定步数对照。一步平均耗时低 29.35%，三步在全部 20 张超出原像素容差。拟合集早停规则尚待验证。[实测证据](results/part3-improvement/moge3_smoke20_20261210/README.md)
+
+2026-12-10 已实现 [MoGe-3 固定步数验证入口](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md#首轮执行入口2026-12-10)，并通过首批 20 张的本地数据预检。独立 CUDA 12.8 环境安装通过，NYU 497 的固定一步和三步已产出米制结果并本地复算。三步重复存在像素差异，需诊断后再扩至 20 张。[首图证据](results/part3-improvement/moge3_smoke1_20261210/summary.json)
+
+2026-12-03 已完成 [MoGe-3 逐图早停实验设计](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md)并核验 dev795 的场景划分。623 张选规则，172 张独立确认，首批 20 张均来自前者。新模型部署和推理待做，当前已完成的改进仍为 Direction C。
+
+2026-12-02 已完成[强基线与改进方向调研](docs/parts/part3-improvement/SOTA_REVIEW_20261202.md)。新基线和候选改进尚未执行。
+
 [最终报告英文初稿](reports/final/README.md)已编译为 6 页正文和 1 页文献。Part 3 结果 4a81d89 已推送，[PR 13](https://github.com/LI-115/AIAA3201-Project3/pull/13) 待审。下一步为作者校阅、演示包和最终提交。
 
 最后更新：2026-11-20，Asia/Shanghai。Direction C 和同焦点背景虚化在 `feat/nyu-edge-pilot` 上完成，基于 `main` 的 065eae4。历史见 [WORKLOG](WORKLOG.md)。

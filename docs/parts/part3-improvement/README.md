@@ -1,5 +1,39 @@
 # Part 3：一个受控改进与消融
 
+[H+ 正无穷映射到 10 m 的补充评估](../../../results/part3-improvement/depthpro2h_posinf10_20261211/README.md)已完成三组同图对照及配对区间。原协议失败记录保留。
+
+[Depth Pro 2 H+ 外部对照](../../../results/part3-improvement/depthpro2h_test654_20261211/README.md)已完成 654 张原始预测的导出与审计。5 张包含正无穷，既定课程协议拒绝完整分数。保留 MoGe-3 两组的有效成绩与配对区间。
+
+[冻结单倍率效率对照](../../../results/part3-improvement/moge3_calibration_efficiency_20261211/README.md)已更新最终报告。20 张开发图配对，共 120 对。
+
+[最终报告 Part 3](../../../reports/final/README.md)已整合冻结单倍率的完整 test654、确认集选型与开发图可视化。
+
+[冻结单倍率完整 test654](../../../results/part3-improvement/moge3_single_scale_test654_20261210/README.md)已完成。与原始固定一步相比，三项 AbsRel 下降 14.19%、15.85%、7.14%。
+
+[冻结校准的 172 张确认结果](../../../results/part3-improvement/moge3_calibration_confirm172_20261210/README.md)已完成。单倍率全图和带外点估计最低，两参数边界带点估计最低。test654 继续留出。
+
+[固定一步五折校准结果](../../../results/part3-improvement/moge3_fit623_calibration_20261210/README.md)已完成，三项 AbsRel 均较原始和单倍率下降。确认集和测试集留出。
+
+[固定一步导出及五折校准](MOGE3_EXPERIMENT_PLAN_20261203.md#单调米制校准的拟合集实验)已通过实现验证。真实拟合集运行等待共享显存。
+
+[固定一步剩余误差](../../../results/part3-improvement/moge3_fixed1_residuals_20261210/README.md)覆盖 623 张区域贡献及 20 张深度区间诊断。后续候选为单调米制校准。
+
+[同图三模型对照](../../../results/part3-improvement/nyu_fit623_model_comparison_20261210/README.md)已完成。固定一步在拟合集上全图及边界带误差最低。MoGe-2 原始预测已逐图独立复算。
+
+[三步受益图及候选判据](../../../results/part3-improvement/moge3_fit623_characteristics_20261210/README.md)已完成。固定一步为基线。粗尺度 RGB 边缘与收益弱相关，交叉验证的 RGB 判据优于原分数，但未拉低相对于固定一步的误差。
+
+[623 张拟合集结果](../../../results/part3-improvement/moge3_fit623_20261210/README.md)已完成独立统计复核。第一步变化规则未优于等预算随机，当前保留固定一步对照。
+
+[拟合集判据验证入口](MOGE3_EXPERIMENT_PLAN_20261203.md#623-张拟合集执行入口)已准备。本地已核验 623 张开发输入，等待共享 GPU 可用。
+
+[2026-12-10 MoGe-3 波动定位与 20 图对照](../../../results/part3-improvement/moge3_smoke20_20261210/README.md)已完成。一步在此批次平均耗时低约 29%，三步的重复像素波动在所有 20 张复现。
+
+[2026-12-10 固定步数验证入口](MOGE3_EXPERIMENT_PLAN_20261203.md#首轮执行入口2026-12-10)已实现，20 张开发图输入预检通过。NYU 497 已完成首图推理和复算，固定三步的像素一致性待诊断。[首图证据](../../../results/part3-improvement/moge3_smoke1_20261210/summary.json)
+
+[2026-12-03 后续实验方案](MOGE3_EXPERIMENT_PLAN_20261203.md)选定 MoGe-3 ViT-L 默认三步为主基线，比较固定步数和逐图早停，并以 MoGe-2 ViT-L 做外部参照。已固定开发集场景与首批 20 张名单；新方案目前处于设计阶段。
+
+[2026-12-02 强基线调研](SOTA_REVIEW_20261202.md)梳理了 UniDepthV2、Depth Pro 2 和 MoGe-3。后续候选是比较固定与自适应细化迭代，待开发集验证。
+
 状态：**Direction C 已完成 dev795 选参、消融、冻结及完整 test654 评价。** [诊断](../../../results/part3-diagnostics/README.md) → [11 月 19 日初试](../../../results/part3-improvement/dev795_edge_pilot_20261119/README.md) → [局部细化开发实验](../../../results/part3-improvement/dev795_local_edge_20261120/README.md) → [测试结果](../../../results/part3-improvement/test654_local_edge_20261120/README.md)。测试全图 AbsRel 降约 0.075%，边界带降约 0.425%，带外微增。[同焦点背景虚化](../application/README.md)已完成，视觉变化主要在局部边缘。
 
 ## 先回答什么问题

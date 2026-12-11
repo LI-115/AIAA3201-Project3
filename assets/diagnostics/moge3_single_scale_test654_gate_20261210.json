@@ -1,0 +1,24 @@
+{
+  "recorded_before_inference_utc": "2026-12-10T13:58:41.696123+00:00",
+  "frozen_calibration_sha256": "b2fac6a83af58ca9652303e018f33956c481fa286c51cee58b357abfb9d229e0",
+  "selected": "single_scale",
+  "selection": "confirm172 point estimates for whole and nonboundary AbsRel",
+  "test_runner_sha256": "aa98addc4f469d8745fcd44f474b8446b5fcdcf2c98b2a2c730b1ceb3abdd26c",
+  "inputs": 654,
+  "baseline": "MoGe-3 ViT-L fixed one refinement",
+  "parameter": {
+    "log_scale": 0.05428621900441719,
+    "scale": 1.0557867451445566,
+    "exponent": 1.0
+  },
+  "methods": [
+    "original",
+    "single_scale"
+  ],
+  "metrics": [
+    "abs_rel",
+    "nonboundary_abs_rel",
+    "boundary_abs_rel"
+  ],
+  "test_use": "One complete final paired evaluation; no test-driven parameter changes"
+}

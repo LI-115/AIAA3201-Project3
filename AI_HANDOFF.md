@@ -1,5 +1,45 @@
 # AI 迁移与接手文档
 
+2026-12-11 提交版入口为 `submission/project3-final` 的 [报告说明](reports/final/README.md)。按[本轮记录](worklogs/2026-12-11-final-report-submission-review.md)核对已编译报告、冻结测试和本地演示包。公开可见性和 Canvas 仍待。
+
+2026-12-11 [H+ 正无穷映射到 10 m 的补充评估](results/part3-improvement/depthpro2h_posinf10_20261211/README.md)可从已有原始预测复现，不需模型推理。原协议和补充分析分别归档。
+
+2026-12-11 [Depth Pro 2 H+ 外部对照](results/part3-improvement/depthpro2h_test654_20261211/README.md)完整导出，原始预测在个人 scratch，路径见本机上下文。5 张出现非有限预测，既定评价显式失败。接续先查看异常审计和已归档区间，保留两组 MoGe-3 原样。
+
+2026-12-11 [深度结果提交包](worklogs/2026-12-11-depth-results-submission-package.md)已生成并完成解压验收。本地从 `outputs/submission/depth_results.zip` 取包，提交时比对记录中的 SHA-256。Canvas 仍待提交。
+
+2026-12-11 [冻结校准效率](results/part3-improvement/moge3_calibration_efficiency_20261211/README.md)已实测并进入最终报告。保留 120 对计时。下一阶段整理演示包和提交材料。
+
+2026-12-10 [MoGe-3 同焦点虚化对照](results/application/moge3_calibration_blur_20261210/README.md)已进入最终报告。原图、两版渲染和哈希在本地输出。接续可直接打包演示素材。
+
+2026-12-10 [最终报告](reports/final/README.md)已引用冻结单倍率最终 test654 表。旧虚化图明确对应 UniDepthV2。接续查看报告的 Remaining checks，优先用已保存的 MoGe-3 拟合集深度做同焦点演示。
+
+2026-12-10 最新接续见 [MoGe-3 单倍率最终 test654](results/part3-improvement/moge3_single_scale_test654_20261210/README.md)。完整测试浮点已经下载及核验。下一阶段在最终报告引用新表和一次性冻结证据，原始基线与历史实验仍分别有出处。
+
+2026-12-10 接手看 [172 张确认结果与冻结参数](results/part3-improvement/moge3_calibration_confirm172_20261210/README.md)。单倍率在全图和带外点估计领先，两参数边界带点估计领先，配对区间跨零。保留冻结参数及固定一步基线。test654 未运行。
+
+2026-12-10 接续见 [固定一步五折校准结果](results/part3-improvement/moge3_fit623_calibration_20261210/README.md)。原始 623 张 FP32 深度已保存并核验；两参数通过拟合集筛选，五折系数只用于折外评价。若启动新阶段，需按当时用户指令决定是否固定最终参数并使用独立确认集。
+
+2026-12-10 接续见 [单调米制校准执行说明](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md#单调米制校准的拟合集实验)。先检查共享 GPU，再在个人 scratch 导出 623 张固定一步 FP32 深度，完成后执行分场景五折比较。原始、单倍率、两参数三组，保持确认集与测试集留出。
+
+2026-12-10 接续见 [固定一步的剩余误差诊断与校准设计](results/part3-improvement/moge3_fixed1_residuals_20261210/README.md)。全量 623 只有逐图指标，深度区间带符号分析只覆盖 20。若实施，先导出拟合图一步浮点预测，再做分场景标定对照。确认集及测试集仍留出。
+
+2026-12-10 [同图模型对照](results/part3-improvement/nyu_fit623_model_comparison_20261210/README.md)已完成。MoGe-3 固定一步在这批图优于 MoGe-2 和冻结 UniDepthV2。完整 MoGe-2 浮点预测见本机上下文，紧凑逐图证据已归档。接续从固定一步的剩余误差及拟合集分析开始。
+
+2026-12-10 固定一步为选定基线。[三步受益图分析](results/part3-improvement/moge3_fit623_characteristics_20261210/README.md)收录分场景交叉验证与同预算对照，仅用 623 张拟合图。RGB 是可复核的候选线索，未满足替换固定一步的条件。
+
+2026-12-10 见 [拟合集完整结果](results/part3-improvement/moge3_fit623_20261210/README.md)。第一步变化分数未通过候选筛选，当前固定一步作为效率对照。此候选结束于拟合集，172 张确认集与 test654 仍留出。
+
+2026-12-10 接续见 [拟合集执行入口](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md#623-张拟合集执行入口)。专用脚本已传到 scratch 子目录。等课程 A6000 释放显存后，用同一配置运行固定一步及三步，取回 623 条记录再分析。路径见本机上下文。
+
+2026-12-10 接续从 [MoGe-3 波动跟踪及 20 图实测](results/part3-improvement/moge3_smoke20_20261210/README.md)开始。保持固定一步作为关键对照。先用 623 张拟合集测三步相对一步的逐图收益和分数区分度，避免按这个 20 张小批次选阈值。三步局部像素波动作为质量结论的一部分保留。
+
+2026-12-10 已准备 [MoGe-3 固定步数入口](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md#首轮执行入口2026-12-10)。独立 CUDA 12.8 环境已就绪，首图 NYU 497 已实测并本地复算。固定 3 步重复和逐步导出超过像素容差。先定位该波动，再扩至 20 张。服务器安装位置见本机上下文。[首图证据](results/part3-improvement/moge3_smoke1_20261210/summary.json)
+
+2026-12-03 接续见 [MoGe-3 实验方案](docs/parts/part3-improvement/MOGE3_EXPERIMENT_PLAN_20261203.md)。下一项实施工作是在协调好的 Linux GPU 上用独立环境跑固定 1 步与 3 步，从名单第一张 NYU ID 497 开始，再扩展到 20 张，核验米制输出及时间差。开发集角色与停止规则已登记，172 张确认集须留到阈值选定后。新模型尚无本项目实测结果。
+
+2026-12-02 的最新调研见[强基线候选与实验设计](docs/parts/part3-improvement/SOTA_REVIEW_20261202.md)。如获确认，先验证一个前沿模型的 RGB-only 开发集输出与资源，再选择改进。
+
 最新接续（2026-11-20）：先看[最终报告初稿和复现入口](reports/final/README.md)。Part 3 在 [PR 13](https://github.com/LI-115/AIAA3201-Project3/pull/13) 供审阅。后续从双人校阅与打包继续。请保留冻结结果和带外略退化的结论。
 
 版本：2026-11-20。**Direction C 已冻结并完成 test654；全图和边界误差微降，带外微增。背景虚化已完成三个同焦点案例，待整合最终报告和提交材料。** 面向没有原聊天历史的新 AI。先读 [AGENTS.md](AGENTS.md)、[README](README.md)、[STATUS](STATUS.md)、[WORKLOG](WORKLOG.md)，再读任务对应 README。本文是项目背景与续做约束，不能代替当前人类请求；不要因旧计划自动启动昂贵运行、外发消息或公开仓库。

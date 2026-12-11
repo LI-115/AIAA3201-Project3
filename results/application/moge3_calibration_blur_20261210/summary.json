@@ -1,0 +1,142 @@
+{
+  "scope": "Three registered NYU development image pairs; RGB rendering only",
+  "data_sha256": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+  "freeze_sha256": "b2fac6a83af58ca9652303e018f33956c481fa286c51cee58b357abfb9d229e0",
+  "scale": 1.0557867451445566,
+  "rendering_settings": {
+    "date": "2026-11-20 Asia/Shanghai",
+    "split": "dev",
+    "focus_rule": "Median raw baseline depth in a 9 by 9 patch centered at the fixed (x,y) pixel. Use this one metric focus distance for both depth versions of the same image.",
+    "focus_patch_radius_px": 4,
+    "sharp_margin_m": 0.1,
+    "blur_ramp_width_m": 1.2,
+    "max_blur_sigma_px": 8.0,
+    "difference_color_max_dn": 16,
+    "display_change_threshold_dn": 2,
+    "cases": [
+      {
+        "index_matlab_one_based": 1426,
+        "label": "Dining room",
+        "focus_xy": [
+          140,
+          300
+        ],
+        "roi_xyxy": [
+          48,
+          209,
+          275,
+          375
+        ]
+      },
+      {
+        "index_matlab_one_based": 722,
+        "label": "Bathroom",
+        "focus_xy": [
+          414,
+          364
+        ],
+        "roi_xyxy": [
+          378,
+          186,
+          555,
+          367
+        ]
+      },
+      {
+        "index_matlab_one_based": 458,
+        "label": "Glass entrance",
+        "focus_xy": [
+          351,
+          382
+        ],
+        "roi_xyxy": [
+          270,
+          196,
+          477,
+          392
+        ]
+      }
+    ]
+  },
+  "panel_sha256": "ee02c5149fa97ca0a1683f4160cbc2f25dc66b855869b101151c714f5e5d675c",
+  "cases": [
+    {
+      "index_matlab_one_based": 1426,
+      "label": "Dining room",
+      "focus_xy": [
+        140,
+        300
+      ],
+      "roi_xyxy": [
+        48,
+        209,
+        275,
+        375
+      ],
+      "split": "confirm172",
+      "depth_sha256": "fa7f7505e6dd9a47e5a20e4e5285697272b4250c38ac74113a0a4c564a512dce",
+      "files_sha256": {
+        "nyu_1426_rgb.png": "907db3ae79cb8d324dc24b2a39cca9a141b0b7975b8d2c9caa7b8688a1d840d4",
+        "nyu_1426_original_blur.png": "37d570f1b394a52415d7398542429e9d09437b8098482e81a8c793a367373c17",
+        "nyu_1426_calibrated_blur.png": "6f21ec19b51df2329d4942c663db030488b43ae63acfd44f5ea0e2a37352d343"
+      },
+      "shared_focus_m": 1.831905484199524,
+      "changed_fraction": 0.24588541666666666,
+      "crop_changed_fraction": 0.2636802717477841,
+      "mean_absolute_rgb_dn": 1.0622938368055554,
+      "max_absolute_rgb_dn": 24
+    },
+    {
+      "index_matlab_one_based": 722,
+      "label": "Bathroom",
+      "focus_xy": [
+        414,
+        364
+      ],
+      "roi_xyxy": [
+        378,
+        186,
+        555,
+        367
+      ],
+      "split": "fit623",
+      "depth_sha256": "d9b7dfb043d458c03e3078c2d00b63b65b8a1d4256bb65c47914619a99b02cd7",
+      "files_sha256": {
+        "nyu_0722_rgb.png": "79c35a52f32e6557b8a587b1e950bfd378ddfb3f6ff0608d5650c807f5779397",
+        "nyu_0722_original_blur.png": "20c511de7894bbf4a6e52126c8a2907c76f1f27c054b65f4a9fe2d779bd9cb79",
+        "nyu_0722_calibrated_blur.png": "23bc2a08203605b6a52c315fc11e5c5805ccfdd23926533c9d3074dc314a8ac1"
+      },
+      "shared_focus_m": 2.0878677368164062,
+      "changed_fraction": 0.1788671875,
+      "crop_changed_fraction": 0.26397602771795114,
+      "mean_absolute_rgb_dn": 0.6244835069444444,
+      "max_absolute_rgb_dn": 24
+    },
+    {
+      "index_matlab_one_based": 458,
+      "label": "Glass entrance",
+      "focus_xy": [
+        351,
+        382
+      ],
+      "roi_xyxy": [
+        270,
+        196,
+        477,
+        392
+      ],
+      "split": "confirm172",
+      "depth_sha256": "eff0f9e5358a8e65e4e489347e0e6ed1016cac637d5f825834cc5d2b680e0b21",
+      "files_sha256": {
+        "nyu_0458_rgb.png": "a0d7658d4d36ef1bba0112477e2b85cec87a3d2b98d97dcf040057c9c0143baa",
+        "nyu_0458_original_blur.png": "0676e8fc72a9acb6358ca520f3b0363693e79c0461cedc07bd6c928882783c53",
+        "nyu_0458_calibrated_blur.png": "7bf970ba00cfadce7535218e6ba6725f9015c5423f3671d28be11f1afe9d6097"
+      },
+      "shared_focus_m": 1.7378164529800415,
+      "changed_fraction": 0.27844075520833333,
+      "crop_changed_fraction": 0.38684314305432316,
+      "mean_absolute_rgb_dn": 1.1546202256944444,
+      "max_absolute_rgb_dn": 28
+    }
+  ]
+}

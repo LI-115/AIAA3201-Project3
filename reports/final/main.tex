@@ -6,30 +6,30 @@
 \def\confName{AIAA3201}\def\confYear{2026}
 \newcommand{\diagdir}{../../results/part3-diagnostics/dev795_20261115}
 \newcommand{\viddir}{../../results/video-comparison70}
-\title{Where Does Edge Refinement Help Monocular Depth?\\A Controlled Study with Stereo and Video Baselines}
+\title{Metric Depth Calibration with a Frozen Monocular Model\\A Controlled Study with Stereo and Video Baselines}
 \author{KamSeng LEI\\50024680\and Zixiang Zeng\\50026535}
 \begin{document}
 \maketitle
 \begin{abstract}
-A depth map can capture the layout of a room and still blur the outline of a chair. We ask whether RGB guidance at depth discontinuities improves a frozen monocular estimator, and whether the difference carries through to background blur. On 795 NYU Depth V2 development images, a ground-truth discontinuity band accounts for 15\% of valid pixels and 20\% of baseline absolute relative error. We use this diagnosis to design a filter that modifies only the neighborhoods of jumps in predicted depth. On 654 held-out images, the selected filter reduces boundary-band AbsRel by 0.425\% relative to UniDepthV2 and whole-image AbsRel by 0.075\%. Error outside the band rises slightly. Matched-focus renderings show small differences around silhouettes and persistent color bleeding at thin leaves. Complementary experiments measure the coverage of calibrated stereo and compare independent and joint video predictions on the same 70-frame clip.
-\url{https://github.com/LI-115/AIAA3201-Project3}
+We study stereo geometry, monocular metric depth and relative video depth, then evaluate one lightweight improvement for indoor metric prediction. On the same 623 NYU Depth V2 fitting images, MoGe-3 ViT-L with one refinement step gives lower whole-image and boundary-band error than UniDepthV2 ViT-S and MoGe-2 ViT-L. We fit a global multiplier and a two-parameter monotonic mapping on these images and freeze both before evaluating 172 images from separate capture scenes. The multiplier gives the lower whole-image and outside-band mean errors on this confirmation set. On all 654 official test images, the frozen multiplier reduces AbsRel from 0.091172 to 0.078231, a 14.19\% reduction. Outside-band and boundary-band AbsRel drop by 15.85\% and 7.14\%. We also measure calibrated stereo coverage, compare frame-wise and video depth on the same 70-frame clip, and demonstrate a matched-focus blur application.
+\url{https://github.com/LI-115/AIAA3201-Project3/tree/submission/project3-final}
 \end{abstract}
 
 \section{Introduction}
 A background-blur effect makes a depth error easy to interpret. If a chair back in front of a distant wall is assigned the wall's depth, the blur spreads onto the chair. Conversely, a depth estimate can be wrong across a flat wall while producing plausible blur everywhere behind the chair. An evaluation of the depth estimator and an evaluation of its downstream effect therefore answer different questions.
 
-We study this distinction using three sources of evidence (Fig.~\ref{fig:flow}). A rectified stereo pair gives a geometric depth estimate where correspondence succeeds. An RGB-only metric model supplies a dense estimate of distance on indoor images. Finally, a short roller-coaster clip exposes temporal changes that are invisible in a single image. Only the indoor data supply both metric supervision and the monocular predictions used to develop the refinement.
+We study this distinction using three sources of evidence (Fig.~\ref{fig:flow}). A rectified stereo pair gives a geometric depth estimate where correspondence succeeds. An RGB-only metric model supplies a dense estimate of distance on indoor images. Finally, a short roller-coaster clip exposes temporal changes that are invisible in a single image. Only the indoor data supply both metric supervision and the monocular predictions used to develop and select the calibration.
 
-Our main experiment distinguishes three possible sources of a gain: smoothing in general, information supplied by luminance, and the choice of where to allow changes. We compare a frozen predictor with two filters that modify exactly the same pixels. We select the modification region using development data, lock its definition, and report all three outputs on the test split. Last, we hold the rendering parameters fixed to inspect whether improved errors near depth jumps have an observable application consequence.
+Our Part 3 experiment asks whether a fixed global scale can correct the residual metric bias of a strong monocular model. A scene-disjoint development split separates fitting and method selection. We run the official test set after the deployment rule is locked and report region-specific effects with the same support for both methods. A separate matched-focus blur demonstration illustrates how depth affects rendered transitions.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1cm,y=.82cm,font=\small,box/.style={rounded corners=2pt,draw=black!45,align=center,minimum width=2.23cm,minimum height=.68cm,fill=blue!4},arr/.style={-{Stealth[length=1.5mm]},draw=black!70}]
 \foreach \y/\a/\b in {2/{Stereo pair}/{Disparity},1/{NYU RGB}/{Metric depth},0/{Video frames}/{Relative depth}}{\node[box] (a\y) at (0,\y){\a};\node[box] (b\y) at (3,\y){\b};\draw[arr](a\y)--(b\y);}
-\node[box,fill=orange!10] (c) at (1.5,-1.3){Local refinement $\to$ matched-focus blur};
+\node[box,fill=orange!10] (c) at (1.5,-1.3){Frozen calibration and blur demo};
 \draw[arr] (b1.east) -- ++(.25,0) |- (c.east);
 \end{tikzpicture}
-\caption{Three depth experiments. Only the NYU branch feeds the refinement and application. Stereo measures correspondence accuracy and coverage. Video compares temporal appearance.}\label{fig:flow}
+\caption{Three depth experiments. The NYU branch supplies the calibration experiment and the separate application demonstration. Stereo measures correspondence accuracy and coverage. Video compares temporal appearance.}\label{fig:flow}
 \end{figure}
 
 \section{Related work}
@@ -37,9 +37,9 @@ Hirschm\"uller aggregates stereo matching costs along paths, imposing a penalty 
 
 Dense Prediction Transformers use features at multiple scales to recover spatial detail in dense outputs~\cite{dpt}. Depth Anything and its successor exploit large quantities of unlabeled imagery to learn useful monocular depth representations~\cite{da,dav2}. In our video comparison we use the Small relative-depth checkpoint. Its display can separate foreground rails from sky, although the colors do not specify distances in meters.
 
-UniDepth and UniDepthV2 target metric reconstruction from monocular inputs across cameras~\cite{uni,univ2}. UniDepthV2 includes an edge-guided training loss. Our experiment asks whether an inexpensive operation on its frozen output can improve residual edge errors. Depth Pro also emphasizes sharp high-resolution metric predictions~\cite{depthpro}. Here we keep the model and output size fixed so that a model replacement cannot explain a difference.
+UniDepth and UniDepthV2 target metric reconstruction from monocular inputs across cameras~\cite{uni,univ2}. UniDepthV2 includes an edge-guided training loss. Depth Pro also emphasizes sharp high-resolution metric predictions~\cite{depthpro}. MoGe-2 predicts metric geometry from a single image, while MoGe-3 adds iterative sparse volumetric refinement~\cite{moge2,moge3}. We select a baseline under the course protocol, then keep its weights, inference settings and output size fixed for calibration.
 
-For video, RAFT estimates optical flow between frames~\cite{raft}, offering one way to align depth estimates before comparing or combining them. Video Depth Anything (VDA) instead incorporates temporal processing into a depth model~\cite{vda}. We evaluate the authors' offline model and preserve its windowing. For the static-image intervention, the scalar guided filter of He et al.~\cite{guided} provides a useful control: making its guide constant removes luminance information while preserving its averaging operations.
+RGB-D SLAM benchmarks evaluate trajectory and geometry with aligned reference data~\cite{tum}. For video, RAFT estimates optical flow between frames~\cite{raft}, offering one way to align depth estimates before comparing or combining them. Video Depth Anything (VDA) instead incorporates temporal processing into a depth model~\cite{vda}. We evaluate the authors' offline model and preserve its windowing. For the static-image intervention, the scalar guided filter of He et al.~\cite{guided} provides a useful control: making its guide constant removes luminance information while preserving its averaging operations.
 
 \section{Methods and evaluation}
 \subsection{Stereo geometry and coverage}
@@ -61,7 +61,7 @@ The matcher uses a $5\times5$ block and a scene-specific search range from calib
 \end{figure*}
 
 \subsection{Metric monocular baseline}
-We use the official RGB-only inference entry point of UniDepthV2 ViT-S on NYU Depth V2~\cite{nyu}. The 795 official training indices serve as our development set and the 654 official test indices as held-out evaluation. MATLAB indices are converted to zero-based indices exactly once. We use filled depth in meters and predictions at $480\times640$. We reject a prediction containing nonfinite values, clip predicted depth to $[0.001,10]$ m, then evaluate the half-open crop of rows $[45,471)$ and columns $[41,601)$ on valid reference depths in the same range. No ground-truth scale fit is applied.
+We use the official RGB-only inference entry point of UniDepthV2 ViT-S on NYU Depth V2~\cite{nyu}. The 795 official training indices serve as our development set and the 654 official test indices as held-out evaluation. MATLAB indices are converted to zero-based indices exactly once. We use filled depth in meters and predictions at $480\times640$. We reject a prediction containing nonfinite values, clip predicted depth to $[0.001,10]$ m, then evaluate the half-open crop of rows $[45,471)$ and columns $[41,601)$ on valid reference depths in the same range. Evaluation uses no ground-truth alignment. Part 3 applies one development-fitted multiplier to every test prediction.
 
 For a valid pixel with prediction $p$ and reference $g$, AbsRel averages $|p-g|/g$. RMSE takes the square root of the mean squared error in meters squared. The threshold metric $\delta_1$ measures the fraction with $\max(p/g,g/p)<1.25$. We calculate all three scores per image before averaging across images. In particular, a large error on a close object can strongly influence AbsRel while a large error in meters on a distant object can dominate RMSE. We save the original float predictions and recompute the scores from those arrays independently of inference.
 
@@ -87,7 +87,7 @@ StereoSGBM achieves a scene-equal MAE of 1.9743 px at 75.98\% coverage. The mean
 Development &795&0.117945&0.430373&88.42\%\\
 Test &654&0.114540&0.398839&89.23\%\\\bottomrule\end{tabular}
 \end{table}
-On NYU the frozen baseline yields 0.114540 test AbsRel (Table~\ref{tab:base}). Independent recomputation from the full floating-point arrays reproduces the archived per-image metrics. No model training or adjustment on the test images was required. We then use only development predictions to locate systematic weaknesses and define our intervention.
+On NYU the frozen baseline yields 0.114540 test AbsRel (Table~\ref{tab:base}). Independent recomputation from the full floating-point arrays reproduces the archived per-image metrics. No model training or adjustment on the test images was required. The archived development predictions support the initial error diagnosis.
 
 
 
@@ -103,81 +103,91 @@ Distance also matters. Among images containing each reference range, mean condit
 
 Figure~\ref{fig:cases} separates two failure types. The bathroom has band AbsRel 0.52212 and outside-band error 0.09797. Its door and counter junctions make it a reasonable case for local refinement. The entrance has the highest whole-image development AbsRel (0.93796), with broad disagreements around the bright exterior. A local boundary filter has no means to correct the center of a uniformly misestimated surface. The RGB and filled reference alone cannot identify the physical depth behind reflective glass with certainty.
 
-\section{Local luminance-guided refinement}
-\begin{table}[t]\centering
-\caption{Development selection for guided refinement. Coverage refers to the predicted modification mask over valid pixels.}\label{tab:dev}
-\begin{tabular}{rrrrr}\toprule $\tau$ (m)& Mask & AbsRel & In band & Outside\\\midrule
-0.05&11.41\%&0.117825&0.145321&0.113026\\
-0.10&7.30\%&0.117828&0.145333&0.113028\\
-0.20&4.44\%&0.117836&0.145380&0.113031\\\bottomrule\end{tabular}
-\end{table}
-\begin{table*}[t]\centering
-\caption{Frozen ablation on all 654 NYU test images. All variants use the same RGB inputs, original float predictions, crop and valid pixels. Bold marks the best value within a column.}\label{tab:test}
-\begin{tabular}{lrrrrr}\toprule
-Method & Whole AbsRel $\downarrow$ & Band AbsRel $\downarrow$ & Outside AbsRel $\downarrow$ & RMSE (m) $\downarrow$ & $\delta_1$ (\%) $\uparrow$\\\midrule
-Original UniDepthV2 &0.114540&0.145370&\textbf{0.109424}&0.398839&89.2293\\
-Local unguided &0.114561&0.145465&0.109448&\textbf{0.396875}&89.2087\\
-Local luminance-guided &\textbf{0.114454}&\textbf{0.144753}&0.109435&0.397073&\textbf{89.2385}\\\bottomrule
-\end{tabular}
-\end{table*}
+\section{Part 3: Metric scale calibration}
+\label{sec:calibration}
+\subsection{Why MoGe-3 with one refinement step?}
+We evaluated MoGe-3~\cite{moge3} as a recent open model for fine-detail monocular geometry. We split the 795 NYU development images by capture scene into 623 fitting images from 200 scenes and 172 confirmation images from 49 disjoint scenes. Under the same course protocol on the 623 images, whole-image and band AbsRel were 0.113902 and 0.142831 for UniDepthV2 ViT-S, 0.104020 and 0.132561 for MoGe-2 ViT-L, and 0.095378 and 0.124396 for MoGe-3 ViT-L with one refinement step. MoGe-3 led this three-model comparison. This ranking applies to our development split and evaluation protocol.
 
-\subsection{From diagnostic band to deployable mask}
-The reference band diagnoses errors but would be unavailable at deployment. Instead, we mark both endpoints of adjacent horizontal or vertical jumps in the original prediction $D$ of at least $\tau$ meters. We expand the marked set by three pixels in a square neighborhood to obtain mask $M$. We form luminance $I=0.299R+0.587G+0.114B$ from unit-range RGB.
+Three fixed steps raised MoGe-3 whole-image AbsRel to 0.095738. Ranking images by their first-step change also yielded higher boundary-band error than matched-budget random allocation at all three tested thresholds. We therefore use a fixed one-step inference setting for both sides of the calibration comparison.
 
-A scalar guided filter~\cite{guided} fits a local linear map from $I$ to $D$. In each radius-three window $k$ the slope is $a_k=\mathrm{cov}_k(I,D)/(\mathrm{var}_k(I)+0.0025)$ and the intercept is $b_k=\overline D_k-a_k\overline I_k$. Averaging the overlapping coefficient estimates yields $Q_i=\overline a_i I_i+\overline b_i$. Reflect padding handles the image boundary. We blend the original and filtered depths,
+On the fitting set, 80.11\% of whole-image AbsRel comes from outside the reference band. In a diagnostic subset of 20 images, 16 have a median reference-to-prediction depth ratio above one. This motivates a global scale correction. Inspired by the course's global-scale calibration direction, we use the residual errors of one-step MoGe-3 to motivate and evaluate a correction to its predicted depth. We select the backbone and refinement setting, compare two calibration functions on scene-disjoint development data, and measure the effect of the selected correction on held-out images. The published architecture and pretrained weights remain fixed.
+
+\subsection{Fit, freeze and choose}
+Let $C$ clip to $[0.001,10]$ m and $x=C(D)/(1\,\mathrm{m})$ for original prediction $D$. The candidate mapping is
 \begin{equation}
- D'_i = D_i + 0.5\,M_i(Q_i-D_i).
+\widehat D=C\bigl(a x^b\cdot 1\,\mathrm{m}\bigr).
 \end{equation}
-The unguided control uses a constant guide, giving two box averages with the same support, blend and mask. Thus, any difference between these two variants comes from the guide. Filter candidates are computed over the full frame even though only masked outputs change.
+For the single multiplier, $b=1$. We fit $a\in[0.5,2]$ and, for the monotonic alternative, $b\in[0.5,1.5]$. The objective is image-equal AbsRel, estimated for fitting with up to 4,096 deterministic valid pixels per image. Validation and testing evaluate every valid pixel. Five-fold fitting-set verification holds capture scenes together. The two-parameter model yields lower mean AbsRel than the multiplier on those folds (0.079673 versus 0.081819).
 
-\begin{figure*}[t]\centering
-\includegraphics[width=.81\linewidth]{figures/nyu_1426_comparison.png}
-\caption{Matched-focus blur for the dining scene (NYU 1426, focus 1.866 m). Inspect the chair back where it crosses the background. The top row gives context, and the lower panels isolate the same crop and display its difference. A depth change can alter the blend locally without changing the room's overall appearance.}\label{fig:chair}
+We refit both candidates using all 623 fitting images. Before running the 172 confirmation images, we freeze the multiplier $a=1.0557867451445566$ and the two-parameter values $(a,b)=(1.100430887,0.951630734)$, along with the image manifest, prediction hashes, code and evaluation settings. Confirmation uses those values directly. Both candidates improve all three confirmation means over the original output. The single multiplier leads in the two metrics we prioritize, whole-image and outside-band AbsRel (Table~\ref{tab:confirmcal}). The power curve leads slightly within the band. Scene-resampled pairwise intervals between the calibrated variants include zero for all three regions. We select the simpler multiplier on this confirmation evidence and register it as the only calibrated variant for test654. The test predictions are never used to fit an image-specific or global scale.
+
+\begin{table}[t]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{Scene-disjoint confirmation on 172 NYU images. All columns report AbsRel.}\label{tab:confirmcal}
+\begin{tabular}{lrrr}\toprule
+Method & Whole & Outside & Band\\\midrule
+Original one step & 0.098315 & 0.091546 & 0.129160\\
+Single multiplier & \textbf{0.088750} & \textbf{0.081354} & 0.123444\\
+Monotonic power & 0.089032 & 0.081900 & \textbf{0.122822}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\setlength{\tabcolsep}{4pt}
+\caption{Final test654. Each row uses the same 654 original depth maps and evaluation support. All columns report AbsRel.}\label{tab:finalcal}
+\begin{tabular}{lrrr}\toprule
+Method & Whole & Outside & Band\\\midrule
+Original one step & 0.091172 & 0.085936 & 0.122171\\
+Frozen multiplier & \textbf{0.078231} & \textbf{0.072311} & \textbf{0.113452}\\
+Relative reduction & 14.19\% & 15.85\% & 7.14\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.70\linewidth]{figures/moge3_calibration_fit_cases.png}
+\caption{Three difficult fitting-set images. We select the highest raw AbsRel cases in distinct scene types and show RGB, filled ground truth, original depth and the frozen multiplier. Depth uses a common metric scale. The correction improves the living room and bathroom examples, while the reception-room AbsRel rises from 0.582 to 0.612.}
+\label{fig:calibcases}
 \end{figure*}
 
-\subsection{Choosing the mask on development data}
-A pilot applied the same guided filter everywhere. Whole-image AbsRel fell from 0.117945 to 0.117835, but outside-band error increased from 0.113038 to 0.113041. That failed our development criterion and motivated restricting updates to predicted jumps. For the local version we require lower whole-image AbsRel than the original, lower band error than both original and unguided, and no increase outside the band. We compare three thresholds under this rule (Table~\ref{tab:dev}).
+\subsection{Final test results}
+We generated one set of raw MoGe-3 one-step depth maps for all 654 official test images (215 capture scenes). We scored each map before and after applying the development-fitted multiplier, with the same output size, crop, depth limits and valid reference pixels. The 14.19\% relative reduction is the decrease from 0.091172 to 0.078231 divided by the uncalibrated MoGe-3 mean, using unrounded image-equal means (Table~\ref{tab:finalcal}). This paired comparison isolates the effect of calibration from the earlier choice of backbone and refinement step.
 
+Whole-image AbsRel improves in 429 images, with 435 improvements in each region-specific metric. Across 2,000 paired scene resamples, the 95\% intervals for calibrated minus original AbsRel are $[-0.01683,-0.00885]$ for the whole image, $[-0.01765,-0.00941]$ outside the band and $[-0.01201,-0.00533]$ inside. RMSE drops from 0.352079 to 0.321332 m, while $\delta_1$ rises from 93.79\% to 95.06\%. We verified all 654 original float hashes and independently recomputed the scores from the downloaded arrays. The multiplier preserves depth order prior to clipping, so lower boundary-band error measures better distance estimates in that region. Edge sharpness would require a separate metric. Figure~\ref{fig:calibcases} shows difficult fitting cases that remain after calibration.
 
-All three thresholds pass on development. The prespecified tie-breaking procedure first minimizes unrounded whole-image AbsRel, selecting 0.05 m. This mask covers 53.26\% of the GT band's pixels and 4.27\% outside it on development. This mismatch explains why restricting changes does not guarantee preservation of the entire evaluation region outside the band. We freeze code, threshold and evaluation inputs before opening the test predictions for this comparison.
-
-
-\begin{figure*}[t]\centering
-\includegraphics[width=.81\linewidth]{figures/nyu_0458_comparison.png}
-\caption{Glass entrance (NYU 458, focus 1.850 m). Some plant and frame pixels change in the refined rendering. Thin leaves still exhibit spill, and neither rendering resolves the broad depth disagreement in Fig.~\ref{fig:cases}. The difference visualization magnifies small RGB changes.}\label{fig:glass}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.82\linewidth]{figures/moge3_calibration_blur_development.png}
+\caption{Matched-focus background blur on three registered NYU development images. Rows show the dining room (1426), bathroom (722) and glass entrance (458). The RGB cross marks the focus pixel, and the box defines the identical crops at right. Each row shares its listed focus distance across both renderings. Only the metric depth passed to the renderer changes.}
+\label{fig:calblur}
 \end{figure*}
-
-\subsection{Frozen test ablation}
-On held-out images, guidance improves band AbsRel from 0.145370 to 0.144753 and whole-image AbsRel from 0.114540 to 0.114454 (Table~\ref{tab:test}). These are relative reductions of 0.425\% and 0.075\%. Across images, 414 improve and 240 worsen. The unguided control increases mean band error, despite using precisely the same modification mask. This comparison supports a contribution from luminance information at the chosen locations.
-
-Two trade-offs qualify this finding. First, outside-band AbsRel increases by 0.00001078, so the development condition of preserving that mean does not carry over exactly. Second, unguided smoothing has the lowest RMSE, although guided refinement has the lowest AbsRel. The metrics weight errors differently, and there is no single winner on all criteria. The mask covers only 10.21\% of valid test pixels on average. We report the effect sizes as measured, without a significance or cross-dataset generalization claim.
 
 \section{Depth-aware background blur}
-We render three fixed development images twice. For each image we choose a focus pixel and take the median original depth in its $9\times9$ patch as the shared focus plane. We retain original RGB up to 0.10 m behind focus. Over the next 1.20 m, a smoothstep weight transitions to a Gaussian-blurred copy of the same RGB ($\sigma=8$ pixels). Each pair uses the same RGB, focus plane, blurred image, transition and crop. Only the depth that sets the per-pixel blending weight changes. No reference depth enters the renderer.
+Figure~\ref{fig:calblur} uses the same three cases and focus pixels as our earlier guided-filter pilot~\cite{guided}. It replaces that pilot's depth inputs with saved MoGe-3 fixed-step-one predictions and their frozen single-scale calibration. Each image uses the median original depth in a $9\times9$ focus patch for both renderings. Pixels up to 0.10 m behind that plane retain the RGB image. A smoothstep over the next 1.20 m blends into a shared Gaussian-blurred copy of the same image ($\sigma=8$ pixels). The two renders also share input RGB, crop and display settings. Ground-truth depths play no role in the application.
 
+With a fixed focus plane, the multiplier can move depths farther into the blur transition. The dining chair and bathroom doorframe remain recognizable in both versions. Around the bathroom counter and glass entrance, some pixels receive stronger blur after scaling. Several thin leaves continue to show mixed foreground and background colors, a consequence consistent with blending a globally preblurred image.
 
-The dining chair provides a useful check on the application (Fig.~\ref{fig:chair}). A foreground chair should remain sharp against a blurred room, and the two outputs agree on this broad separation. Changes concentrate along the upper chair contour. In the bathroom, even the door-to-counter junction changes little in the two full renderings. Large reference-band error alone does not predict a large blur difference. For example, two depths beyond the far end of the transition receive the same blur weight.
-
-
-To describe the size of the change, we count pixels with an absolute difference of at least two 8-bit levels in any RGB channel. The percentages are 0.925\% in the dining scene, 0.396\% in the bathroom and 2.042\% at the glass entrance. In the selected crops the respective values are 2.757\%, 0.709\% and 5.272\%. These percentages measure how much the two saved images differ. They cannot rank perceptual quality or give the fraction of depth errors corrected. Figure~\ref{fig:glass} illustrates a limitation of the renderer itself: a preblurred RGB pixel can already mix foreground and background colors, so changing the depth weight alone cannot fully remove a halo.
+A change threshold of two 8-bit levels in any channel identifies 24.59\%, 17.89\% and 27.84\% of full-frame pixels in the dining room, bathroom and glass entrance, respectively. The corresponding crop fractions are 26.37\%, 26.40\% and 38.68\%. The fractions quantify changes between the two renderings. Perceptual quality would require an application reference or a separate viewing study.
 
 \section{Cost, limitations and conclusion}
 \begin{table}[t]\centering
-\caption{Observed RTX A6000 cost. Time is ms per NYU image or amortized ms per real video frame. Memory is peak allocated GPU memory in GiB.}\label{tab:perf}
+\setlength{\tabcolsep}{4pt}\caption{Observed RTX A6000 cost. Time is ms per NYU image or amortized ms per real video frame. Memory is peak allocated GPU memory in GiB. The MoGe-3 dimensions are the supplied RGB size. Level 9 uses 3,600 tokens.}\label{tab:perf}
 \begin{tabular}{lrrr}\toprule
-Model & Network input & ms & GiB\\\midrule
+Model & Input / setting & ms & GiB\\\midrule
 UniDepthV2-S & $490\times644$ & 33.73 & 0.475\\
 DAV2-S & $518\times924$ & 72.97 & 0.404\\
-VDA-S & $32\times518\times924$ & 93.83 & 7.826\\\bottomrule
+VDA-S & $32\times518\times924$ & 93.83 & 7.826\\\midrule
+MoGe-3, one step & $480\times640$, level 9 & 443.00 & 2.485\\
+One step + scale & $480\times640$, level 9 & 440.05 & 2.485\\\bottomrule
 \end{tabular}
 \end{table}
-The metric model uses FP32 weights with official FP16 autocast. DAV2 uses FP32 and VDA uses FP16 autocast with FP32 weights. Video timing covers synchronized high-level inference including preprocessing, transfer and output resizing after one warmup, excluding file I/O and saving. VDA time includes window assembly and is amortized over real frames. The machine was shared, and these timings do not establish a controlled architecture speed ranking. On an arm64 Mac CPU, StereoSGBM matching alone takes 25.85 ms per scene on average. Local refinement adds a median 19.83 ms per test image on that CPU, versus 10.08 ms for unguided filtering. The CPU figures and GPU inference were measured on separate systems.
+UniDepthV2 uses FP32 weights with official FP16 autocast. DAV2 uses FP32 and VDA uses FP16 autocast with FP32 weights. Video timing covers synchronized high-level inference including preprocessing, transfer and output resizing after one warmup, excluding file I/O and saving. VDA time includes window assembly and is amortized over real frames. Precision and timing scope differ across models, and the GPU is shared. StereoSGBM matching alone averages 25.85 ms per scene on an arm64 Mac CPU.
 
-Three limitations point to different next experiments. At glass entrances, a reference discontinuity may reflect how missing sensor depth was filled. Inspecting paired raw and filled supervision on development images could separate annotation disagreement from a systematic model error. At thin, low-contrast contours, a mask derived only from the original prediction can miss the object entirely. Measuring mask recall on annotated thin objects would test that limitation directly. Finally, our renderer can bleed colors across even a correctly localized silhouette. A foreground-aware blur kernel could be evaluated against the present renderer while holding its depth map fixed.
+{\interlinepenalty=10000 We paired both MoGe-3 variants on 20 development images in FP32, with one warmup per variant and six timed pairs per image in alternating order. Synchronized time includes preprocessing, transfers and inference. Median times were 437.53 and 438.04 ms. The paired mean change was $-2.96$ ms (95\% image-resampled interval $[-9.75,+0.57]$ ms). This measurement does not resolve an end-to-end increase. Both modes peaked at 2.485 GiB allocated. A separate CUDA-event test with GPU-resident depth measured 34.49 $\mu$s median and 1.25 MiB for the calibration operation.\par}
 
-This study finds a small, reproducible boundary improvement from RGB guidance under a matched-mask control. On an individual image, a lower boundary error can coincide with little visible change in the rendering. The outside-band regression, ordinary smoothing's advantage on RMSE, and nearly identical full-frame renderings set concrete limits on what the mean gain implies. For an application that depends on silhouettes, local comparisons at a fixed focus plane provide evidence that complements a whole-image depth score.
+The selected scale improves all three test AbsRel means under the NYU protocol. Reflective glass and filled-depth transitions remain difficult. A next step is to estimate an image-specific scale from RGB and predicted depth, then test on new held-out scenes whether it improves over the global multiplier. For background blur, a foreground-aware renderer could address color spill with the depth held fixed.
 
-\clearpage
+\newpage
 \begin{thebibliography}{99}\small
 \bibitem{sgm} H. Hirschm\"uller. Stereo processing by semiglobal matching and mutual information. IEEE TPAMI, 2008.
 \bibitem{kitti} A. Geiger, P. Lenz, and R. Urtasun. Are we ready for autonomous driving? The KITTI vision benchmark suite. CVPR, 2012.
@@ -191,6 +201,9 @@ This study finds a small, reproducible boundary improvement from RGB guidance un
 \bibitem{raft} Z. Teed and J. Deng. RAFT: Recurrent all-pairs field transforms for optical flow. ECCV, 2020.
 \bibitem{vda} S. Chen et al. Video Depth Anything: Consistent depth estimation for super-long videos. CVPR, 2025. Code, clip and checkpoint: \url{https://github.com/DepthAnything/Video-Depth-Anything}.
 \bibitem{guided} K. He, J. Sun, and X. Tang. Guided image filtering. ECCV, 2010.
+\bibitem{moge2} R. Wang et al. MoGe-2: Accurate monocular geometry with metric scale and sharp details. NeurIPS, 2025. \url{https://arxiv.org/abs/2507.02546}.
+\bibitem{moge3} L. Kong et al. MoGe-3: Fine-detail monocular geometry estimation with self-guided sparse volumetric refinement. arXiv:2607.17967, 2026. \url{https://arxiv.org/abs/2607.17967}.
+\bibitem{tum} J. Sturm et al. A benchmark for the evaluation of RGB-D SLAM systems. IROS, 2012.
 \bibitem{nyu} N. Silberman, D. Hoiem, P. Kohli, and R. Fergus. Indoor segmentation and support inference from RGBD images. ECCV, 2012.
 \end{thebibliography}
 \end{document}

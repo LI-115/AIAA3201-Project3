@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "source": "aa389cbb0b74341664ed663a0966c859905cd6c0",
+    "source_file_hashes": {
+      "src/depth_pro_2/__init__.py": "ba4a7dd8d6fcfe3d32260f1d55d411fccce98ed5b2c713f924d75c83e56e981b",
+      "src/depth_pro_2/cli.py": "17f95a3f21ed94379e51a121dbcd9b99416f62e2a7b1d321947b4c0a5bbf5751",
+      "src/depth_pro_2/model.py": "0c97c9731679814a5c7150bf358ec41e33358339800152a9f6bff0a2786098cd",
+      "src/depth_pro_2/network/__init__.py": "8ca8ed7f11eb9ee6d627843d7e4610d0d679c7ecccc6a0e426645e6040982eba",
+      "src/depth_pro_2/network/decoder.py": "0fa27e03db7cdb8721a0131e0cebe1d6c6971af83b1f90c575a6fecd9bfc0dda",
+      "src/depth_pro_2/network/encoder.py": "c4b467b484d12c988422d2e5d8e25bf445c8c332657735030fed16736c93a2b6",
+      "src/depth_pro_2/network/fov.py": "fab6732b293403f7eadff32710bf14311dd957513042eaaac73b915d49d19dfb",
+      "src/depth_pro_2/streaming.py": "f6feb102911221161fbf15576c983b7bc07449e9a3a620e3f7f4c32d602415c2",
+      "src/depth_pro_2/utils.py": "eb459fd736e9e8a9287985b3d33ccca9e18d126ab2b5eb27c41d37a6dd1be19b"
+    },
+    "depth_weights": "cfc532336019abd2128b04be2c2967175522e46de69222ef72b87c6675ee3b17",
+    "focal_weights": "8f567d1c97ff916137288668f6bd306ce2094da2e2b852b0e4539dbb139c8c86",
+    "config": "8714dd43218f8f850e19334ca80494bef619d2abecead783c854e045f27cc8b6",
+    "runner": "6e2777b6b27f8fb00b5a419db8cf227417232e2bbaaaeb9717fa2faac03e4249",
+    "data": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+    "splits": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "inference": "DepthPro2.infer single 480x640 RGB, estimated focal length, BF16 autocast",
+    "gpu": "NVIDIA RTX A6000",
+    "cuda": "12.8",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "timm": "1.0.27",
+      "huggingface-hub": "2.6.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "ids": [
+    497
+  ],
+  "metrics": {
+    "abs_rel": 0.09100293366228436,
+    "rmse_m": 0.18101299170873528,
+    "delta1": 0.9694500335345406,
+    "boundary_abs_rel": 0.12640239661609226,
+    "nonboundary_abs_rel": 0.08531441088997463
+  },
+  "smoke_passed": true,
+  "prediction": {
+    "image_id": 497,
+    "depth_sha256": "41536adced2e17a7dfcd0d2a3551cc66db2bfeeb5dc7c3506d2b130d2292cdc3",
+    "focal_px": 530.5160522460938,
+    "raw_depth_shape": [
+      480,
+      640
+    ],
+    "raw_depth_dtype": "float32",
+    "nonfinite": 0,
+    "nonpositive": 0,
+    "minimum_finite_m": 0.5393467545509338,
+    "maximum_finite_m": 3.010545253753662,
+    "synchronized_ms": 4031.827909871936,
+    "peak_allocated_bytes": 5462711808
+  }
+}

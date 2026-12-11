@@ -1,5 +1,47 @@
 # 项目工作记录
 
+[2026-12-11 · 最终提交版报告与仓库整理](worklogs/2026-12-11-final-report-submission-review.md)。
+
+[2026-12-11 · Depth Pro 2 H+ 正无穷截断敏感性分析](worklogs/2026-12-11-depthpro2h-posinf10.md)。
+
+[2026-12-11 · Depth Pro 2 H+ 同协议对照](worklogs/2026-12-11-depthpro2h-test654.md)。
+
+[2026-12-11 · 最终报告 Part 3 选型与贡献说明](worklogs/2026-12-11-final-report-part3-claims.md)。
+
+[2026-12-11 · 深度结果提交包与解压验收](worklogs/2026-12-11-depth-results-submission-package.md)。
+
+[2026-12-11 · 冻结单倍率效率对照](worklogs/2026-12-11-moge3-calibration-efficiency.md)。
+
+[2026-12-10 · MoGe-3 同焦点背景虚化及报告更新](worklogs/2026-12-10-moge3-calibration-blur.md)。
+
+[2026-12-10 · 最终报告 Part 3 单倍率更新](worklogs/2026-12-10-final-report-part3-calibration.md)。
+
+[2026-12-10 · MoGe-3 固定一步与冻结单倍率最终 test654](worklogs/2026-12-10-moge3-single-scale-test654.md)。
+
+[2026-12-10 · 冻结校准参数与 172 张独立确认](worklogs/2026-12-10-moge3-calibration-confirm172.md)。
+
+[2026-12-10 · 固定一步 623 张浮点导出与分场景五折校准](worklogs/2026-12-10-moge3-fit623-calibration-results.md)。
+
+[2026-12-10 · 固定一步浮点导出与五折校准准备](worklogs/2026-12-10-moge3-calibration-preparation.md)。
+
+[2026-12-10 · 固定一步剩余误差与校准方向](worklogs/2026-12-10-moge3-fixed1-residuals.md)。
+
+[2026-12-10 · UniDepthV2、MoGe-2 与 MoGe-3 的同图对照](worklogs/2026-12-10-nyu-fit623-model-comparison.md)。
+
+[2026-12-10 · 三步细化受益图与 RGB 判据分析](worklogs/2026-12-10-moge3-fit623-characteristics.md)。
+
+[2026-12-10 · MoGe-3 623 张续算判据实验](worklogs/2026-12-10-moge3-fit623-results.md)。
+
+[2026-12-10 · MoGe-3 拟合集判据验证准备](worklogs/2026-12-10-moge3-fit623-preparation.md)。
+
+[2026-12-10 · MoGe-3 重复波动定位和 20 张图对照](worklogs/2026-12-10-moge3-repeat-and-smoke20.md)。
+
+[2026-12-10 · MoGe-3 固定步数验证入口和输入预检](worklogs/2026-12-10-moge3-smoke-preflight.md)。
+
+[2026-12-03 · MoGe-3 实验设计及 795 张开发图的场景划分](worklogs/2026-12-03-moge3-experiment-design.md)。
+
+[2026-12-02 · 强基线调研与候选研究设计](worklogs/2026-12-02-sota-review.md)。
+
 [2026-11-20 · Part 3 推送、PR 13 和英文最终报告初稿](worklogs/2026-11-20-final-report-draft.md)。
 
 所有时间按证据日期说明。以下2026-11-10以前的记录为**2026-11-10依据已有产物重建**，不代表当日实时书写，也不追溯分配给两位成员。Git从仓库初建开始，不伪造历史commit。
